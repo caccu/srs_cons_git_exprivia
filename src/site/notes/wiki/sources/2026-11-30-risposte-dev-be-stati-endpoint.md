@@ -17,7 +17,7 @@
 2. **Consenso annullato e poi espresso di nuovo.** Il dev oggi chiude il record annullato come SCA.
    - **Decisione:** il record resta **ANN/NE**, riceve solo la data di fine, e nasce il nuovo ATT. Nello schema V01 SCA ha sempre valore SI o NO: la combinazione SCA/NE non esiste. Così lo storico mostra l'annullamento.
    - Il consenso in vigore resta quello con la data di fine vuota. Le query che cercano gli annullati in vigore devono filtrare anche sulla data di fine vuota, non solo su stato = ANN.
-   - Lo schema V01 non descrive questo caso; non serve chiedere prima a CSI, perché si resta nelle combinazioni previste. Da citare come precisazione nel prossimo riscontro.
+   - Lo schema V01 non descrive questo caso: per le casistiche non coperte dalla V01 la logica la propone Exprivia, senza domande a CSI.
 3. **Tabella dei contatti per endpoint (ST-19).**
    - **Decisione:** da 0 a N contatti per endpoint, solo e-mail, usati in V1.0 solo per l'avviso «endpoint aggiunto».
    - La tabella sostituisce `notifica_email` dell'endpoint: il valore attuale si migra nella tabella e il campo si toglie.
