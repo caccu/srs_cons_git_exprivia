@@ -7,7 +7,7 @@
 
 **File:** `raw/disegno csi piemonte layer.png` (titolo originale `consensi Deployment diagramNEW.png`), condiviso da [[wiki/entities/csi-piemonte\|CSI Piemonte]], ricevuto il 21/10/2026.
 
-![disegno csi piemonte layer.png](/img/user/raw/disegno%20csi%20piemonte%20layer.png)
+![disegno csi piemonte layer.png](/img/user/wiki/raw/disegno%20csi%20piemonte%20layer.png)
 
 **Cosa rappresenta:** la topologia di produzione **attuale** (AS-IS) di CONSPREF su Nivola: bilanciatori, Apache, nodi JBoss, database, security group e sistemi esterni. Non è il TO-BE. I moduli corrispondono a quelli della [[wiki/sources/2026-09-22-ricognizione-endpoint-as-is\|ricognizione del sorgente AS-IS]]: `consprefboweb`, `consprefbe`, `consprefnotifica`, `consprefdb`.
 
