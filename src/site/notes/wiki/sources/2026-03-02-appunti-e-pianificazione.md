@@ -10,7 +10,7 @@
 
 ---
 
-## Sintesi Architetturale (da file [[wiki/raw/appunti\|appunti]])
+## Sintesi Architetturale (da file appunti)
 
 Documento di sintesi rapida dell'intero sistema. Conferma e integra l'SRS:
 
