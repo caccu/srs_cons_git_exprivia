@@ -81,7 +81,7 @@ Rimuovere BATCH-03 push. Introdurre **CDU-17 — Snapshot consensi per allineame
 - ~~PULL-08: SIA può chiamare REST~~ → **sì**
 - PULL-03/PULL-04/PULL-07: scope lifecycle delegato ad APIMBBONE; `page_size` max e conferma idempotente da rifinire (non bloccanti)
 
-**Residuo attivo:** ~~produrre lo swagger (OpenAPI) di CDU-17 per la sottoscrizione sull'APIM~~ → swagger dei servizi della webapp (scaricamento dello snapshot in CSV, manutenzione) senza sottoscrizione APIM (ADR-027, PULL-09); proposta A+D da confermare con CSI (ST-11). Stato di manutenzione `IN_MANUTENZIONE`: modello dati/servizi start-stop da dettagliare (SRS §7.4).
+**Residuo attivo:** ~~produrre lo swagger (OpenAPI) di CDU-17 per la sottoscrizione sull'APIM~~ → swagger dei servizi della webapp (scaricamento dello snapshot in CSV, manutenzione) senza sottoscrizione APIM (ADR-027, PULL-09); proposta A+D da confermare con CSI (ST-11). Stato di manutenzione `IN_MANUTENZIONE`: modello dati/servizi start-stop da dettagliare (SRS §7.4). ⛔ 27/11/2026: residuo non più attivo, snapshot e manutenzione fuori dal flusso di sviluppo V1.0.
 
 ## References
 

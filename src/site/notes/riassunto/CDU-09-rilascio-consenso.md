@@ -54,7 +54,7 @@ Default del radio: l'SRS indica NO. La **proposta** è nessuna preselezione lato
 
 **ALG02 — Salvataggio** (passi 4, 5, 6 dell'algoritmo canonico, vedi TRASV §4). In un'unica transazione:
 1. validazione: campi obbligatori, valore tra quelli ammessi, informativa corrente coerente col sotto-tipo, presa visione = true, nessun record valido già ATT;
-2. se c'è un record ANN valido, va chiuso (passa a SCA) e storicizzato prima (UPDATE `data_fine` + INSERT `cons_s_consenso`);
+2. se c'è un record ANN valido, va chiuso (resta ANN/NE con la data di fine, 30/11) e storicizzato prima (UPDATE `data_fine` + INSERT `cons_s_consenso`);
 3. INSERT `cons_t_consenso`: `cf_cittadino`, `id_aura`, `nome`, `cognome` (da AURA), `sotto_tipo_consenso`, `cod_asr`, `d_informativa_id`, stato ATT con il valore scelto (oggi il primo «no» dalla Webapp Operatore scrive R/NO come il vecchio back office, ST-17; con la logica CSI è ATT/NO; i record R esistenti li migra CSI (27/11)), `valore_consenso`, `fonte_id` = Punto Assistito, `login_operazione` = CF operatore, `ruoloop_id`, `cf_delegato = NULL`, `data_acquisizione = NOW()`, `uuid`;
    - **regionale**: N record, uno per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`. Se il sotto-tipo non ha aziende collegate (oggi TELEMED) il salvataggio è rifiutato con errore applicativo («Consenso non configurato: nessuna azienda collegata») e il form lo segnala già al caricamento (BE-05, 09/10/2026);
    - **aziendale**: un record per l'azienda scelta (vedi punto aperto 4);

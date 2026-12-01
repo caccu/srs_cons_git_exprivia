@@ -4,7 +4,7 @@
 
 # CDU-10 — Modifica del consenso per conto di un assistito
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.10 (rinvia a §6.4 CDU-04: ALG01, ALG02 canonico, tabella campi); ADR-008, ADR-015, ADR-016 (superato dalla logica CSI), logica stati CSI 23/11/2026; risposta FE 01/10/2026.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.10 (rinvia a §6.4 CDU-04: ALG01, ALG02 canonico, tabella campi); ADR-008, ADR-015, ADR-016 (superato da ADR-028), ADR-028, logica stati CSI 23/11/2026; risposta FE 01/10/2026.
 
 > ⚠️ **Logica stati CSI (23/11/2026):** lo SCADUTO da riaccettare non esiste più. Resta solo il caso ANN (consenso annullato al cambio di informativa), che a video è come mai espresso: riesprimerlo equivale a un rilascio (CDU-09). Decisione del 27/11/2026: CDU-10 resta un percorso separato per ANN.
 
@@ -44,7 +44,7 @@ Consenso aziendale: se anche una sola azienda è in ANN, va riaccettata l'inform
 4. Calcolo delle `regole` (tabella sopra).
 
 **ALG02 — Salvataggio**: algoritmo canonico completo (TRASV §4):
-SELECT valido → UPDATE `data_fine` → INSERT `cons_s_consenso` → INSERT `cons_t_consenso` con nuovo `d_informativa_id`, stato ATT con valore SI o NO; il record ANN chiuso prende lo stato SCA (TRASV §4), `fonte_id` Punto Assistito (`WA_PASS`), `login_operazione`, `ruoloop_id` vuoto come nell'AS-IS → `csi_log_audit` (`update`) → `cons_t_notifica` per ogni endpoint attivo non `IN_CORSO`.
+SELECT valido → UPDATE `data_fine` → INSERT `cons_s_consenso` → INSERT `cons_t_consenso` con nuovo `d_informativa_id`, stato ATT con valore SI o NO; il record ANN resta ANN/NE e riceve solo la data di fine (decisione Exprivia del 30/11, ADR-028), `fonte_id` Punto Assistito (`WA_PASS`), `login_operazione`, `ruoloop_id` vuoto come nell'AS-IS → `csi_log_audit` (`update`) → `cons_t_notifica` per ogni endpoint attivo non `IN_CORSO`.
 
 Per i regionali l'operazione riguarda tutti i record delle ASR collegate.
 

@@ -4,7 +4,7 @@
 
 # BATCH-02 — Scadenza / annullamento informativa
 
-**Perimetro:** BE ✅ — Riferimenti: SRS v10 §7.2, §6.13 ALG02, §8.4.2, §8.4.8; ADR-015, ADR-016 (superato dalla logica CSI); logica stati CSI 23/11/2026 (wiki `sources/2026-11-23-passaggi-stato-consenso-csi`); SC67 non si pone più (flag tolto).
+**Perimetro:** BE ✅ — Riferimenti: SRS v10 §7.2, §6.13 ALG02, §8.4.2, §8.4.8; ADR-015, ADR-016 (superato da ADR-028), ADR-028; logica stati CSI 23/11/2026 (wiki `sources/2026-11-23-passaggi-stato-consenso-csi`); SC67 non si pone più (flag tolto).
 
 ## Cosa fa
 

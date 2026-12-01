@@ -61,7 +61,7 @@ Passaggi:
 - **Mai espresso → ATT/SI o ATT/NO:** CDU-09 (o CDU-03 cittadino).
 - **ATT/SI ↔ ATT/NO:** il record precedente passa a SCA con il suo valore, il nuovo record è ATT. CDU-11/05, senza riaccettare l'informativa.
 - **ATT → ANN/NE:** BATCH-02, automatico al cambio di informativa, su tutti i consensi ATT dell'informativa; notificato alle aziende con valore NE. I record SCA non cambiano.
-- **ANN/NE → ATT/SI o ATT/NO:** nuova espressione con la nuova informativa. Passa da CDU-09 (rilascio) o da CDU-10, che resta separato (27/11).
+- **ANN/NE → ATT/SI o ATT/NO:** nuova espressione con la nuova informativa. Passa da CDU-09 (rilascio) o da CDU-10, che resta separato (27/11). Il record ANN/NE resta ANN/NE e riceve la data di fine, non passa a SCA (decisione Exprivia del 30/11).
 
 Deciso il 27/11/2026 (risposte CSI e decisioni Exprivia, ST-18):
 - annullamento sullo stesso record (schema CSI V01, eccezione ad ADR-015): copia del record ATT nello storico, poi UPDATE ad ANN/NE (vedi §4 e BATCH-02);
@@ -70,6 +70,10 @@ Deciso il 27/11/2026 (risposte CSI e decisioni Exprivia, ST-18):
 - annullamento verso le aziende con SRV-04; se accettano NE lo verifica CSI;
 - stati sul SOAP `ConsensoBeService`: a carico di CSI;
 - resta aperta la notifica UNP al cittadino sull'annullamento.
+
+Deciso il 30/11/2026 (decisioni Exprivia sulle domande del dev BE; logica completa in ADR-028):
+- verso le aziende: da sì a no la revoca SRV-04, come nel vecchio sistema; primo no e da no a sì l'acquisizione SRV-03;
+- consenso annullato ed espresso di nuovo: il record ANN/NE riceve la data di fine e nasce il nuovo ATT; le query sugli annullati in vigore filtrano anche su data di fine vuota.
 
 ## 4. Motore di storicizzazione (algoritmo canonico, SRS §6.4 ALG02, ADR-015)
 
@@ -82,7 +86,7 @@ Un consenso **non si sovrascrive mai**. Ogni modifica, in **un'unica transazione
 5. `INSERT` in `csi_log_audit` (`operazione`, `ogg_oper = 'cons_t_consenso'`, `key_oper` = id del record).
 6. `INSERT` in `cons_t_notifica`, un record per ogni endpoint attivo associato al sotto-tipo in `cons_r_sotto_tipo_cons_asr_endpoint`, con `not_stato = 'DA_INVIARE'`.
 
-Il rilascio di un consenso nuovo (CDU-09) fa solo i passi 4, 5, 6. Con la logica CSI il record chiuso al passo 2 prende lo stato SCA e tiene il suo valore (come la S chiusa di oggi). BATCH-02 invece non chiude il record: copia il record ATT nello storico e aggiorna lo stesso record ad ANN/NE (schema CSI, 27/11; eccezione ad ADR-015).
+Il rilascio di un consenso nuovo (CDU-09) fa solo i passi 4, 5, 6. Con la logica CSI il record chiuso al passo 2 prende lo stato SCA e tiene il suo valore (come la S chiusa di oggi). Un record ANN chiuso da una nuova espressione resta invece ANN/NE (30/11). BATCH-02 invece non chiude il record: copia il record ATT nello storico e aggiorna lo stesso record ad ANN/NE (schema CSI, 27/11; eccezione ad ADR-015).
 
 Coerenza obbligatoria (§8.4.10): `cons_t_consenso.sotto_tipo_consenso` (NOT NULL) deve coincidere con `cons_d_informativa.sotto_tipo_consenso` dell'informativa referenziata. Va garantita nel codice.
 
@@ -112,7 +116,7 @@ Il frontend non li invia mai:
 | Sistema | Protocollo | Usato da | Note |
 |---|---|---|---|
 | AURA | SOAP, WS-Security UsernameToken (PasswordText) con credenziali IRIS | CDU-07 | Servizio `FindProfiliAnagrafici` (`getProfiloSanitario` non usato, come nel vecchio back office; 24/11/2026); nessun servizio nuovo: WSDL e credenziali IRIS DEV sono già nei properties (INT-01). Chiamata solo da `rconsprefbe`. Nessuna chiamata a SistemaTS (ADR-009) |
-| SIA ASR (uscita) | SOAP, WSDL AS-IS v03 invariato | BATCH-01 | SRV-03 NotificaAcquisizioneConsenso, SRV-04 NotificaRevocaConsenso (confermati, BAT-01); l'annullamento va alle aziende con SRV-04 e valore NE (27/11); se le aziende accettano NE lo verifica CSI |
+| SIA ASR (uscita) | SOAP, WSDL AS-IS v03 invariato | BATCH-01 | SRV-03 NotificaAcquisizioneConsenso, SRV-04 NotificaRevocaConsenso (confermati, BAT-01); da sì a no SRV-04, primo no e da no a sì SRV-03 (30/11); l'annullamento va alle aziende con SRV-04 e valore NE (27/11); se le aziende accettano NE lo verifica CSI |
 | SIA ASR (ingresso) | SOAP `/services/ConsprefService` | aziende federate, LIS | contratto invariato (DEV-03); LIS verificato su TEST, conferma produzione a CSI (INT-07) |
 | Webapp Cittadino (ingresso) | SOAP `ConsensoBeService` via APISAN | SANSOL | WSDL AS-IS, 10 operazioni, a contratto invariato (ADR-025) |
 | PUA / LCCE (Configuratore) | `getTokenInformation2` (`TokenInformationService`), SOAP del legacy riusato (il REST `/login/token-information2` è nuovo e non serve); autenticazione del SOAP da confermare (INT-09: il PDF indica la basic auth solo per il REST) | CDU-01a, dal backend (come AURA) | token monouso; `applicazione` = CONSPREF, `ipBrowser` = IP del browser passato dal BFF (altrimenti `AUTH_ER_602`); SUCCESSO = abilitato; profilo in `funzionalitaAbilitate` (ST-16); CF da header IRIDE, da confrontare **sempre** con quello restituito (SOLCONFIG SDI-01 V07); indirizzi e credenziali da CSI (INT-09) |

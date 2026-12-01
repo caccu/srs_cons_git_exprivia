@@ -10,7 +10,7 @@
 
 ## Cosa fa
 
-Inverte il valore di un consenso **già valido** (ATT/SI ↔ ATT/NO, "Acconsento" ↔ "Nego") senza far riaccettare l'informativa. Il sistema porta il vecchio record a SCA (tiene il suo valore), ne crea uno nuovo ATT e notifica le aziende.
+Inverte il valore di un consenso **già valido** (ATT/SI ↔ ATT/NO, "Acconsento" ↔ "Nego") senza far riaccettare l'informativa. Il sistema porta il vecchio record a SCA (tiene il suo valore), ne crea uno nuovo ATT e notifica le aziende: da sì a no con SRV-04, da no a sì con SRV-03 (30/11).
 
 ## Precondizioni
 

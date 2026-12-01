@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/index/","title":"Wiki Index","tags":["gardenEntry"],"dg-note-properties":{"title":"Wiki Index","aliases":["Wiki Index"],"type":"index","updated":"2026-11-20"}}
+{"dg-publish":true,"permalink":"/wiki/index/","title":"Wiki Index","tags":["gardenEntry"],"dg-note-properties":{"title":"Wiki Index","aliases":["Wiki Index"],"type":"index","updated":"2026-12-01"}}
 ---
 
 
@@ -19,11 +19,11 @@ Master catalogo di tutte le pagine. Aggiornato.
 | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | ~~GASP Salute: OIDC vs SAML2~~ — ✅ **CHIUSO** SAML2 confermato (verbale 11/06/2026) | CDU-01 può procedere alla progettazione              | —                                                                                             |
 | [[wiki/analyses/conspref-dmp-tracker\|conspref-dmp-tracker]] non formalizzato                                           | Slittamento Fase 6 migrazione PG9→PG18 (target aggiornato da PG17, 06/08/2026) | ✅ Responsabile: **CSI Piemonte** (16/07/2026 — GOV-03 chiuso); sollecitare bozza v1 Sprint 0 |
-| OpenAPI CDU-15/16 — [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]], 5 TBD aperti con CSI | Blocca go-live integrazione SIA ASR                  | Condividere bozza con ASR, confermare 5 TBD Sprint 1-2                                        |
-| BATCH-01: SRV-01 vs SRV-03?                                                         | Errore implementativo WSDL                           | Conferma scritta da CSI                                                                       |
-| SCADUTO AS-IS ≠ TO-BE (BAT-03) — [[wiki/analyses/analysis-2026-08-05-stato-scaduto-comunicazione-sia\|analysis-2026-08-05-stato-scaduto-comunicazione-sia]] | Rottura integrazione SIA ASR (omonimia: AS-IS = record superato, TO-BE = record corrente) | 🟡 Risposta a voce in call 28/10/2026 (verso le aziende solo SÌ/NO, call dedicata non più necessaria): serve conferma scritta e regola per «annullato» |
+| ~~OpenAPI CDU-15/16 — [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]], 5 TBD aperti con CSI~~ — ⏸ **non esposta in V1.0** ([[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]], 05/11/2026) | ~~Blocca go-live integrazione SIA ASR~~ — nessun impatto sulla V1.0 | — |
+| ~~BATCH-01: SRV-01 vs SRV-03?~~ — ✅ **CHIUSO** SRV-03/SRV-04 confermati (call CSI 20/07/2026, BAT-01); 30/11/2026: sì → no con SRV-04, primo no e no → sì con SRV-03 ([[wiki/sources/2026-11-30-risposte-dev-be-stati-endpoint\|2026-11-30-risposte-dev-be-stati-endpoint]]) | — | — |
+| ~~SCADUTO AS-IS ≠ TO-BE (BAT-03)~~ — ✅ **CHIUSO 27/11/2026** ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|2026-11-27-risposte-csi-riscontro-stati-cdu17]]): logica di stati CSI ATT/SCA/ANN, annullamento verso le aziende con SRV-04 e valore NE | — | Accettazione di NE da parte delle aziende a carico di CSI |
 | ~~BATCH-03 push contestato TR34~~ ✅ risolto                                        | Onere infra regionale, cliente vuole "centro stella" | PULL CDU-17 ([[wiki/docs/adr/ADR-006-batch-03-pull-cdu-17\|ADR-006-batch-03-pull-cdu-17]], **accepted**) — **confermato dal committente 20/07/2026**, Variante B eliminata |
-| SC67 — INSERT storicizzazione BATCH-02                                              | "Da approfondire e verificare meglio"                | Discutere con CSI prima di chiudere SRS                                                       |
+| ~~SC67 — INSERT storicizzazione BATCH-02~~ — ✅ **RISOLTO** per via tecnica (23/07/2026, BAT-02); superato dall'annullamento sullo stesso record (27/11/2026) | — | — |
 
 Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]]
 
@@ -41,13 +41,13 @@ Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazion
 ## Concepts
 
 - [[wiki/concepts/gestione-consensi-applicativo\|Gestione Consensi - Applicativo]] — Sistema centrale consensi sanitari Regione Piemonte: 3 livelli, 3 profili (Cittadino FE OUT / BE IN, ~~**Operatore unico** — non più 2, corretto 06/08/2026 —~~ **Operatore con 2 profili** (sportello, configurazione — call CSI 28/10/2026, ID-02), SIA), 17 CDU, 2 batch (BATCH-03 rimosso → CDU-17 PULL); 2 canali di acquisizione (LIS non è un terzo canale — ADR-020, 06/08/2026); **un solo frontend sviluppato (Webapp Operatore); backend unico per entrambe le webapp, compatibilità iso-funzionalità con la Webapp Cittadino — ADR-021, precisato 22/09/2026**
-- [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]] — Macchina a stati TO-BE indicata da CSI il 23/11/2026: ATT/SCA/ANN, valori SI/NO/NE (modello a 5 stati superato); no sovrascrittura
+- [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]] — Macchina a stati TO-BE indicata da CSI il 23/11/2026: ATT/SCA/ANN, valori SI/NO/NE (modello a 5 stati superato); no sovrascrittura, salvo l'annullamento sullo stesso record ATT/SI → ANN/NE (27/11/2026)
 - [[wiki/concepts/architettura-iaas\|Architettura IaaS]] — Infrastruttura IaaS Nivola CSI (non ECaaS/Kubernetes), provisioning CSI; deploy ADA/Chef; 07/2026: ambienti DEV + pre-prod (PROD in fase successiva)
 - [[wiki/concepts/gasp-salute\|GASP Salute]] — Identity Provider federato SPID/CIE; protocollo **SAML2** confermato (verbale 11/06/2026); ❌ **OUT**: nessuna integrazione GASP nel backend; l'autenticazione cittadino si chiude su SANSOL/APISAN e il BE riceve il CF via SOAP `ConsensoBeService` (dev BE, 21/10/2026, ADR-025)
 - [[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]] — Notifica/scadenza/allineamento asincrono; ⚠️ BATCH-01 ambiguità WSDL SRV-01 vs SRV-03
 - [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] — AURA, SIA ASR (SOAP `ConsprefService` in ingresso mantenuto), Notificatore UNP, PUA/Configuratore; Gestione Deleghe **fuori perimetro** (CSI 25/09/2026: il BE riceve solo `cf_delegato`), LIS/RIS (integrazione BE esistente, non canale — ADR-020); stato approvvigionamento Sprint 0
 - [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16 — Modello Autorizzazione per Ente]] — Risposta TR30: OAuth2 Client Credentials + JWT + tabella client_ente + filter Spring Security; AS-IS **no API Manager**, difesa a 3 livelli; TO-BE API Manager CSI per nuovi fruitori · ⛔ **superato per la V1.0 da ADR-027** (05/11/2026): niente API Manager, CDU-15/16 non esposti
-- [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]] — Sostituzione BATCH-03 push con PULL REST paginato cursor-based; **hub-and-spoke**, zero push, blocco obbligatorio, riusa security CDU-15/16. **Rielaborato e confermato 20/07/2026** (Variante B eliminata, passo 5, endpoint CRUD via APIM, scenario manutenzione) · 🆕 **senza API Manager (ADR-027):** in V1.0 lo snapshot lo scarica l'operatore di configurazione in CSV identico all'AS-IS, REST per il SIA non esposti (proposta A+D, 06/11/2026)
+- [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]] — Sostituzione BATCH-03 push con PULL REST paginato cursor-based; **hub-and-spoke**, zero push, blocco obbligatorio, riusa security CDU-15/16. **Rielaborato e confermato 20/07/2026** (Variante B eliminata, passo 5, endpoint CRUD via APIM, scenario manutenzione) · ~~🆕 senza API Manager (ADR-027): in V1.0 lo snapshot lo scarica l'operatore di configurazione in CSV identico all'AS-IS, REST per il SIA non esposti (proposta A+D, 06/11/2026)~~ · ⛔ **fuori dal flusso di sviluppo V1.0** (risposte CSI 27/11/2026): snapshot e manutenzione non sviluppati; resta la gestione del nuovo endpoint da back office (CDU-14)
 - [[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]] — Pattern SSoT Form Renderer, nato per Citt+Op (CDU-02/03/04/09/10/11); MF26/28/30/35/37/39/41/43/45/57 — **frontend costruito solo per Operatore (CDU-09/10/11); endpoint BE consumati dalla webapp Citt. da migrare a iso-funzionalità — ADR-021, precisato 22/09/2026**
 - [[wiki/concepts/informativa\|Informativa Consenso]] — Oggetto dichiarativo del consenso: modello `cons_d_informativa`, ciclo di vita, lookup CDU-03, base Form Renderer
 - [[wiki/concepts/migrazione-postgres-9-17\|Migrazione PostgreSQL 9 → 18]] — Strategia dump/restore Fase 6 Sprint 9; target aggiornato da PG17 a PG18 (06/08/2026); rischi tipi/auth scram/timestamp; audit DDL prerequisito Sprint 0
@@ -139,7 +139,7 @@ Cartella fuori da `wiki/` (05/10/2026): un file per ogni oggetto di sviluppo, co
 
 ## Architecture Decision Records
 
-Registry decisioni architetturali in `docs/adr/`. Lifecycle gestito (proposed/accepted/superseded), cross-link bidirezionale con concept/analysis pages. 26 ADR (19 materializzati il 2026-05-19 + ADR-020/ADR-021 il 06/08/2026 + ADR-022 il 25/09/2026 + ADR-023 il 29/09/2026 + ADR-024 il 15/10/2026 + ADR-025 il 21/10/2026 — ADR-020 supersede ADR-017, ADR-021 supersede ADR-011 e ADR-019). ADR-026 (form dinamico, FE-08) aggiunto il 29/10/2026 come proposta (unico ADR `proposed`). ADR-027 (architettura senza API Manager) aggiunto il 05/11/2026: supersede ADR-004 e ADR-005. Totale 27 ADR.
+Registry decisioni architetturali in `docs/adr/`. Lifecycle gestito (proposed/accepted/superseded), cross-link bidirezionale con concept/analysis pages. 26 ADR (19 materializzati il 2026-05-19 + ADR-020/ADR-021 il 06/08/2026 + ADR-022 il 25/09/2026 + ADR-023 il 29/09/2026 + ADR-024 il 15/10/2026 + ADR-025 il 21/10/2026 — ADR-020 supersede ADR-017, ADR-021 supersede ADR-011 e ADR-019). ADR-026 (form dinamico, FE-08) aggiunto il 29/10/2026 come proposta, accepted il 23/11/2026. ADR-027 (architettura senza API Manager) aggiunto il 05/11/2026: supersede ADR-004 e ADR-005. ADR-028 (macchina a stati CSI V01) aggiunto il 01/12/2026: supersede ADR-016. Totale 28 ADR.
 
 Indice completo: [docs/adr/README.md](wiki/docs/adr/README.md)
 
@@ -160,7 +160,7 @@ Indice completo: [docs/adr/README.md](wiki/docs/adr/README.md)
 | [ADR-013](ADR-013-migrazione-pg-dump-restore.md) | Migrazione PG9 → PG18 dump/restore | accepted |
 | [ADR-014](ADR-014-apache-cxf-soap-client.md) | Apache CXF client SOAP | accepted |
 | [ADR-015](ADR-015-storicizzazione-immutabile.md) | Storicizzazione immutabile | accepted |
-| [ADR-016](ADR-016-scaduto-async-batch-02.md) | SCADUTO async via BATCH-02 | accepted ⚠️ superato dalla logica CSI del 23/11, nuovo ADR da scrivere (ST-18) |
+| [ADR-016](ADR-016-scaduto-async-batch-02.md) | SCADUTO async via BATCH-02 | **superseded** by ADR-028 |
 | [ADR-017](ADR-017-lis-terzo-canale.md) | LIS terzo canale acquisizione | **superseded** |
 | [ADR-018](ADR-018-rfc-7807-error-response.md) | RFC 7807 error response | accepted |
 | [ADR-019](ADR-019-cdu-06-pdf-scope-ridotto.md) | CDU-06 PDF scope ridotto | **superseded** |
@@ -171,5 +171,6 @@ Indice completo: [docs/adr/README.md](wiki/docs/adr/README.md)
 | [ADR-024](ADR-024-cdu-14-destinazione-endpoint.md) | CDU-14 valori del campo Destinazione degli endpoint: `NOTIFICA_CONSENSO` (default, anche se vuoto) e `WEBHOOK_ALLINEAMENTO` | accepted |
 | [ADR-025](ADR-025-contratto-cittadino-soap-consensobeservice.md) | Contratto Webapp Cittadino: SOAP `ConsensoBeService` (10 operazioni) via APISAN, preservato a iso-funzionalità | accepted |
 | [ADR-026](ADR-026-form-dinamico-catalogo-campi.md) | Form dinamico: catalogo di campi tipizzati (`TESTO`, `TEXTAREA`, `DOMANDA`) (FE-08); rivisto il 16/11/2026: in V1.0 CDU-12 invariato, `ordine` e `obbligatorio` valorizzati dal BE | accepted |
-| [ADR-027](ADR-027-architettura-senza-api-manager.md) | Architettura TO-BE senza API Manager: chiave condivisa BFF-backend, il BFF passa solo il CF dell'operatore (12/11/2026), basic APISAN, `ConsprefService` con firma WS-Security come oggi; CDU-15/16 non esposti; CDU-17 e manutenzione solo dall'operatore in V1.0 (proposta A+D del 06/11/2026, da confermare con CSI) | accepted |
+| [ADR-027](ADR-027-architettura-senza-api-manager.md) | Architettura TO-BE senza API Manager: chiave condivisa BFF-backend, il BFF passa solo il CF dell'operatore (12/11/2026), basic APISAN, `ConsprefService` con firma WS-Security come oggi; CDU-15/16 non esposti; snapshot CDU-17 e manutenzione fuori dal flusso di sviluppo V1.0 (risposte CSI 27/11/2026) | accepted |
+| [ADR-028](ADR-028-macchina-stati-csi.md) | Macchina a stati TO-BE del consenso — logica CSI V01: ATT/SCA/ANN, valori SI/NO/NE, annullamento sullo stesso record, SRV-03/SRV-04 verso le aziende (supersede ADR-016) | accepted |
 

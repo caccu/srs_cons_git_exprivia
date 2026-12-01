@@ -4,7 +4,7 @@
 
 # CDU-13 — Gestione informativa (Back Office)
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.13, §7.2, §8.3.5, §8.3.6, §8.3.9, §8.4.5, §8.4.8; ADR-015, ADR-016 (superato dalla logica CSI); logica stati CSI 23/11/2026.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.13, §7.2, §8.3.5, §8.3.6, §8.3.9, §8.4.5, §8.4.8; ADR-015, ADR-016 (superato da ADR-028), ADR-028; logica stati CSI 23/11/2026.
 
 ## Cosa fa
 
