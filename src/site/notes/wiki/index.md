@@ -1,11 +1,13 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/index/","title":"Wiki Index","tags":["gardenEntry"],"dg-note-properties":{"title":"Wiki Index","aliases":["Wiki Index"],"type":"index","updated":"2026-12-02"}}
+{"dg-publish":true,"permalink":"/wiki/index/","title":"Wiki Index","tags":["gardenEntry"],"dg-note-properties":{"title":"Wiki Index","aliases":["Wiki Index"],"type":"index","updated":"2026-12-03"}}
 ---
 
 
 # Wiki Index
 
 Master catalogo di tutte le pagine. Aggiornato.
+
+- [[wiki/overview\|Overview]] — sintesi dell'intera wiki: progetto, stato dell'analisi, architettura, temi chiave ed evoluzione (aggiornata al 03/12/2026)
 
 > 🔴 **Perimetro progetto (call CSI 06/08/2026, [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]] — precisato 22/09/2026):** questo progetto sviluppa **un solo frontend, la Webapp Operatore**. La Webapp Cittadino è un'app separata (link distinto) che esiste già e non tocchiamo.
 >
