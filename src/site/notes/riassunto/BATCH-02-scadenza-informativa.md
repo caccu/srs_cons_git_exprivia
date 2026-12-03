@@ -11,7 +11,7 @@
 Ogni notte cerca le **informative scadute** (sostituite da una nuova versione) e **annulla** in automatico i consensi collegati (logica TO-BE indicata da CSI, 23/11/2026):
 - i consensi ATT (SI o NO) dell'informativa passano ad **ANN** con valore **NE**: a video risultano come mai espressi e vanno riespressi con la nuova informativa;
 - l'annullamento si notifica alle aziende (via coda e BATCH-01) con SRV-04 e valore NE (decisione Exprivia del 27/11; accettazione di NE a carico di CSI);
-- notifica al cittadino tramite **UNP**: oggi prevista, resta aperta (ST-18).
+- notifica al cittadino tramite **UNP** (ST-18 chiuso il 02/12/2026: requisito CSI V03; messaggio nel template del notificatore, 03/12).
 
 Non esistono più il flag `annulla_consensi` e lo SCADUTO da riaccettare. I record SCA (superati da una variazione) non cambiano.
 
@@ -66,4 +66,4 @@ CDU-13 (informative e date); BATCH-01 (consegna notifiche ASR); UNP.
 
 - Cadenza esatta e finestra notturna.
 - ~~Template e testo della notifica UNP~~ testo proposto da Exprivia nel template del notificatore, segnaposto nuovi se servono (03/12); codice modulo.
-- Notifica UNP al cittadino sull'annullamento (ST-18, aperto).
+- ~~Notifica UNP al cittadino sull'annullamento (ST-18, aperto).~~ Chiuso il 02/12/2026: si fa, con il template del notificatore (03/12).

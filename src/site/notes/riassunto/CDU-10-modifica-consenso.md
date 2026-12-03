@@ -74,5 +74,5 @@ CDU-08; BATCH-02 (genera lo stato ANN); CDU-13 (nuova informativa); motore comun
 
 ## Punti aperti
 
-Gli stessi del CDU-09 (default radio, HTML parametri, una azienda per operazione, `fonte_id` reale, consensi regionali migrati sull'ASR 999 e TELEMED senza aziende collegate: DEV-07, DEV-08, BE-05).
+Gli stessi del CDU-09 (default radio, HTML parametri, una azienda per operazione, `fonte_id` reale). I consensi regionali sulla 999 li adegua CSI (DEV-07) e i collegamenti di TELEMED li aggiunge CSI da CDU-12 (DEV-08), chiusi il 02/12/2026; senza aziende collegate il regionale non si salva (BE-05).
 - ~~CDU-10 come percorso separato per ANN o assorbito da CDU-09 (ST-18).~~ Deciso 27/11: resta separato.

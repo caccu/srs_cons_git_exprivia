@@ -50,7 +50,7 @@ Il form è composto da una **cornice fissa** e da un **elenco ordinato di campi*
   ```
 
   Il FE rende i campi nell'ordine ricevuto, per tipo. Un tipo sconosciuto è ignorato e registrato nel log, così un tipo aggiunto in futuro non rompe una versione vecchia del FE. Un campo facoltativo con contenuto vuoto non viene restituito: così il numero dei campi a video cambia da un consenso all'altro anche con il catalogo fisso.
-- **Aziendale e regionale**: la composizione dipende dal sotto-tipo (e quindi da `fk_tipo_cons`), non da una colonna a parte. Il regionale è un solo record senza `cod_asr`; l'aziendale richiede `cod_asr` e l'informativa dell'azienda.
+- **Aziendale e regionale**: la composizione dipende dal sotto-tipo (e quindi da `fk_tipo_cons`), non da una colonna a parte. Il regionale ha un solo form, senza `cod_asr`, e si salva con un record per ogni azienda collegata (DEV-07, 02-03/12/2026); l'aziendale richiede `cod_asr` e l'informativa dell'azienda.
 - **Migrazione**: il catalogo parte con le tre voci attuali: `DESC_ESTESA` (TEXTAREA, ordine 1, obbligatorio), `DOMANDA` (DOMANDA, ordine 2, obbligatorio), `TESTO_AGG` (TEXTAREA, ordine 3, facoltativo). La descrizione estesa è obbligatoria come nell'SRS §6.12 e nei requisiti CSI V03. Per i sotto-tipi esistenti il risultato a video resta quello di oggi (iso-funzionalità).
 - **CDU-12**: in V1.0 maschera e API invariate: si salvano i tre campi di oggi. Evoluzione futura: la sezione «Parametri Aggiuntivi» diventa una lista di campi presi dal catalogo (aggiungi, rimuovi, ordina, contenuto, obbligatorio). Scambio JSON chiave-valore su REST, non XML, come detto in call.
 

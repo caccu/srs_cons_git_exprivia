@@ -127,7 +127,7 @@ Vedi tracker autoritativo: [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\
 ADR con open issues:
 - ~~**ADR-005**: SEC-01÷06~~ → superati da ADR-027 (nessun API Manager). **ADR-027**: chi chiama CDU-17; manutenzione da CDU-14 (domanda 12). ⛔ 27/11/2026: snapshot CDU-17 e manutenzione fuori dal flusso di sviluppo V1.0
 - **ADR-006**: ✅ PULL-01 (blocco), PULL-02 (email+webhook), PULL-05/06/08 chiusi (call 20/07/2026); residui non bloccanti PULL-03/04/07 + swagger CDU-17. ⛔ 27/11/2026: snapshot CDU-17 e manutenzione fuori dal flusso di sviluppo V1.0
-- **ADR-007**: ~~BAT-01 (WSDL SRV-01 vs SRV-03)~~ ✅ chiuso 20/07/2026; ritentativi nel codice (24/11/2026), resta la conferma di CSI (EXP-06)
+- **ADR-007**: ~~BAT-01 (WSDL SRV-01 vs SRV-03)~~ ✅ chiuso 20/07/2026; ritentativi nel codice (24/11/2026); ~~resta la conferma di CSI (EXP-06)~~ confermati da CSI il 03/12/2026, con invio in ordine verso ogni endpoint
 - **ADR-010**: ~~ID-01 (GASP Salute protocollo)~~ non più bloccante — **frontend** CDU-01b fuori scope (ADR-021, 06/08/2026). ✅ Nessuna integrazione GASP nel backend: autenticazione chiusa su SANSOL/APISAN (dev BE 21/10/2026, ADR-025)
 - **ADR-013**: ~~GOV-03 (responsabile CSI migrazione)~~ ✅ chiuso 16/07/2026 (CSI Piemonte), TECH-01 (audit DDL PG9, target ora PG18)
 - **ADR-016**: ~~SC67, BAT-03~~ ✅ chiusi; ADR superato da ADR-028 (27/11/2026)
