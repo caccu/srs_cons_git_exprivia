@@ -69,7 +69,7 @@ Conseguenza: i due flag **non compaiono nella maschera CDU-12**. Si impostano so
 1. INSERT `cons_d_sotto_tipo_cons` (codice, descrizione, date, `tipo_consenso` FK).
 2. Per ogni parametro (Descrizione estesa, Domanda, Testo): INSERT in `cons_r_consenso_parametro` (`sotto_tipo_consenso`, `param_id` ricavato da `cons_d_parametro` per codice, `param_val`). Online e Annulla non si salvano qui (vedi sopra).
 3. Per ogni valore possibile: INSERT in `cons_r_consenso_valore` (`sotto_tipo_consenso`, `valore_consenso` FK `cons_d_valore_cons`, validità).
-4. Per ogni ente: INSERT in `cons_r_sotto_tipo_cons_asr_endpoint`. **Logica regionale**: se tipo Regionale e ente "Regione Piemonte", il sistema crea N record, uno per **ogni ASR** della regione.
+4. Per ogni ente: INSERT in `cons_r_sotto_tipo_cons_asr_endpoint`. **Logica regionale**: se tipo Regionale ed ente regionale (la 999 con `tipo_ente = 'REGIONALE'`, descrizione «Regione Piemonte»; un nuovo ente regionale segue la stessa logica), il sistema crea N record, uno per **ogni ASR** della regione (DEV-07, 02/12/2026).
 5. Audit in `csi_log_audit`.
 
 Modifica: in linea con la storicizzazione delle tabelle di relazione (`validita_fine`/`valida_fine`, `data_cancellazione`) conviene chiudere e riaprire le righe invece di cancellarle.
@@ -91,6 +91,6 @@ Colonne/tabelle nuove in migrazione (`tipo_ente`, `cons_r_consenso_valore`, `con
 ## Punti aperti
 
 - ~~Rapporto tra i flag Online/Annulla nella maschera CDU-12 e i flag sull'informativa (CDU-13)~~ **Chiuso 22/10/2026:** i flag stanno solo in CDU-13 (SRS rev. 1.19).
-- Codici di `cons_d_parametro` e formato (testo o HTML) di Descrizione estesa / Testo aggiuntivo.
-- Colonna d'ordine per i valori ammessi.
+- Codici di `cons_d_parametro`. ~~Formato (testo o HTML) di Descrizione estesa / Testo aggiuntivo~~ deciso 02/12/2026: HTML ripulito dal FE.
+- ~~Colonna d'ordine per i valori ammessi.~~ Deciso 02/12/2026: nessuna colonna, ordine fisso dal catalogo `cons_d_valore_cons` (SI, poi NO).
 - Elenco ASR della "Regione Piemonte" per la logica regionale: con quale criterio? Tutte le `tipo_ente = 'AZIENDALE'`?

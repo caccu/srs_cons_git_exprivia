@@ -56,7 +56,7 @@ Default del radio: l'SRS indica NO. La **proposta** è nessuna preselezione lato
 1. validazione: campi obbligatori, valore tra quelli ammessi, informativa corrente coerente col sotto-tipo, presa visione = true, nessun record valido già ATT;
 2. se c'è un record ANN valido, va chiuso (resta ANN/NE con la data di fine, 30/11) e storicizzato prima (UPDATE `data_fine` + INSERT `cons_s_consenso`);
 3. INSERT `cons_t_consenso`: `cf_cittadino`, `id_aura`, `nome`, `cognome` (da AURA), `sotto_tipo_consenso`, `cod_asr`, `d_informativa_id`, stato ATT con il valore scelto (oggi il primo «no» dalla Webapp Operatore scrive R/NO come il vecchio back office, ST-17; con la logica CSI è ATT/NO; i record R esistenti li migra CSI (27/11)), `valore_consenso`, `fonte_id` = Punto Assistito, `login_operazione` = CF operatore, `ruoloop_id`, `cf_delegato = NULL`, `data_acquisizione = NOW()`, `uuid`;
-   - **regionale**: N record, uno per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`. Se il sotto-tipo non ha aziende collegate (oggi TELEMED) il salvataggio è rifiutato con errore applicativo («Consenso non configurato: nessuna azienda collegata») e il form lo segnala già al caricamento (BE-05, 09/10/2026);
+   - **regionale**: N record, uno per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`. Se il sotto-tipo non ha aziende collegate (oggi TELEMED nei dati di sviluppo; i collegamenti mancanti li aggiunge CSI da CDU-12, DEV-08) il salvataggio è rifiutato con errore applicativo («Consenso non configurato: nessuna azienda collegata») e il form lo segnala già al caricamento (BE-05, 09/10/2026);
    - **aziendale**: un record per l'azienda scelta (vedi punto aperto 4);
 4. INSERT `csi_log_audit` (`operazione = 'insert'`, `ogg_oper = 'cons_t_consenso'`, `key_oper`);
 5. INSERT `cons_t_notifica` (`DA_INVIARE`) per ogni endpoint attivo del sotto-tipo/ASR.
@@ -89,7 +89,7 @@ CDU-07, CDU-08; configurazione da CDU-12/13/14; motore di storicizzazione e coda
 1. "Domande opzionali": è una sola domanda per sotto-tipo? Il DB salva un solo `valore_consenso`.
 2. ~~Consenso con `online = false`: l'operatore può rilasciarlo?~~ **Chiuso 22/10/2026 (BE-18):** sì.
 3. Default del radio. Proposta: nessuno.
-4. Aziendale: una azienda per salvataggio o più aziende insieme? Il CDU-03 ALG02 dice "un record per ogni ASR a cui l'utente appartiene", ma l'informativa può cambiare per azienda. Risposta al FE del 29/09/2026 (FE-03): una azienda per operazione, adottata nel mockup FE (M-03). Resta la verifica sull'AS-IS: se la multi-selezione è usata davvero, domanda a CSI.
-5. Descrizione estesa e testo aggiuntivo: testo semplice o HTML? Ordine dei valori ammessi (nessuna colonna d'ordine).
+4. Aziendale: una azienda per salvataggio o più aziende insieme? Il CDU-03 ALG02 dice "un record per ogni ASR a cui l'utente appartiene", ma l'informativa può cambiare per azienda. Risposta al FE del 29/09/2026 (FE-03): una azienda per operazione, adottata nel mockup FE (M-03). ~~Resta la verifica sull'AS-IS: se la multi-selezione è usata davvero, domanda a CSI.~~ Deciso 02/12/2026 senza verifica: per più aziende si ripete l'operazione.
+5. ~~Descrizione estesa e testo aggiuntivo: testo semplice o HTML? Ordine dei valori ammessi~~ Deciso 02/12/2026: HTML ripulito dal FE; valori ammessi in ordine fisso dal catalogo (SI, poi NO).
 6. ~~Valore reale di `fonte_id` per il Punto Assistito in `cons_d_fonte` (BE-01, verifica interna).~~ Chiuso il 24/11/2026: `WA_PASS`, già usato.
-7. Consensi regionali migrati in un solo record sull'ASR fittizia 999: proposta di conversione in N record, uno per azienda collegata, in attesa di CSI (DEV-07). Collegamenti mancanti per TELEMED (DEV-08).
+7. Consensi regionali: un record per ogni ASR collegata; i consensi migrati in un solo record sull'ASR 999 li adegua CSI al nuovo modello (DEV-07, 02/12/2026). TELEMED: configurazione migrata com'è in produzione, collegamenti mancanti da CDU-12 a cura di CSI (DEV-08, 02/12/2026).

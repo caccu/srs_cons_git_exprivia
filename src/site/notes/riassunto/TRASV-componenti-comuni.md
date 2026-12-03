@@ -90,7 +90,7 @@ Il rilascio di un consenso nuovo (CDU-09) fa solo i passi 4, 5, 6. Con la logica
 
 Coerenza obbligatoria (§8.4.10): `cons_t_consenso.sotto_tipo_consenso` (NOT NULL) deve coincidere con `cons_d_informativa.sotto_tipo_consenso` dell'informativa referenziata. Va garantita nel codice.
 
-**Consenso regionale**: il valore si salva N volte, una per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`, tutte con lo stesso valore. Senza aziende collegate il salvataggio è rifiutato con errore (BE-05). I consensi regionali AS-IS migrati in un solo record sull'ASR fittizia 999 sono in attesa di decisione CSI sulla conversione (DEV-07). **Consenso aziendale**: un record per coppia consenso/azienda, ogni azienda con la propria informativa.
+**Consenso regionale**: il valore si salva N volte, una per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`, tutte con lo stesso valore. Senza aziende collegate il salvataggio è rifiutato con errore (BE-05). Vale per tutti i canali: operatore, cittadino e sistemi aziendali (03/12/2026); contratti SOAP invariati, il cittadino vede un solo consenso regionale. I consensi regionali AS-IS migrati in un solo record sull'ASR 999 li adegua CSI al nuovo modello (DEV-07, 02/12/2026); la 999 resta come ente regionale «Regione Piemonte». **Consenso aziendale**: un record per coppia consenso/azienda, ogni azienda con la propria informativa.
 
 ## 5. Campi di tracciatura valorizzati dal backend
 
@@ -120,7 +120,7 @@ Il frontend non li invia mai:
 | SIA ASR (ingresso) | SOAP `/services/ConsprefService` | aziende federate, LIS | contratto invariato (DEV-03); LIS verificato su TEST, conferma produzione a CSI (INT-07) |
 | Webapp Cittadino (ingresso) | SOAP `ConsensoBeService` via APISAN | SANSOL | WSDL AS-IS, 10 operazioni, a contratto invariato (ADR-025) |
 | PUA / LCCE (Configuratore) | `getTokenInformation2` (`TokenInformationService`), SOAP del legacy riusato (il REST `/login/token-information2` è nuovo e non serve); autenticazione del SOAP da confermare (INT-09: il PDF indica la basic auth solo per il REST) | CDU-01a, dal backend (come AURA) | token monouso; `applicazione` = CONSPREF, `ipBrowser` = IP del browser passato dal BFF (altrimenti `AUTH_ER_602`); SUCCESSO = abilitato; profilo in `funzionalitaAbilitate` (ST-16); CF da header IRIDE, da confrontare **sempre** con quello restituito (SOLCONFIG SDI-01 V07); indirizzi e credenziali da CSI (INT-09) |
-| SIA ASR (ingresso REST) | nessuno in V1.0 | CDU-15/16: nel codice, non esposti (servirebbe sviluppo da parte delle ASR); CDU-17 e manutenzione fuori V1.0 (27/11) | OpenAPI dei servizi degli endpoint a cura di Exprivia (PULL-09) |
+| SIA ASR (ingresso REST) | nessuno in V1.0 | CDU-15/16: nel codice, non esposti (servirebbe sviluppo da parte delle ASR); CDU-17 e manutenzione fuori V1.0 (27/11) | ~~OpenAPI dei servizi degli endpoint a cura di Exprivia (PULL-09)~~ non serve più (02/12/2026) |
 | Notificatore UNP (`notify-mb`) | REST | BATCH-02 | in V1.0 solo la notifica di annullamento al cittadino; resta aperta (ST-18); canale scelto da UNP in base alle preferenze del cittadino |
 | Notificatore di Deleghe | REST | conferma rilascio al cittadino/delegato dopo `COMPLETATO` | è `notify-mb`, la stessa API dell'UNP (INT-10 chiuso il 20/11/2026); ADR-012 resta valido per il momento dell'invio |
 | Gestione Deleghe | — | nessuno | fuori perimetro |
@@ -130,7 +130,7 @@ Client SOAP: **Apache CXF** (`cxf-spring-boot-starter-jaxws`), Spring-WS solo co
 ## 8. Errori
 
 - Formato **RFC 7807** (`application/problem+json`) per tutti i 4xx/5xx REST (ADR-018).
-- Proposta in verifica CSI (DEV-04): 502 per sistema esterno irraggiungibile, 409 per vincolo DB violato, 503 per DB non disponibile. Ipotesi: applicarla solo ai servizi REST nuovi e a quelli del FE Operatore, lasciando invariati i contratti AS-IS (Webapp Cittadino, SOAP).
+- Deciso 03/12/2026 (DEV-04, dopo la risposta CSI): stessi casi di errore su tutti i canali, perché la logica di business è la stessa. Sui REST 502 sistema esterno irraggiungibile, 409 vincolo DB violato, 503 DB non disponibile; sui servizi SOAP (Webapp Cittadino, aziende) gli stessi casi con il formato di errore di oggi.
 
 ## 9. Form Renderer dinamico (ADR-008, ADR-023, risposta FE 01/10/2026)
 

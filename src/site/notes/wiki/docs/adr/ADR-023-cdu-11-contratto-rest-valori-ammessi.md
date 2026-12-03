@@ -37,6 +37,7 @@ L'endpoint AS-IS riceve l'intero oggetto `Informativa` con la lista `consenso_li
   - Il BE ha già un endpoint equivalente, con lo stesso motore di storicizzazione di CDU-05: viene adeguato a questa forma, così il FE sviluppa da subito sul contratto definitivo.
 - **Valori ammessi** esposti nel campo `valori_ammessi: [{valore, descrizione}]` della risposta che carica il consenso: una sola chiamata dal FE. Fonte: `cons_r_consenso_valore` (sotto-tipo ↔ valore, con validità), descrizioni in `cons_d_valore_cons`. È l'applicazione di [[wiki/docs/adr/ADR-008-ssot-form-renderer\|ADR-008]] al campo valore.
 - **`cons_r_consenso_valore`** non esiste nel DB AS-IS: la crea e la popola il **team BE Exprivia** in migrazione, con SI/NO per tutti i sotto-tipi esistenti. I sotto-tipi nuovi li popola CDU-12.
+- 🆕 **Ordine dei valori ammessi (decisione Exprivia, 02/12/2026):** nessuna colonna d'ordine in `cons_r_consenso_valore`; il BE restituisce i valori in ordine fisso dal catalogo `cons_d_valore_cons` (SI, poi NO), uguale per tutti i consensi. È la stessa scelta di [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]] per i campi del form (ordine fissato dal BE).
 
 ## Consequences
 

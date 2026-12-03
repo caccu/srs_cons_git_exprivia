@@ -66,14 +66,14 @@ Prima dei singoli CDU conviene leggere [TRASV-componenti-comuni.md](TRASV-compon
 
 L'ordine segue le dipendenze reali tra i pezzi.
 
-1. **Fondamenta**: schema DB TO-BE e script di migrazione (colonne nuove: `online` e `stato_elaborazione` su `cons_d_informativa`, mentre `annulla_consensi` non serve più con la logica stati CSI del 23/11/2026; `tipo_ente` su `cons_d_asr`; `stato_allineamento` su `cons_r_asr_endpoint`; tabelle nuove come `cons_r_consenso_valore` popolata SI/NO, `cons_t_traccia_serv_est`, `cons_t_batch_errori`, `cons_d_asr_destinazione`), audit, gestione errori, sicurezza PUA.
+1. **Fondamenta**: schema DB TO-BE e script di migrazione (colonne nuove: `online` e `stato_elaborazione` su `cons_d_informativa`, mentre `annulla_consensi` non serve più con la logica stati CSI del 23/11/2026; `tipo_ente` su `cons_d_asr`; `stato_allineamento` su `cons_r_asr_endpoint` (fuori V1.0 dal 27/11); tabelle nuove come `cons_r_consenso_valore` popolata SI/NO, `cons_t_traccia_serv_est`, `cons_t_batch_errori`, `cons_d_asr_destinazione`), audit, gestione errori, sicurezza PUA.
 2. **CDU-01a** (accesso) e **CDU-07** (ricerca AURA): senza questi non si entra nella webapp.
 3. **CDU-08** (elenco consensi) e **CDU-06** (scarico informativa).
 4. **Motore di storicizzazione + coda notifiche**, poi **CDU-11/05** (il più semplice dei tre form), quindi **CDU-09** e **CDU-10** sul Form Renderer.
 5. **BATCH-01** (consuma la coda creata al punto 4).
 6. **Back Office**: CDU-12 → CDU-13 → CDU-14 (CDU-12 popola le tabelle che il Form Renderer legge).
 7. **BATCH-02** (scatta dalle informative gestite in CDU-13).
-8. **Allineamento e manutenzione**: ⛔ fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026): il pregresso di un nuovo endpoint lo migrano le ASR fuori linea, CSI fa un export se serve. Resta la gestione del nuovo endpoint da CDU-14; OpenAPI dei servizi degli endpoint (PULL-09). I REST di CDU-15/16 per i SIA restano nel codice, non esposti.
+8. **Allineamento e manutenzione**: ⛔ fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026): il pregresso di un nuovo endpoint lo migrano le ASR fuori linea, CSI fa un export se serve. Resta la gestione del nuovo endpoint da CDU-14; ~~OpenAPI dei servizi degli endpoint (PULL-09)~~ non serve più (02/12/2026). I REST di CDU-15/16 per i SIA restano nel codice, non esposti.
 9. **Backend area Cittadino** a iso-funzionalità, in parallelo: SOAP `ConsensoBeService` con lo stesso WSDL (ADR-025).
 
 ## 5. Punti aperti trasversali (da tenere d'occhio)
@@ -81,12 +81,12 @@ L'ordine segue le dipendenze reali tra i pezzi.
 | Punto | Impatto | Stato |
 |---|---|---|
 | Contratto Webapp Cittadino = SOAP `ConsensoBeService` via APISAN (ADR-025, 10 operazioni, 9 usate da SANSOL) | Non regressione del BE Cittadino | Solo conferma CSI (INT-06/INT-08) |
-| DEV-04: codici HTTP 502/409/503 per errori esterni/DB | Contratto errori FE e integrazioni | In verifica CSI |
+| DEV-04: codici HTTP 502/409/503 per errori esterni/DB | Contratto errori FE e integrazioni | Chiuso 03/12/2026: stessi casi su REST e SOAP |
 | ~~DEV-05: BE raggiungibile solo dal Gateway APIMBBONE~~ | Sicurezza CDU-15/16/17 | Superato da ADR-027 (nessun API Manager) |
-| ST-11: CDU-17 e manutenzione in V1.0 solo dall'operatore, con CSV identico all'AS-IS (proposta A+D; vincolo: nessun lavoro per le ASR) | Sicurezza SIA | ✅ Chiuso 27/11/2026: CSI non vuole lo snapshot, allineamento fuori linea; manutenzione fuori V1.0; aperte le domande sui certificati. ~~Mutual TLS (decisione dedotta)~~: `ConsprefService` usa la firma WS-Security (verifica sul codice del 06/11/2026) |
-| DEV-01: `modifyToRevoked` AS-IS e regola di esclusione aziende con endpoint dismessi (ASR 904 da ripristinare) | CDU-08/09/14, elenco ASR | Parziale; regola provvisoria: almeno un endpoint attivo (BE-16) |
+| ST-11: CDU-17 e manutenzione in V1.0 solo dall'operatore, con CSV identico all'AS-IS (proposta A+D; vincolo: nessun lavoro per le ASR) | Sicurezza SIA | ✅ Chiuso 27/11/2026: CSI non vuole lo snapshot, allineamento fuori linea; manutenzione fuori V1.0; domande sui certificati chiuse il 02/12/2026 (si replica il vecchio sistema; certificati di produzione a cura di CSI). ~~Mutual TLS (decisione dedotta)~~: `ConsprefService` usa la firma WS-Security (verifica sul codice del 06/11/2026) |
+| DEV-01: `modifyToRevoked` AS-IS e regola di esclusione aziende con endpoint dismessi (ASR 904 da ripristinare) | CDU-08/09/14, elenco ASR | Da confermare con CSI: resta «almeno un endpoint attivo» (BE-16); domanda riformulata il 02/12/2026 |
 | Valore effettivo di `fonte_id` per il Punto Assistito (`PASS` etichetta logica, es. `WA_PASS` nel DB AS-IS). Nel contratto SOAP (documento CPROL v02c): tipo fonte `PASS`, codice fonte `WA_PASS` | CDU-09/10/11 | Da verificare su `cons_d_fonte` |
 | INT-10: Notificatore di Deleghe = `notify-mb` | avviso al cittadino dopo `COMPLETATO` (BATCH-01) | ✅ Chiuso 20/11/2026: sì, stesso servizio (collega Exprivia) |
-| Regole residue del Form Renderer: domande multiple, default del radio, HTML nei parametri. Chiuse: `online = NO` lato operatore (BE-18); una azienda per operazione (FE-03, resta la verifica AS-IS) | CDU-09/10/11 | Da inviare a CSI |
+| Regole residue del Form Renderer: domande multiple, default del radio, ~~HTML nei parametri~~ (HTML ripulito dal FE, 02/12/2026). Chiuse: `online = NO` lato operatore (BE-18); una azienda per operazione (FE-03, deciso 02/12/2026 senza verifica AS-IS) | CDU-09/10/11 | Da inviare a CSI |
 | Stato `IN_MANUTENZIONE` e modello dati start/stop | Manutenzione endpoint | Chiuso (02/11/2026, SRS rev. 1.29): colonna `cons_t_endpoint.stato_endpoint` (`ATTIVO`, `IN_MANUTENZIONE`), separata da `stato_allineamento`; ripresa con `stato = ATTIVO`. In V1.0 la manutenzione la imposta e la toglie l'operatore da CDU-14, su richiesta dell'azienda (proposta A+D, BE-25 e BE-25b). ⏸ 27/11/2026: manutenzione fuori dal flusso di sviluppo V1.0, BE-25 e BE-25b pending. |
 | Infrastruttura IaaS: ingress/TLS, segreti, scaling | Deploy | Aperto con CSI |

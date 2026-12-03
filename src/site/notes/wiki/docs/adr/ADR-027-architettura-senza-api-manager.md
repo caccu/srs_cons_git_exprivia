@@ -55,7 +55,8 @@ Casi d'uso coinvolti:
 >   - nelle notifiche in uscita il certificato client TLS è impostato a livello di JVM o di server?
 >   - `cert_test_2024` è il certificato giusto per la produzione?
 >   - il legame tra certificato e azienda manca anche nell'AS-IS: è un rischio accettato o va aggiunto?
-> Unresolved.
+> ~~Unresolved.~~
+> ✅ **Risolto 02/12/2026:** la prima domanda è superata dalle risposte CSI del 27/11 (snapshot fuori V1.0). Domande sui certificati: il nuovo backend replica il vecchio sistema (firma WS-Security in ingresso e sulle notifiche, keystore, nessun legame tra certificato e azienda); certificati, keystore e configurazione TLS di produzione a cura di CSI.
 
 ## Consequences
 

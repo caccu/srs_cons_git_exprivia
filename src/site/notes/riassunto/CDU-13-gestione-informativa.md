@@ -69,8 +69,8 @@ Il contratto `Informativa` AS-IS (`id_informativa, desc_informativa, html_inform
 ## Come svilupparlo
 
 **Backend**
-- `GET /api/v1/backoffice/informative?sotto_tipo_consenso=...` (storico delle versioni), `GET /api/v1/backoffice/informative/{id}`, `POST /api/v1/backoffice/informative` (multipart per il PDF), `PATCH /api/v1/backoffice/informative/{id}` per impostare la scadenza. Modifica di una versione già in uso: vedi DEV-09 (proposta: in vigore solo `desc_informativa` e `data_scadenza`).
-- Servizio di storage del PDF (percorso su IaaS da definire con CSI). Lo stesso file è servito da CDU-06.
+- `GET /api/v1/backoffice/informative?sotto_tipo_consenso=...` (storico delle versioni), `GET /api/v1/backoffice/informative/{id}`, `POST /api/v1/backoffice/informative` (multipart per il PDF), `PATCH /api/v1/backoffice/informative/{id}` per impostare la scadenza. Modifica di una versione già in uso: vedi DEV-09 (deciso 02/12/2026: prima della decorrenza tutto modificabile, dopo solo `data_scadenza`).
+- Servizio di storage del PDF su file system (DEV-11). Lo stesso file è servito da CDU-06.
 - Validazione: date coerenti, nessuna sovrapposizione anomala tra versioni dello stesso sotto-tipo (regola da fissare).
 - Migrazione: aggiungere `online` e `stato_elaborazione`. Per le informative esistenti (CPROL, TELEMED) `online = true`, il default della maschera (BE-08). `annulla_consensi` non serve più (logica CSI).
 
@@ -88,8 +88,8 @@ CDU-12 (sotto-tipi); storage; a valle BATCH-02, CDU-06 e il Form Renderer.
 
 - ~~Codice/versione dell'informativa~~ **Deciso 06/10/2026:** nessuna colonna `versione`. La versione è la riga stessa (`d_informativa_id`), ordinata per `data_decorrenza`; CDU-15 espone solo `informativa.id` e le date.
 - ~~Storage dei PDF su IaaS → DEV-11~~ Chiuso il 18/11: PDF su file system; caricamento fino a 10 MB, oltre il limite errore nel formato standard (dev BE, 24/11/2026). `pdf_informativa`: indirizzo web per le informative migrate, file system per le nuove (dev BE, 24/11/2026).
-- Correzione di una versione già pubblicata (es. refuso) → **DEV-09**. Proposta: non in vigore tutto modificabile; in vigore solo `desc_informativa` e `data_scadenza`; HTML e PDF solo come errata corrige autorizzata, con audit.
+- Correzione di una versione già pubblicata (es. refuso) → **DEV-09** chiuso il 02/12/2026: prima della decorrenza tutto modificabile; in vigore solo `data_scadenza` (il testo accettato dal cittadino non può cambiare); un errore si corregge con una nuova versione.
 - Prima informativa propria di un'azienda che usava la generale → **DEV-10** chiuso il 23/11/2026: CSI risponde che non è possibile uno scambio tra tipologie di consenso; la generale resta valida e i consensi già espressi non scadono.
 - ~~Rapporto con i flag Online/Annulla della maschera CDU-12~~ **Chiuso 22/10/2026:** la maschera CDU-12 non li ha più (SRS rev. 1.19).
 - «Informativa generale» e «Aziende associate» si escludono: con la generale spuntata l'elenco aziende va disabilitato (rifinitura FE N-01, ancora parziale nel mockup rev. 12).
-- Associazione di aziende a un'informativa già pubblicata: il mockup non la prevede; il vincolo e l'eventuale associazione prima della decorrenza vanno concordati con il BE (R-01).
+- ~~Associazione di aziende a un'informativa già pubblicata: il mockup non la prevede; il vincolo e l'eventuale associazione prima della decorrenza vanno concordati con il BE (R-01).~~ **Deciso 02/12/2026 (DEV-09):** le aziende associate si modificano solo prima della decorrenza.

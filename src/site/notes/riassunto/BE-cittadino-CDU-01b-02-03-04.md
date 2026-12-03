@@ -33,7 +33,8 @@ Restano i due motori dell'AS-IS: il motore legacy serve il cittadino, l'ALG02 l'
 
 ## Vincoli da rispettare
 
-- **Contratto invariato** verso la Webapp Cittadino, errori compresi: la classificazione 502/409/503 (DEV-04) non si applica a questi servizi.
+- **Contratto invariato** verso la Webapp Cittadino, errori compresi: gli errori seguono gli stessi casi del back office (DEV-04, 03/12/2026) nel formato di errore SOAP di oggi.
+- **Consenso regionale (03/12/2026):** si salva con un record per ogni ASR collegata e si notifica, come dalla webapp operatore; senza aziende collegate non si salva (BE-05). Il cittadino vede un solo consenso regionale.
 - **Deleghe fuori perimetro**: il BE non chiama Gestione Deleghe e non verifica la delega (verificata a monte). Riceve il CF del delegato nella richiesta SOAP e lo registra in `cons_t_consenso.cf_delegato` (DEV-02, BE-13). Il nome del campo è quello del WSDL.
 - Flag `verificaAura` di `consultaConsensoBe`: il legacy non lo legge mai e verifica **sempre** su AURA. Il nuovo servizio mantiene il campo e lo stesso comportamento (BE-14).
 - Nessun blocco di allineamento o manutenzione in V1.0 (27/11); stessa scrittura della coda notifiche.

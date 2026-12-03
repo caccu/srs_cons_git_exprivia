@@ -14,6 +14,7 @@
 - **Modello precedente.** Cinque stati: NON_ESPRESSO, ATTIVO, NEGATO, SCADUTO, ANNULLATO. Alla scadenza dell'informativa BATCH-02 sceglieva SCADUTO o ANNULLATO in base al flag `annulla_consensi` ([[wiki/docs/adr/ADR-016-scaduto-async-batch-02\|ADR-016]]). Il codice S aveva due significati: record superato nell'AS-IS, SCADUTO nel TO-BE ([[wiki/sources/2026-10-27-revisione-be-slide-domande\|2026-10-27-revisione-be-slide-domande]]).
 - **23/11/2026.** CSI ha inviato la logica TO-BE V01 ([[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|2026-11-23-passaggi-stato-consenso-csi]]). L'abbiamo adottata come riferimento lo stesso giorno e abbiamo raccolto i dettagli aperti in ST-18.
 - **27/11/2026.** Le risposte CSI ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|2026-11-27-risposte-csi-riscontro-stati-cdu17]]) chiudono ST-18, salvo l'avviso UNP al cittadino.
+- **02/12/2026.** Chiuso anche l'avviso UNP: lo prevede il requisito CSI V03.
 - **30/11/2026.** Il dev BE ha adeguato il backend e ha chiesto come trattare i casi che la V01 non descrive ([[wiki/sources/2026-11-30-risposte-dev-be-stati-endpoint\|2026-11-30-risposte-dev-be-stati-endpoint]]).
 
 ## Decision
@@ -74,7 +75,7 @@ Adottiamo la macchina a stati della logica CSI V01. Stato e valore sono separati
 
 ## Open issues
 
-- Avviso UNP al cittadino sull'annullamento: aperto (ST-18).
+- ~~Avviso UNP al cittadino sull'annullamento: aperto (ST-18).~~ Chiuso il 02/12/2026: si fa, requisito CSI V03.
 - Accettazione di NE da parte delle aziende e stati su `ConsensoBeService`: a carico di CSI.
 - Allineamento dell'SRS: da decidere.
 

@@ -44,7 +44,7 @@ Operatore autenticato via PUA (CDU-01a).
 - Autenticazione **WS-Security UsernameToken, PasswordText**, con credenziali IRIS fornite da CSI e iniettate da variabile d'ambiente.
 - Endpoint REST, ad esempio `GET /assistiti?cf=...` oppure `GET /assistiti?cognome=&nome=&dataNascita=`, che restituisce la lista normalizzata (stessi campi del `Cittadino` AS-IS).
 - Ogni chiamata AURA va tracciata in **`cons_t_traccia_serv_est`** (servizio, operazione, CF assistito, request/response, esito, errore, `audit_id`). È obbligatorio.
-- Errori: AURA irraggiungibile → proposta 502 (DEV-04 in verifica); nessun risultato → lista vuota oppure 404, da concordare con il FE.
+- Errori: AURA irraggiungibile → 502 (DEV-04, 03/12/2026); nessun risultato → lista vuota oppure 404, da concordare con il FE.
 - Validazione formale del CF anche lato BE.
 - Conservare in sessione/contesto l'`id_aura` e i dati anagrafici: servono poi per scrivere `cons_t_consenso` (`id_aura`, `nome`, `cognome`).
 

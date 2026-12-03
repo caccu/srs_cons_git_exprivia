@@ -137,8 +137,8 @@ ADR con open issues:
 - **ADR-021**: correggere SRS §1/§2/§3 e catalogo CDU per riflettere il perimetro (solo dopo conferma utente) — **recependo la precisazione FE/BE del 22/09/2026**; ~~verificare compatibilità dati/API con Webapp Cittadino esistente~~ ✅ chiuso 22/09/2026 (**sì, deve restare compatibile**); nuovo aperto: elenco endpoint AS-IS invocati dalla Webapp Cittadino come riferimento di non-regressione; ✅ Deleghe fuori perimetro anche lato BE (25/09/2026)
 - **ADR-022**: collocazione nell'SRS (CDU-06 a due attori o CDU-09/10), verifica `pdf_informativa` valorizzato, informative storiche sì/no, voce backlog FE
 - **ADR-023**: aggiornamento OpenAPI BE Operatore
-- **ADR-024**: campo destinazione nell'OpenAPI dei servizi endpoint per le aziende (PULL-09)
-- **ADR-028**: avviso UNP al cittadino sull'annullamento (ST-18); accettazione di NE e stati su `ConsensoBeService` a carico di CSI
+- ~~**ADR-024**: campo destinazione nell'OpenAPI dei servizi endpoint per le aziende (PULL-09)~~ chiuso il 02/12/2026
+- **ADR-028**: accettazione di NE e stati su `ConsensoBeService` a carico di CSI
 
 ---
 

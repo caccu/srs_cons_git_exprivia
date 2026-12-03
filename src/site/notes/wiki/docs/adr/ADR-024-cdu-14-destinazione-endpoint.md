@@ -64,7 +64,7 @@ Le chiamate in uscita verso il SIA previste dall'SRS sono due:
 
 ## Open issues
 
-- Aggiornare l'OpenAPI dei servizi endpoint della webapp (PULL-09) con il campo destinazione. I servizi endpoint non sono esposti alle aziende (ADR-027).
+- ~~Aggiornare l'OpenAPI dei servizi endpoint della webapp (PULL-09) con il campo destinazione.~~ Non serve più: PULL-09 chiuso il 02/12/2026. I servizi endpoint non sono esposti alle aziende (ADR-027).
 
 ## References
 

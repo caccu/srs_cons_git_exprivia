@@ -73,5 +73,5 @@ Il BE ha già un endpoint equivalente con lo stesso motore: va adeguato a questa
 ## Punti aperti
 
 - Valore effettivo di `fonte_id`.
-- Ordine di presentazione dei `valori_ammessi` (manca una colonna d'ordine).
-- Consensi regionali migrati in un solo record sull'ASR fittizia 999: il nuovo valore va applicato a tutte le ASR collegate, quindi serve la conversione proposta in DEV-07 (in attesa di CSI).
+- ~~Ordine di presentazione dei `valori_ammessi`~~ Deciso 02/12/2026: ordine fisso dal catalogo `cons_d_valore_cons` (SI, poi NO), senza colonna nuova.
+- Consensi regionali: il nuovo valore va applicato a tutte le ASR collegate. I consensi migrati in un solo record sull'ASR 999 li adegua CSI al nuovo modello (DEV-07, 02/12/2026).
