@@ -55,7 +55,7 @@ PUT /consensi/{cfAssistito}/valore
 ## Logica di backend
 
 1. Validazione: record valido esistente in stato ATT, altrimenti 409. Nuovo valore ≠ attuale e presente in `cons_r_consenso_valore` per il sotto-tipo (validità attiva). `cod_asr` obbligatorio per gli aziendali, null per i regionali.
-2. Per ogni record coinvolto (1 per aziendale, N per regionale) si applica l'algoritmo canonico: UPDATE chiusura → INSERT `cons_s_consenso` → INSERT nuovo `cons_t_consenso` (stesso `d_informativa_id`, stato ATT con il nuovo valore; il record chiuso passa a SCA) → `csi_log_audit` → `cons_t_notifica` per gli endpoint attivi. Oggi il passaggio da sì a no scrive R/NO, come il vecchio back office (ST-17); con la logica CSI è ATT/NO. I record R esistenti li migra CSI (27/11).
+2. Per ogni azienda collegata (1 per aziendale, N per regionale); dove il record manca (azienda collegata dopo l'espressione) si scrive la prima espressione con SRV-03 (04/12/2026). Per le aziende con il record si applica l'algoritmo canonico: UPDATE chiusura → INSERT `cons_s_consenso` → INSERT nuovo `cons_t_consenso` (stesso `d_informativa_id`, stato ATT con il nuovo valore; il record chiuso passa a SCA) → `csi_log_audit` → `cons_t_notifica` per gli endpoint attivi. Oggi il passaggio da sì a no scrive R/NO, come il vecchio back office (ST-17); con la logica CSI è ATT/NO. I record R esistenti li migra CSI (27/11).
 3. Transazione unica. Rollback totale se fallisce un passo.
 
 Il BE ha già un endpoint equivalente con lo stesso motore: va adeguato a questa forma.
