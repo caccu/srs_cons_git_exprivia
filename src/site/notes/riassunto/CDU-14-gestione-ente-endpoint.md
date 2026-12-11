@@ -63,7 +63,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
   2. INSERT `cons_r_asr_endpoint` (`cod_asr`, `endp_id`, validità, ~~`stato_allineamento = 'DA_ALLINEARE'`~~ (non in V1.0));
   3. per ogni sotto-tipo: INSERT `cons_r_sotto_tipo_cons_asr_endpoint`;
   4. alla creazione di un endpoint `NOTIFICA_CONSENSO`, o quando un endpoint di quel tipo già esistente viene associato a un ente (caso CDU-17; non in modifica): avviso out-of-band «nuovo endpoint da allineare» in base al parametro di canale, tracciato in `cons_t_traccia_serv_est` (dettaglio sotto).
-- Eliminazione: logica (`valida_fine` / `data_cancellazione`), non fisica. Gli endpoint dismessi escludono l'azienda dagli elenchi. Regola provvisoria: azienda visibile con almeno un endpoint attivo (BE-16); DEV-01 da confermare con CSI.
+- Eliminazione: logica (`valida_fine` / `data_cancellazione`), non fisica. Un'azienda senza endpoint attivi non si propone più nella raccolta del consenso (cittadino, Punto Assistito), ma resta negli elenchi di configurazione (CDU-12, CDU-13) finché l'ente è attivo (DEV-01, risposta CSI 10/12/2026).
 - Destinazione (ADR-024): solo gli endpoint `NOTIFICA_CONSENSO` (o senza destinazione) ricevono le notifiche e partecipano all'allineamento. L'URL del webhook out-of-band è un endpoint `WEBHOOK_ALLINEAMENTO` dell'ente, senza `stato_allineamento`; se manca, il webhook non parte e l'errore va in `cons_t_traccia_serv_est`.
 - Avviso «nuovo endpoint da allineare», comportamento del codice (riscontro del dev BE, 12/11/2026):
   - e-mail: ~~va all'indirizzo del campo facoltativo `notifica_email` dell'endpoint~~ va ai contatti dell'endpoint (ST-19, punto sotto). Mittente `noreply@consensi.piemonte.it` (provvisorio: va in configurazione; server SMTP e mittente di produzione in carico a CSI, BE-24), oggetto «CONSPREF - Nuovo endpoint da allineare (endp_id N)». L'esito (accettata dal server SMTP o errore) va in `cons_t_traccia_serv_est`;
@@ -72,7 +72,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
   - con il vecchio predefinito `ENTRAMBI`: senza indirizzo non partiva nulla e non si tracciava nulla; senza endpoint webhook si tracciava ogni volta l'errore «webhook assente»;
   - con `EMAIL` (V1.0): il webhook non parte in nessun caso e l'errore «webhook assente» sparisce; senza indirizzo l'avviso non parte e si traccia l'errore «e-mail assente»;
   - l'endpoint `WEBHOOK_ALLINEAMENTO` di prova sul DEV non va portato negli ambienti successivi.
-- Disattivazione ente (requisito CSI V03, SRS rev. 1.12 §6.14): la fine validità si propaga a `cons_r_asr_endpoint`, `cons_r_sotto_tipo_cons_asr_endpoint` e `cons_r_informativa_asr`; l'eliminazione di un endpoint chiude anche i suoi legami. Blocchi su modifica/disattivazione: da chiedere a CSI (DEV-12).
+- Disattivazione ente (requisito CSI V03, SRS rev. 1.12 §6.14): la fine validità si propaga a `cons_r_asr_endpoint`, `cons_r_sotto_tipo_cons_asr_endpoint` e `cons_r_informativa_asr`; l'eliminazione di un endpoint chiude anche i suoi legami. ~~Blocchi su modifica/disattivazione: da chiedere a CSI (DEV-12).~~ Nessun blocco su modifica o disattivazione (DEV-12, risposta CSI 23/11/2026).
 - Effetti su altri CDU: ~~CDU-09/10/11 non generano notifiche verso endpoint `IN_CORSO` e bloccano l'acquisizione per i sotto-tipi associati all'endpoint finché l'allineamento è in corso.~~ (nessun blocco di allineamento in V1.0, 27/11). BATCH-01 legge l'URL di destinazione.
 
 ## Servizi per allineamento e manutenzione (⛔ fuori V1.0 dal 27/11)

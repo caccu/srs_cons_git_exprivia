@@ -41,7 +41,7 @@ Dopo la consegna alle aziende (stato `COMPLETATO`), parte la conferma al cittadi
 | d_informativa_id | hidden | sì | informativa corrente mostrata |
 | cod_asr | hidden | per aziendale | null per regionale |
 
-Default del radio: l'SRS indica NO. La **proposta** è nessuna preselezione lato operatore, da confermare con CSI.
+Default del radio: nessuna preselezione lato operatore, l'operatore sceglie sempre SÌ o NO (decisione Exprivia dell'11/12/2026; l'SRS indicava NO).
 
 ## Logica di backend
 
@@ -76,7 +76,7 @@ POST /consensi/{cfAssistito}
 
 ## Come svilupparlo
 
-**Backend**: servizio di caricamento del form (condiviso con CDU-10/11) + servizio di rilascio che usa il motore di storicizzazione comune. Test su consenso regionale (N record + N×endpoint notifiche), aziendale, ANN → nuovo, blocco `IN_CORSO`.
+**Backend**: servizio di caricamento del form (condiviso con CDU-10/11) + servizio di rilascio che usa il motore di storicizzazione comune. Test su consenso regionale (N record + N×endpoint notifiche), aziendale, ANN → nuovo.
 
 **Frontend**: componente **Form Renderer** unico (lo stesso di CDU-10/11), ordine dei blocchi fisso, regole dal campo `regole`, visualizzazione PDF via CDU-06.
 
@@ -84,11 +84,11 @@ POST /consensi/{cfAssistito}
 
 CDU-07, CDU-08; configurazione da CDU-12/13/14; motore di storicizzazione e coda notifiche; BATCH-01.
 
-## Punti aperti (regole di business da chiedere a CSI)
+## Punti aperti (regole di business), tutti chiusi
 
-1. "Domande opzionali": è una sola domanda per sotto-tipo? Il DB salva un solo `valore_consenso`.
+1. ~~"Domande opzionali": è una sola domanda per sotto-tipo? Il DB salva un solo `valore_consenso`.~~ **Chiuso 23/11/2026 (FE-08, risposta CSI 2.5):** una sola domanda per sotto-tipo, con i campi di sola visualizzazione.
 2. ~~Consenso con `online = false`: l'operatore può rilasciarlo?~~ **Chiuso 22/10/2026 (BE-18):** sì.
-3. Default del radio. Proposta: nessuno.
+3. ~~Default del radio.~~ **Deciso 11/12/2026 (Exprivia):** nessuna preselezione.
 4. Aziendale: una azienda per salvataggio o più aziende insieme? Il CDU-03 ALG02 dice "un record per ogni ASR a cui l'utente appartiene", ma l'informativa può cambiare per azienda. Risposta al FE del 29/09/2026 (FE-03): una azienda per operazione, adottata nel mockup FE (M-03). ~~Resta la verifica sull'AS-IS: se la multi-selezione è usata davvero, domanda a CSI.~~ Deciso 02/12/2026 senza verifica: per più aziende si ripete l'operazione.
 5. ~~Descrizione estesa e testo aggiuntivo: testo semplice o HTML? Ordine dei valori ammessi~~ Deciso 02/12/2026: HTML ripulito dal FE; valori ammessi in ordine fisso dal catalogo (SI, poi NO).
 6. ~~Valore reale di `fonte_id` per il Punto Assistito in `cons_d_fonte` (BE-01, verifica interna).~~ Chiuso il 24/11/2026: `WA_PASS`, già usato.

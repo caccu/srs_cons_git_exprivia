@@ -58,7 +58,7 @@ Due comportamenti AS-IS da **non** replicare così come sono:
   - `tipo_stato`, `valore_consenso`, `data_acquisizione`, `d_informativa_id` + descrizione;
   - lo stato dell'endpoint dell'azienda (`stato_allineamento`, manutenzione). Per la manutenzione il BE usa `aziendaInManutenzione` e `statoEndpoint`, aggiunti anche al servizio legacy `informativa/find` da cui il FE costruisce la lista (righe da concordare tra BE e FE, 02/11/2026). ⛔ Allineamento e manutenzione fuori V1.0 dal 27/11.
 - Le **azioni** le ricava il FE da stato del consenso, flag `online` e stato dell'endpoint: un calcolo lato BE non è requisito di SRS né wiki (BE-20, 22/10/2026). Non va confuso con `valori_ammessi`, che è requisito (ADR-023).
-- Elenco ASR: da `cons_d_asr` e `cons_r_sotto_tipo_cons_asr_endpoint` / `cons_r_asr_endpoint`, escludendo le aziende senza endpoint validi. Regola provvisoria: azienda mostrata se ha almeno un endpoint attivo (BE-16), in attesa di DEV-01.
+- Elenco ASR: da `cons_d_asr` e `cons_r_sotto_tipo_cons_asr_endpoint` / `cons_r_asr_endpoint`, escludendo le aziende senza endpoint validi: azienda mostrata solo se ha almeno un endpoint attivo (BE-16, confermata da CSI il 10/12/2026, DEV-01).
 - Audit della consultazione in `csi_log_audit` (operazione su dati sanitari dell'assistito).
 
 **Frontend**
@@ -72,6 +72,6 @@ CDU-07; dati configurati da CDU-12/13/14 (sotto-tipi, informative, enti, endpoin
 
 ## Punti aperti
 
-- Regola esatta di esclusione delle "aziende con endpoint dismessi": basta un endpoint dismesso o devono esserlo tutti? Vale solo per l'elenco o anche per la raccolta? Provvisoria: almeno un endpoint attivo (BE-16). Domanda a CSI in **DEV-01**.
-- `modifyToRevoked` AS-IS senza risposta CSI: chiedere di nuovo o chiudere con decisione interna.
+- ~~Regola esatta di esclusione delle "aziende con endpoint dismessi": basta un endpoint dismesso o devono esserlo tutti? Vale solo per l'elenco o anche per la raccolta?~~ **Chiuso 10/12/2026 (DEV-01, risposta CSI):** nella raccolta l'azienda si propone solo con almeno un endpoint attivo, sia nell'elenco sia nel salvataggio. La regola non vale per la configurazione da back office (CDU-12, CDU-13).
+- ~~`modifyToRevoked` AS-IS senza risposta CSI: chiedere di nuovo o chiudere con decisione interna.~~ **Chiuso 27/10/2026 (decisione interna):** non si riporta, i nuovi servizi creano il NO in un passo.
 - ~~Comportamento per l'operatore dei consensi con `online = false`~~ **Chiuso 22/10/2026 (BE-18):** l'operatore può rilasciarli e modificarli; il flag limita solo il canale cittadino (SRS §8.4.5).

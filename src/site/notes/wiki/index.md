@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/index/","title":"Wiki Index","tags":["gardenEntry"],"dg-note-properties":{"title":"Wiki Index","aliases":["Wiki Index"],"type":"index","updated":"2026-12-03"}}
+{"dg-publish":true,"permalink":"/wiki/index/","title":"Wiki Index","tags":["gardenEntry"],"dg-note-properties":{"title":"Wiki Index","aliases":["Wiki Index"],"type":"index","updated":"2026-12-11"}}
 ---
 
 
@@ -91,6 +91,7 @@ Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazion
 - [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|Passaggi di stato del consenso — logica TO-BE CSI V01 (23/11/2026)]] — stati ATT/SCA/ANN, valori SI/NO/NE; mai espresso = nessun record; annullamento automatico ad ANN/NE notificato alle aziende; senza flag `annulla_consensi`
 - [[wiki/sources/2026-11-24-revisione-be-deck-glossario\|Revisione dev BE del deck tecnico con glossario (24/11/2026)]] — stato del codice al 24/11: CDU-01a sviluppato, CDU-07 solo FindProfiliAnagrafici (senza ASR di appartenenza), CDU-06 senza 404, ruoloop_id vuoto, A-01/A-02 fatti, ritentativi BATCH-01 nel codice, BE-01 chiuso (7 pagine toccate)
 - [[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|Risposte CSI al riscontro sui passaggi di stato e su CDU-17 (27/11/2026)]] — annullamento sullo stesso record ATT/SI → ANN/NE (eccezione ad ADR-015), codici ATT/SCA/ANN e SI/NO/NE, migrazione dei dati vecchi a CSI, SRV-04 (decisione Exprivia); snapshot CDU-17 e manutenzione fuori dal flusso di sviluppo V1.0 (15 pagine toccate)
+- [[wiki/sources/2026-12-10-risposta-csi-dev-01\|Risposta CSI su DEV-01 — aziende senza endpoint attivi (10/12/2026)]] — raccolta solo con almeno un endpoint attivo; configurazione (CDU-12, CDU-13) con tutte le aziende e gli enti attivi, anche senza endpoint; DEV-01 e BE-16 chiusi, nessuna domanda aperta verso CSI (4 pagine wiki, 5 riassunti)
 - [[wiki/sources/2026-12-03-risposte-csi-domande-henri\|Risposte CSI alle domande tecniche del dev BE (03/12/2026)]] — stessi errori su back office e cittadino (DEV-04 rivisto); avviso UNP nel template del notificatore; mail di errore del batch mantenute, destinatari da `cons_t_endpoint_contatto`; ritentativi EXP-06 confermati con invio in ordine; modalità test con servizio finto; certificati gestiti da CSI come oggi
 - [[wiki/sources/2026-11-30-risposte-dev-be-stati-endpoint\|Risposte al dev BE su stati, contatti endpoint e notifiche (30/11/2026)]] — decisioni Exprivia: sì → no con SRV-04, primo no e no → sì con SRV-03; annullato riespresso resta ANN/NE con data di fine; ST-19 tabella contatti (0..N e-mail, sostituisce notifica_email); avviso invariato; nessuna vista notifiche in V1.0 (3 pagine toccate)
 - [[wiki/sources/2026-10-27-revisione-be-slide-domande\|Revisione dev BE di slide e domande CSI (27/10/2026)]] — 12 punti (E09/NE, migrazione notifiche, `modifyToRevoked`, ritentativi BATCH-01, INT-05); doppio significato dello stato S, snapshot CDU-17 con SCADUTO senza ANNULLATO (SRS rev. 1.20)
@@ -133,8 +134,9 @@ Cartella fuori da `wiki/` (05/10/2026): un file per ogni oggetto di sviluppo, co
 - [[riassunto/TRASV-componenti-comuni\|Componenti trasversali]] — stack, sicurezza (PUA/LCCE, chiave condivisa tra BFF e backend, ADR-027), ciclo di vita, storicizzazione canonica, coda notifiche, audit, integrazioni, RFC 7807, Form Renderer, colonne nuove in migrazione
 - Webapp Operatore: [[riassunto/CDU-01a-accesso-operatore\|CDU-01a]] · [[riassunto/CDU-05-CDU-11-modifica-valore\|CDU-05/11]] · [[riassunto/CDU-06-scarico-informativa\|CDU-06]] · [[riassunto/CDU-07-ricerca-assistito\|CDU-07]] · [[riassunto/CDU-08-consultazione-consensi\|CDU-08]] · [[riassunto/CDU-09-rilascio-consenso\|CDU-09]] · [[riassunto/CDU-10-modifica-consenso\|CDU-10]]
 - Back Office: [[riassunto/CDU-12-gestione-tipo-consenso\|CDU-12]] · [[riassunto/CDU-13-gestione-informativa\|CDU-13]] · [[riassunto/CDU-14-gestione-ente-endpoint\|CDU-14]]
-- API SIA: [[riassunto/CDU-15-api-stato-consenso\|CDU-15]] · [[riassunto/CDU-16-api-configurazione\|CDU-16]] · [[riassunto/CDU-17-snapshot-pull\|CDU-17]]
-- Batch e servizi: [[riassunto/BATCH-01-notifica-consensi\|BATCH-01]] · [[riassunto/BATCH-02-scadenza-informativa\|BATCH-02]] · [[riassunto/MANUTENZIONE-endpoint-asr\|Manutenzione endpoint ASR]]
+- API SIA: [[riassunto/CDU-15-api-stato-consenso\|CDU-15]] · [[riassunto/CDU-16-api-configurazione\|CDU-16]] · [[riassunto/CDU-17-snapshot-pull\|CDU-17]] (CDU-15 e CDU-16 nel codice, non esposti in V1.0; CDU-17 fuori V1.0)
+- Batch e servizi: [[riassunto/BATCH-01-notifica-consensi\|BATCH-01]] · [[riassunto/BATCH-02-scadenza-informativa\|BATCH-02]] · [[riassunto/MANUTENZIONE-endpoint-asr\|Manutenzione endpoint ASR]] (manutenzione fuori V1.0)
+- Diagrammi di sequenza (radice del progetto, fuori V1.0): [[CDU-17_diagramma-sequenza\|CDU-17 — allineamento PULL]] · [[Manutenzione-endpoint_diagramma-sequenza\|Manutenzione endpoint]]
 - Backend area Cittadino (iso-funzionalità): [[riassunto/BE-cittadino-CDU-01b-02-03-04\|CDU-01b/02/03/04]]
 
 

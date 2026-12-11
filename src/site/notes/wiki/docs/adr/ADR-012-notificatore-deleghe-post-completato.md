@@ -51,7 +51,7 @@ Documentazione obbligatoria:
 ### Negative
 - **Dipendenza temporale stretta** fra BATCH-01 e notifica cittadino — se BATCH-01 ritarda/fallisce, anche la notifica cittadino è ritardata
 - Necessario monitoraggio orchestrazione (quando tutti i record `cons_t_notifica` per una variazione sono COMPLETATO → trigger notifica)
-- Approvvigionamento Notificatore di Deleghe da richiedere a CSI (Sprint 0, ❌ Punti Aperti INT)
+- ~~Approvvigionamento Notificatore di Deleghe da richiedere a CSI (Sprint 0, ❌ Punti Aperti INT)~~ ✅ Non serve: il Notificatore di Deleghe è `notify-mb`, si riusa il client UNP di BATCH-02 (INT-10, 20/11/2026)
 
 ### Neutral
 - Notificatore UNP resta disponibile per altre notifiche applicative

@@ -61,7 +61,9 @@ Conseguenza: i due flag **non compaiono nella maschera CDU-12**. Si impostano so
 |---|---|
 | Nazionale | `cons_d_asr` con `tipo_ente = 'NAZIONALE'` |
 | Regionale | `tipo_ente = 'REGIONALE'` |
-| Aziendale | `tipo_ente = 'AZIENDALE'` **e** almeno un record attivo in `cons_r_asr_endpoint` |
+| Aziendale | `tipo_ente = 'AZIENDALE'`, ente attivo (`data_cancellazione` vuota, validità in corso). ~~**e** almeno un record attivo in `cons_r_asr_endpoint`~~ tolto il 10/12/2026: in configurazione l'endpoint non è richiesto (DEV-01, risposta CSI) |
+
+La regola «almeno un endpoint attivo» resta solo nella raccolta del consenso (CDU-08, CDU-09, servizi del cittadino). Il criterio «ente attivo» vale per tutti e tre i tipi: è una decisione Exprivia del 10/12/2026.
 
 `cons_d_asr.tipo_ente` è una **colonna nuova** (decisione interna del 24/09/2026): va creata e valorizzata in migrazione per gli enti esistenti.
 
@@ -93,4 +95,4 @@ Colonne/tabelle nuove in migrazione (`tipo_ente`, `cons_r_consenso_valore`, `con
 - ~~Rapporto tra i flag Online/Annulla nella maschera CDU-12 e i flag sull'informativa (CDU-13)~~ **Chiuso 22/10/2026:** i flag stanno solo in CDU-13 (SRS rev. 1.19).
 - Codici di `cons_d_parametro`. ~~Formato (testo o HTML) di Descrizione estesa / Testo aggiuntivo~~ deciso 02/12/2026: HTML ripulito dal FE.
 - ~~Colonna d'ordine per i valori ammessi.~~ Deciso 02/12/2026: nessuna colonna, ordine fisso dal catalogo `cons_d_valore_cons` (SI, poi NO).
-- Elenco ASR della "Regione Piemonte" per la logica regionale: con quale criterio? Tutte le `tipo_ente = 'AZIENDALE'`?
+- ~~Elenco ASR della "Regione Piemonte" per la logica regionale: con quale criterio? Tutte le `tipo_ente = 'AZIENDALE'`?~~ **Deciso 10/12/2026 (decisione Exprivia, da DEV-01):** tutte le aziende attive (`tipo_ente = 'AZIENDALE'`, ente non cancellato), con o senza endpoint.

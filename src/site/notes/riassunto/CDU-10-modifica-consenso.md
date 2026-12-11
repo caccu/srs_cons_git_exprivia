@@ -44,9 +44,9 @@ Consenso aziendale: se anche una sola azienda è in ANN, va riaccettata l'inform
 4. Calcolo delle `regole` (tabella sopra).
 
 **ALG02 — Salvataggio**: algoritmo canonico completo (TRASV §4):
-SELECT valido → UPDATE `data_fine` → INSERT `cons_s_consenso` → INSERT `cons_t_consenso` con nuovo `d_informativa_id`, stato ATT con valore SI o NO; il record ANN resta ANN/NE e riceve solo la data di fine (decisione Exprivia del 30/11, ADR-028), `fonte_id` Punto Assistito (`WA_PASS`), `login_operazione`, `ruoloop_id` vuoto come nell'AS-IS → `csi_log_audit` (`update`) → `cons_t_notifica` per ogni endpoint attivo non `IN_CORSO`.
+SELECT valido → UPDATE `data_fine` → INSERT `cons_s_consenso` → INSERT `cons_t_consenso` con nuovo `d_informativa_id`, stato ATT con valore SI o NO; il record ANN resta ANN/NE e riceve solo la data di fine (decisione Exprivia del 30/11, ADR-028), `fonte_id` Punto Assistito (`WA_PASS`), `login_operazione`, `ruoloop_id` vuoto come nell'AS-IS → `csi_log_audit` (`update`) → `cons_t_notifica` per ogni endpoint attivo.
 
-Per i regionali l'operazione riguarda tutti i record delle ASR collegate.
+Per i regionali l'operazione riguarda tutte le ASR collegate in quel momento: dove il record manca (azienda collegata dopo l'espressione) si scrive la prima espressione, notificata con SRV-03 (04/12/2026, come CDU-05/11).
 
 ## Contratto API proposto
 

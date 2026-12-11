@@ -90,7 +90,7 @@ Il rilascio di un consenso nuovo (CDU-09) fa solo i passi 4, 5, 6. Con la logica
 
 Coerenza obbligatoria (§8.4.10): `cons_t_consenso.sotto_tipo_consenso` (NOT NULL) deve coincidere con `cons_d_informativa.sotto_tipo_consenso` dell'informativa referenziata. Va garantita nel codice.
 
-**Consenso regionale**: il valore si salva N volte, una per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`, tutte con lo stesso valore. Senza aziende collegate il salvataggio è rifiutato con errore (BE-05). Vale per tutti i canali: operatore, cittadino e sistemi aziendali (03/12/2026); contratti SOAP invariati, il cittadino vede un solo consenso regionale. I consensi regionali AS-IS migrati in un solo record sull'ASR 999 li adegua CSI al nuovo modello (DEV-07, 02/12/2026); la 999 resta come ente regionale «Regione Piemonte». **Consenso aziendale**: un record per coppia consenso/azienda, ogni azienda con la propria informativa.
+**Consenso regionale**: il valore si salva N volte, una per ogni ASR collegata in `cons_r_sotto_tipo_cons_asr_endpoint`, tutte con lo stesso valore. Senza aziende collegate il salvataggio è rifiutato con errore (BE-05). Un'azienda collegata dopo l'espressione non ha record (mai espresso); alla prima variazione o revoca il salvataggio scrive il record anche per lei, come prima espressione notificata con SRV-03 (04/12/2026). Vale per tutti i canali: operatore, cittadino e sistemi aziendali (03/12/2026); contratti SOAP invariati, il cittadino vede un solo consenso regionale. I consensi regionali AS-IS migrati in un solo record sull'ASR 999 li adegua CSI al nuovo modello (DEV-07, 02/12/2026); la 999 resta come ente regionale «Regione Piemonte». **Consenso aziendale**: un record per coppia consenso/azienda, ogni azienda con la propria informativa.
 
 ## 5. Campi di tracciatura valorizzati dal backend
 
@@ -109,7 +109,7 @@ Il frontend non li invia mai:
 - **`cons_t_traccia_serv_est`** (tabella nuova, obbligatoria): ogni chiamata in uscita verso AURA, UNP, SIA, con request/response completi, esito, codice/descrizione errore e FK `audit_id`.
 - Date di audit e tracciature in ora italiana, come nel vecchio sistema (dev BE, 24/11/2026).
 - Su una richiesta rifiutata (dalle aziende via SOAP o dal back office) l'audit della chiamata e la traccia della verifica su AURA restano salvati, come nel vecchio sistema (dev BE, 24/11/2026).
-- Log applicativo SLF4J/Logback; dati personali mascherati. Il logging centralizzato su IaaS è ancora da confermare con CSI.
+- Log applicativo SLF4J/Logback; dati personali mascherati. La raccolta centralizzata dei log sull'IaaS è un'attività CSI, come l'infrastruttura (INF-05).
 
 ## 7. Integrazioni esterne
 

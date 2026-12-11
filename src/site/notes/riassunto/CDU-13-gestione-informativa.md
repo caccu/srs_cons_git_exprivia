@@ -48,6 +48,7 @@ Operatore autenticato.
   - È **generale** un'informativa senza righe in `cons_r_informativa_asr`.
   - Per un'azienda si cerca prima l'informativa corrente collegata a quell'azienda; se non c'è, vale la generale corrente dello stesso sotto-tipo.
   - Una nuova informativa dell'azienda chiude solo la precedente della stessa azienda; la generale resta valida.
+  - Elenco delle aziende associabili all'informativa: tutte le aziende attive (ente non cancellato), anche senza endpoint (DEV-01, risposta CSI 10/12/2026). La regola «almeno un endpoint attivo» vale solo nella raccolta del consenso. Da verificare nel codice se oggi l'elenco filtra sugli endpoint.
 - Allegati: PDF e HTML vanno entrambi in `cons_t_allegato`; l'HTML resta anche in `html_informativa`, che è il testo mostrato nel form. Stessa operazione, stesso contenuto (BE-07).
 
 ## Logica di backend
