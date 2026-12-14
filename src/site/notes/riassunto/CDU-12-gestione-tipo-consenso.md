@@ -71,7 +71,7 @@ La regola «almeno un endpoint attivo» resta solo nella raccolta del consenso (
 1. INSERT `cons_d_sotto_tipo_cons` (codice, descrizione, date, `tipo_consenso` FK).
 2. Per ogni parametro (Descrizione estesa, Domanda, Testo): INSERT in `cons_r_consenso_parametro` (`sotto_tipo_consenso`, `param_id` ricavato da `cons_d_parametro` per codice, `param_val`). Online e Annulla non si salvano qui (vedi sopra).
 3. Per ogni valore possibile: INSERT in `cons_r_consenso_valore` (`sotto_tipo_consenso`, `valore_consenso` FK `cons_d_valore_cons`, validità).
-4. Per ogni ente: INSERT in `cons_r_sotto_tipo_cons_asr_endpoint`. **Logica regionale**: se tipo Regionale ed ente regionale (la 999 con `tipo_ente = 'REGIONALE'`, descrizione «Regione Piemonte»; un nuovo ente regionale segue la stessa logica), il sistema crea N record, uno per **ogni ASR** della regione (DEV-07, 02/12/2026).
+4. Per ogni ente: INSERT nel legame consenso-azienda, salvato a parte dagli endpoint (14/12/2026). Si può associare anche un'azienda senza endpoint; prima il sistema dava errore. **Logica regionale**: se tipo Regionale ed ente regionale (la 999 con `tipo_ente = 'REGIONALE'`, descrizione «Regione Piemonte»; un nuovo ente regionale segue la stessa logica), il sistema crea N record, uno per **ogni ASR** della regione, con o senza endpoint (DEV-07, 02/12/2026).
 5. Audit in `csi_log_audit`.
 
 Modifica: in linea con la storicizzazione delle tabelle di relazione (`validita_fine`/`valida_fine`, `data_cancellazione`) conviene chiudere e riaprire le righe invece di cancellarle.
