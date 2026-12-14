@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/sources/2026-12-10-risposta-csi-dev-01/","title":"Risposta CSI su DEV-01 — aziende senza endpoint attivi (10/12/2026)","tags":["csi-piemonte","risposta-csi","endpoint","cdu-08","cdu-09","cdu-12","cdu-13"],"dg-note-properties":{"title":"Risposta CSI su DEV-01 — aziende senza endpoint attivi (10/12/2026)","type":"source","tags":["csi-piemonte","risposta-csi","endpoint","cdu-08","cdu-09","cdu-12","cdu-13"],"created":"2026-12-10","updated":"2026-12-10","sources":[],"related":["[[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Punti Aperti CSI]]","[[wiki/concepts/gestione-consensi-applicativo\|gestione-consensi-applicativo]]"]}}
+{"dg-publish":true,"permalink":"/wiki/sources/2026-12-10-risposta-csi-dev-01/","title":"Risposta CSI su DEV-01 — aziende senza endpoint attivi (10/12/2026)","tags":["csi-piemonte","risposta-csi","endpoint","cdu-08","cdu-09","cdu-12","cdu-13"],"dg-note-properties":{"title":"Risposta CSI su DEV-01 — aziende senza endpoint attivi (10/12/2026)","type":"source","tags":["csi-piemonte","risposta-csi","endpoint","cdu-08","cdu-09","cdu-12","cdu-13"],"created":"2026-12-10","updated":"2026-12-14","sources":[],"related":["[[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Punti Aperti CSI]]","[[wiki/concepts/gestione-consensi-applicativo\|gestione-consensi-applicativo]]"]}}
 ---
 
 
@@ -20,7 +20,7 @@ Il nuovo sistema propone un'azienda, sia per raccogliere un consenso sia per ass
 ## Cosa cambia
 
 - **Raccolta** (Webapp Cittadino, Punto Assistito: CDU-08, CDU-09 e servizi del cittadino): l'azienda si propone solo con almeno un endpoint attivo. È il comportamento già sviluppato (BE-16), nessuna modifica.
-- **Configurazione da back office** (CDU-12 associazione enti, CDU-13 aziende dell'informativa): l'elenco mostra tutte le aziende e gli enti attivi, anche senza endpoint. Nel codice va tolta da ALG01 di CDU-12 la condizione «almeno un record attivo in `cons_r_asr_endpoint`»; da verificare se CDU-13 applica lo stesso filtro.
+- **Configurazione da back office** (CDU-12 associazione enti, CDU-13 aziende dell'informativa): l'elenco mostra tutte le aziende e gli enti attivi, anche senza endpoint. Nel codice va tolta da ALG01 di CDU-12 la condizione «almeno un record attivo in `cons_r_asr_endpoint`»; da verificare se CDU-13 applica lo stesso filtro. 🆕 14/12/2026: verificato dal dev BE, filtrava (la pagina delle informative usava l'elenco del Punto Assistito); corretto nel FE con `GET /api/v1/backoffice/enti`.
 
 ## Decisioni Exprivia sui casi non coperti
 

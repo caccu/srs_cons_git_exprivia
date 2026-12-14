@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/informativa/","title":"Informativa Consenso","tags":["consenso","informativa","modello-dati","core-domain","gdpr"],"dg-note-properties":{"title":"Informativa Consenso","aliases":["Informativa Consenso","Informativa"],"type":"concept","tags":["consenso","informativa","modello-dati","core-domain","gdpr"],"created":"2026-05-15","updated":"2026-12-02","sources":["2026-03-02-conspref-srs-v1-revised","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2026-03-02-sommario-srs-consensi","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali"],"related":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso]]","[[batch-processes|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/informativa/","title":"Informativa Consenso","tags":["consenso","informativa","modello-dati","core-domain","gdpr"],"dg-note-properties":{"title":"Informativa Consenso","aliases":["Informativa Consenso","Informativa"],"type":"concept","tags":["consenso","informativa","modello-dati","core-domain","gdpr"],"created":"2026-05-15","updated":"2026-12-14","sources":["2026-03-02-conspref-srs-v1-revised","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2026-03-02-sommario-srs-consensi","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali"],"related":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso]]","[[batch-processes|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]"]}}
 ---
 
 
@@ -16,7 +16,7 @@
 
 Chiave logica: `(codice_tipo_consenso, codice_sotto_tipo_consenso, data_decorrenza_max)`.
 
-Una nuova informativa per la stessa coppia (tipo, sottotipo) **scaduisce** automaticamente i consensi attivi sulla precedente — gestito dal [[wiki/concepts/batch-processes\|BATCH-02]] (transizione → SCADUTO nel [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]).
+~~Una nuova informativa per la stessa coppia (tipo, sottotipo) **scaduisce** automaticamente i consensi attivi sulla precedente — gestito dal [[wiki/concepts/batch-processes\|BATCH-02]] (transizione → SCADUTO nel [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]).~~ → superato dalla logica CSI del 23/11/2026 ([[wiki/docs/adr/ADR-028-macchina-stati-csi\|ADR-028]]): annullamento ANN/NE sullo stesso record, vedi «Ciclo di vita» sotto.
 
 ### Relazioni rilevanti
 
@@ -57,7 +57,7 @@ Regole fissate in risposta al team BE ([[wiki/analyses/analysis-2026-05-14-punti
 ```
 
 - **Attivazione:** una nuova informativa con `data_decorrenza` futura entra in vigore al raggiungimento della data.
-- **Scadenza implicita:** quando viene attivata una nuova informativa per la stessa coppia (tipo, sotto-tipo), la precedente diventa SCADUTA e i consensi attivi su di essa sono propagati a stato SCADUTO.
+- **Scadenza implicita:** quando viene attivata una nuova informativa per la stessa coppia (tipo, sotto-tipo), la precedente diventa SCADUTA ~~e i consensi attivi su di essa sono propagati a stato SCADUTO~~ → superato dalla logica CSI del 23/11/2026 ([[wiki/docs/adr/ADR-028-macchina-stati-csi\|ADR-028]]): annullamento ANN/NE sullo stesso record, vedi sotto.
 - **Trigger di scadenza:** [[wiki/concepts/batch-processes\|BATCH-02]] verifica periodicamente le informative scadute e applica la transizione di stato sui consensi (storicizzazione in `cons_s_consenso`). Frequenza: **giornaliera notturna (SRS §7.2)**; da confermare con [[wiki/entities/csi-piemonte\|CSI Piemonte]].
 
 > 🆕 **Logica TO-BE indicata da CSI il 23/11/2026 (ST-18 chiuso il 27/11/2026, [[wiki/docs/adr/ADR-028-macchina-stati-csi\|ADR-028]]):** al cambio di informativa un processo automatico annulla sempre i consensi sullo stesso record (ANN con valore NE, notificati alle aziende con SRV-04) invece di farli scadere; il flag `annulla_consensi` sparisce. Vedi [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|2026-11-23-passaggi-stato-consenso-csi]].
@@ -111,4 +111,4 @@ L'informativa è la **Single Source of Truth** per la composizione del form di c
 | ADR | Decisione |
 |---|---|
 | [ADR-015](ADR-015-storicizzazione-immutabile.md) | Storicizzazione immutabile (anche informative scadute) |
-| [ADR-016](ADR-016-scaduto-async-batch-02.md) | Scadenza informativa → stato SCADUTO async via BATCH-02 |
+| [ADR-016](ADR-016-scaduto-async-batch-02.md) | Scadenza informativa → stato SCADUTO async via BATCH-02 (superato da [[wiki/docs/adr/ADR-028-macchina-stati-csi\|ADR-028]]) |
