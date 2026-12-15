@@ -10,7 +10,7 @@
 
 Svuota la **coda delle notifiche** (`cons_t_notifica`) e invia ai SIA delle ASR, via **SOAP**, ogni nuovo consenso o variazione. I record in coda li scrivono i CDU di salvataggio (09/10/11 e BE cittadino) e BATCH-02 (annullamenti).
 
-Quando tutte le notifiche di una variazione risultano consegnate (`COMPLETATO`), avvisa il cittadino/delegato tramite il **Notificatore di Deleghe**, che è `notify-mb`, la stessa API del client UNP di BATCH-02 (**INT-10** chiuso il 20/11/2026).
+Quando tutte le notifiche di un record di consenso risultano consegnate (`COMPLETATO`), avvisa il cittadino tramite il **Notificatore di Deleghe**, che è `notify-mb`, la stessa API del client UNP di BATCH-02 (**INT-10** chiuso il 20/11/2026). Un avviso per ogni record, come il codice di oggi: per un regionale consegnato alle aziende in giri diversi il cittadino può riceverne più di uno. Solo al cittadino, non al delegato, come il requisito V03 e il vecchio sistema (~~tutte le notifiche di una variazione; cittadino/delegato~~, 15/12/2026).
 
 ## Dati di base
 
@@ -34,7 +34,7 @@ Quando tutte le notifiche di una variazione risultano consegnate (`COMPLETATO`),
    - 🆕 03/12/2026 (CSI): invio in ordine verso ogni endpoint (EXP-06); mail di errore mantenute, destinatari da `cons_t_endpoint_contatto` (BE-27); modalità test con servizio finto (BE-28).
    - 🆕 03/12/2026 (dev BE, decisione Exprivia): al primo invio non riuscito verso un endpoint, di qualunque tipo, il batch si ferma su quell'endpoint e al giro dopo riparte dalla stessa notifica (come il vecchio batch). Dopo l'errore permanente le notifiche successive ripartono; quella in errore permanente si riprende a mano solo se non è stata superata da una notifica più recente sullo stesso consenso. Mail di errore anche per le revoche. Ripresa con una procedura documentata per CSI (elenco delle notifiche non superate e rimessa in coda). Superata = esiste una notifica più recente, in qualunque stato, verso lo stesso endpoint, per lo stesso cittadino, sottotipo di consenso e azienda.
    - 🆕 04/12/2026 (decisione Exprivia): a ogni giro, prima degli invii, una chiamata di verifica SRV-05 per endpoint, come il vecchio batch. Se non riesce, in quel giro nessun invio a quell'endpoint e mail ai suoi contatti.
-6. Tutte le notifiche di una variazione COMPLETATE → invio della conferma al cittadino/delegato via Notificatore di Deleghe (mai prima).
+6. Tutte le notifiche di un record COMPLETATE → invio della conferma al cittadino via Notificatore di Deleghe (mai prima); un avviso per record (15/12/2026).
 7. Ogni chiamata tracciata in `cons_t_traccia_serv_est`. Eccezioni non fatali in `cons_t_batch_errori`.
 
 Macchina a stati indicativa (ADR-007): `DA_INVIARE → IN_INVIO → INVIATO | ERRORE → (retry) IN_INVIO | ERRORE_PERMANENTE`.
@@ -56,6 +56,6 @@ I record con `flag_notifica_cittadino = TRUE` **non** li gestisce BATCH-01: li i
 ## Punti aperti
 
 - ~~Conferma CSI dell'operazione WSDL corretta~~ **Chiuso (BAT-01, call CSI 20/07/2026):** SRV-03 e SRV-04 confermati.
-- Notificatore di Deleghe (**INT-10**): nel legacy l'avviso al cittadino lo invia `consprefnotifica` su `notify-mb` (`/api/v1/topics/messages`, token nell'header `x-authentication`), la stessa API del client UNP di BATCH-02. Sono lo stesso servizio (INT-10 chiuso il 20/11/2026): si riusa quel client.
-- Definizione di "variazione COMPLETATA" per i consensi regionali (N record × M endpoint).
+- Notificatore di Deleghe (**INT-10**): nel legacy l'avviso al cittadino lo invia `consprefnotifica` su `notify-mb` (`/api/v1/topics/messages`, token nell'header `x-authentication`), la stessa API del client UNP di BATCH-02. Sono lo stesso servizio (INT-10 chiuso il 20/11/2026): si riusa quel client. Messaggio e tag (`r_piemon,sanita,consensi,comunicazioni`) restano come oggi: template email del vecchio sistema (richiesta CSI del 03/12), sezione per l'app IO e identificativo come nel codice attuale, senza domande a CSI (15/12/2026).
+- ~~Definizione di "variazione COMPLETATA" per i consensi regionali (N record × M endpoint).~~ **Chiuso 15/12/2026:** avviso per singolo record, come il codice di oggi.
 - ~~Strumento di rilancio manuale degli `ERRORE_PERMANENTE` (funzione di Back Office o operazione DB?).~~ **Chiuso 03/12/2026:** procedura documentata per CSI, nessuna funzione dell'operatore.

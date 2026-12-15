@@ -42,7 +42,7 @@ Operatore autenticato.
 - **Versionamento, non modifica in place**: una nuova informativa è un nuovo record. L'informativa corrente di un sotto-tipo è quella con `data_decorrenza <= oggi`, `data_scadenza` nulla o futura, non cancellata, la più recente.
 - La modifica dell'**allegato** non cambia lo stato dei consensi espressi.
 - `online` è una **colonna nuova** su `cons_d_informativa` (non presente nel DB AS-IS), sorgente autoritativa del flag in V1.0.
-  - `online = false` vuol dire consenso esprimibile solo de visu, presso un punto assistito. Indica il **canale**, non lo stato di pubblicazione: la pubblicazione dipende dalle date.
+  - ~~`online = false` vuol dire consenso esprimibile solo de visu, presso un punto assistito.~~ Indica il **canale**, non lo stato di pubblicazione: la pubblicazione dipende dalle date. In V1.0 il flag si salva sull'informativa ma non limita nessun canale: l'operatore è il punto assistito (BE-18) e il contratto della Webapp Cittadino non porta il flag, quindi il servizio accetta il consenso come oggi (15/12/2026).
   - `annulla_consensi` non serve più: con la logica CSI, al cambio di informativa l'annullamento è sempre automatico.
 - Aziendale con informativa per azienda: relazione in `cons_r_informativa_asr` (BE-06, 09/10/2026).
   - È **generale** un'informativa senza righe in `cons_r_informativa_asr`.
@@ -58,7 +58,7 @@ Operatore autenticato.
 2. INSERT in `cons_d_informativa` (`sotto_tipo_consenso`, `tipo_consenso`, `desc_informativa`, `html_informativa`, date, `online`, `stato_elaborazione = 'DA_ELABORARE'`, `login_operazione`; `ruoloop_id` vuoto come nell'AS-IS).
 3. PDF caricato: salvataggio sullo storage dedicato, percorso in `pdf_informativa` e record in `cons_t_allegato`.
 4. Eventuale relazione con le ASR in `cons_r_informativa_asr`.
-5. Audit `csi_log_audit` (operazione tipo `GESTIONE_INFORMATIVA`).
+5. Audit `csi_log_audit`: operazione registrata come inserimento o modifica, secondo la linea guida CSI sui log (~~`GESTIONE_INFORMATIVA`~~, 15/12/2026).
 
 **ALG02 — Scadenza: NON sincrona**
 Quando si imposta `data_scadenza` sulla precedente, il servizio **non** aggiorna i consensi: un numero alto di record manderebbe in timeout la richiesta HTTP. Si limita a lasciare l'informativa marcata `DA_ELABORARE` (flag/messaggio per BATCH-02). Tutta la storicizzazione è in [BATCH-02](BATCH-02-scadenza-informativa.md).
@@ -88,7 +88,7 @@ CDU-12 (sotto-tipi); storage; a valle BATCH-02, CDU-06 e il Form Renderer.
 ## Punti aperti
 
 - ~~Codice/versione dell'informativa~~ **Deciso 06/10/2026:** nessuna colonna `versione`. La versione è la riga stessa (`d_informativa_id`), ordinata per `data_decorrenza`; CDU-15 espone solo `informativa.id` e le date.
-- ~~Storage dei PDF su IaaS → DEV-11~~ Chiuso il 18/11: PDF su file system; caricamento fino a 10 MB, oltre il limite errore nel formato standard (dev BE, 24/11/2026). `pdf_informativa`: indirizzo web per le informative migrate, file system per le nuove (dev BE, 24/11/2026).
+- ~~Storage dei PDF su IaaS → DEV-11~~ Chiuso il 18/11: PDF su file system; caricamento fino a 10 MB, oltre il limite errore nel formato standard (dev BE, 24/11/2026). `pdf_informativa`: indirizzo web per le informative migrate, file system per le nuove (dev BE, 24/11/2026). Per il cittadino valgono gli indirizzi web pubblici (sito fsepiemonte.it): per le informative nuove li pubblica CSI e li registra sul database. La maschera CDU-13 non cambia (15/12/2026).
 - Correzione di una versione già pubblicata (es. refuso) → **DEV-09** chiuso il 02/12/2026: prima della decorrenza tutto modificabile; in vigore solo `data_scadenza` (il testo accettato dal cittadino non può cambiare); un errore si corregge con una nuova versione.
 - Prima informativa propria di un'azienda che usava la generale → **DEV-10** chiuso il 23/11/2026: CSI risponde che non è possibile uno scambio tra tipologie di consenso; la generale resta valida e i consensi già espressi non scadono.
 - ~~Rapporto con i flag Online/Annulla della maschera CDU-12~~ **Chiuso 22/10/2026:** la maschera CDU-12 non li ha più (SRS rev. 1.19).

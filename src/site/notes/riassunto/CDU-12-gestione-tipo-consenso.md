@@ -27,11 +27,15 @@ Operatore autenticato sul PUA con il profilo di configurazione (call CSI 28/10/2
 
 **Variante modifica**: maschera precompilata. Sono modificabili **solo** Descrizione, Data fine e associazione enti. Codice, tipo, data inizio, valori ammessi e parametri restano in sola lettura (mockup FE rev. 12, pag. 17-18).
 
+**Solo creazione e modifica** (15/12/2026): niente eliminazione di un consenso e niente tipologie oltre Nazionale, Regionale e Aziendale; se il codice le ha, si tolgono. Non si toglie nemmeno un singolo endpoint da un consenso: il consenso è legato all'azienda, non agli endpoint (14/12/2026), e un endpoint si chiude da CDU-14.
+
+**Chiusura di un consenso** (15/12/2026, nessuno sviluppo): la data di fine chiude solo i legami del consenso con le aziende. Per chiudere anche l'informativa e i consensi espressi, come chiede il requisito V03, l'operatore mette all'informativa in vigore, in CDU-13, la stessa data di scadenza. L'annullamento dei consensi e l'avviso al cittadino li fa BATCH-02, come per ogni informativa scaduta.
+
 ## Campi
 
 | Sezione | Campo | Obbl. | Formato / validazione |
 |---|---|---|---|
-| Dati generali | Codice Consenso | sì | max 50, univoco in `cons_d_sotto_tipo_cons` ("Codice consenso già esistente") |
+| Dati generali | Codice Consenso | sì | max 20, la lunghezza della colonna sul DB (~~max 50~~, dev BE 15/12/2026); univoco in `cons_d_sotto_tipo_cons` ("Codice consenso già esistente") |
 | | Descrizione | sì | max 255 |
 | | Data inizio decorrenza | sì | GG/MM/AAAA, default oggi |
 | | Data fine decorrenza | no | > inizio ("Data fine non valida") |
@@ -63,7 +67,7 @@ Conseguenza: i due flag **non compaiono nella maschera CDU-12**. Si impostano so
 | Regionale | `tipo_ente = 'REGIONALE'` |
 | Aziendale | `tipo_ente = 'AZIENDALE'`, ente attivo (`data_cancellazione` vuota, validità in corso). ~~**e** almeno un record attivo in `cons_r_asr_endpoint`~~ tolto il 10/12/2026: in configurazione l'endpoint non è richiesto (DEV-01, risposta CSI) |
 
-La regola «almeno un endpoint attivo» resta solo nella raccolta del consenso (CDU-08, CDU-09, servizi del cittadino). Il criterio «ente attivo» vale per tutti e tre i tipi: è una decisione Exprivia del 10/12/2026.
+La regola «almeno un endpoint attivo» resta solo nella raccolta del consenso (CDU-08, CDU-09, servizi del cittadino). Il criterio «ente attivo» vale per tutti e tre i tipi: è una decisione Exprivia del 10/12/2026. Il salvataggio accetta solo enti attivi della tipologia del consenso, come l'elenco di ALG01 (dev BE, 15/12/2026). Sul DB DEV la 999 non ha ancora `tipo_ente = 'REGIONALE'`: la imposta CSI (DEV-07). Finché manca, la 999 non si associa ai consensi regionali.
 
 `cons_d_asr.tipo_ente` è una **colonna nuova** (decisione interna del 24/09/2026): va creata e valorizzata in migrazione per gli enti esistenti.
 

@@ -12,7 +12,7 @@ Permette di scaricare o stampare il **PDF dell'informativa** associata a un cons
 
 È l'unico CDU con **due attori**:
 - **Operatore**: dalla consultazione dei consensi dell'assistito (CDU-08). Frontend in perimetro.
-- **Cittadino**: dalla Webapp Cittadino esistente. Frontend fuori perimetro, ma il servizio BE va garantito a contratto invariato.
+- **Cittadino**: dalla Webapp Cittadino esistente. Frontend fuori perimetro, ma il servizio BE va garantito a contratto invariato. Il cittadino apre gli indirizzi web pubblici di PDF e testo che riceve nella consultazione di informative e consensi; non passa dal servizio di scarico (15/12/2026).
 
 ## Flusso (lato Operatore)
 
@@ -51,4 +51,4 @@ CDU-13 (caricamento PDF e storage); CDU-08.
 
 - ~~Confermare il modello dati di `pdf_informativa` (percorso o contenuto) sul DB AS-IS migrato.~~ Chiarito (dev BE, 24/11/2026): indirizzo web per le migrate, file system per le nuove. DEV-11 chiuso il 18/11; caricamento fino a 10 MB (24/11).
 - ~~Riallineare il passo 4 dell'SRS~~ **Chiuso:** SRS rev. 1.18 (22/10/2026).
-- ~~Contratto attuale usato dalla Webapp Cittadino per lo scarico~~ **Chiarito 21/10/2026:** SOAP `ConsensoBeService` via APISAN (ADR-025). Resta da verificare quale operazione restituisce il PDF.
+- ~~Contratto attuale usato dalla Webapp Cittadino per lo scarico~~ **Chiarito 21/10/2026:** SOAP `ConsensoBeService` via APISAN (ADR-025). ~~Resta da verificare quale operazione restituisce il PDF.~~ **Chiuso 15/12/2026 (dev BE):** come nel vecchio sistema, gli indirizzi web di PDF e testo arrivano nella consultazione delle informative e dei consensi, e la Webapp Cittadino li apre. Per le informative nuove li pubblica CSI sul sito fsepiemonte.it e li registra sul database.

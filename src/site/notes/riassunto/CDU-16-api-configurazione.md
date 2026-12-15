@@ -62,3 +62,4 @@ Configurazione prodotta da CDU-12/13/14.
 - **SLA (TODO-M4 / API-04):** tempo di risposta e throughput target non definiti (prima della UAT).
 - Gli endpoint con `stato_allineamento ≠ COMPLETATO` o in manutenzione vanno esposti? Con quale indicazione? (allineamento e manutenzione fuori V1.0 dal 27/11)
 - Per gli enti `REGIONALE`/`NAZIONALE`, cosa restituire?
+- Consenso senza un'informativa in vigore: oggi la risposta lo riporta con l'informativa vuota, mentre il contratto la vuole sempre presente e il V03 dice che un consenso è visibile solo con un'informativa attiva. Il servizio non è esposto in V1.0 (ADR-027), quindi resta com'è; se in futuro verrà esposto, si decide (15/12/2026).

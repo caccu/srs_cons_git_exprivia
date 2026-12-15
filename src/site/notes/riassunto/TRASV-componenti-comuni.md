@@ -109,6 +109,7 @@ Il frontend non li invia mai:
 - **`cons_t_traccia_serv_est`** (tabella nuova, obbligatoria): ogni chiamata in uscita verso AURA, UNP, SIA, con request/response completi, esito, codice/descrizione errore e FK `audit_id`.
 - Date di audit e tracciature in ora italiana, come nel vecchio sistema (dev BE, 24/11/2026).
 - Su una richiesta rifiutata (dalle aziende via SOAP o dal back office) l'audit della chiamata e la traccia della verifica su AURA restano salvati, come nel vecchio sistema (dev BE, 24/11/2026).
+- Conservazione di audit e tracce: in V1.0 nessuna pulizia, come nel vecchio sistema. Il periodo, indicativamente sei mesi secondo la linea guida CSI sui log, lo concorda CSI con il cliente; quando sarà fissato, si aggiungerà la pulizia a carico dell'applicazione (15/12/2026).
 - Log applicativo SLF4J/Logback; dati personali mascherati. La raccolta centralizzata dei log sull'IaaS è un'attività CSI, come l'infrastruttura (INF-05).
 
 ## 7. Integrazioni esterne
@@ -122,7 +123,7 @@ Il frontend non li invia mai:
 | PUA / LCCE (Configuratore) | `getTokenInformation2` (`TokenInformationService`), SOAP del legacy riusato (il REST `/login/token-information2` è nuovo e non serve); autenticazione del SOAP da confermare (INT-09: il PDF indica la basic auth solo per il REST) | CDU-01a, dal backend (come AURA) | token monouso; `applicazione` = CONSPREF, `ipBrowser` = IP del browser passato dal BFF (altrimenti `AUTH_ER_602`); SUCCESSO = abilitato; profilo in `funzionalitaAbilitate` (ST-16); CF da header IRIDE, da confrontare **sempre** con quello restituito (SOLCONFIG SDI-01 V07); indirizzi e credenziali da CSI (INT-09) |
 | SIA ASR (ingresso REST) | nessuno in V1.0 | CDU-15/16: nel codice, non esposti (servirebbe sviluppo da parte delle ASR); CDU-17 e manutenzione fuori V1.0 (27/11) | ~~OpenAPI dei servizi degli endpoint a cura di Exprivia (PULL-09)~~ non serve più (02/12/2026) |
 | Notificatore UNP (`notify-mb`) | REST | BATCH-02 | in V1.0 solo la notifica di annullamento al cittadino; resta aperta (ST-18); canale scelto da UNP in base alle preferenze del cittadino |
-| Notificatore di Deleghe | REST | conferma rilascio al cittadino/delegato dopo `COMPLETATO` | è `notify-mb`, la stessa API dell'UNP (INT-10 chiuso il 20/11/2026); ADR-012 resta valido per il momento dell'invio |
+| Notificatore di Deleghe | REST | conferma rilascio al cittadino dopo `COMPLETATO`, un avviso per record (~~cittadino/delegato~~, 15/12/2026) | è `notify-mb`, la stessa API dell'UNP (INT-10 chiuso il 20/11/2026); ADR-012 resta valido per il momento dell'invio |
 | Gestione Deleghe | — | nessuno | fuori perimetro |
 
 Client SOAP: **Apache CXF** (`cxf-spring-boot-starter-jaxws`), Spring-WS solo come fallback (ADR-014).

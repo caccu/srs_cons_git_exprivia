@@ -30,7 +30,7 @@ Regole di presentazione (dal CDU-03 ALG01 e dal passo 2):
 - **regionale**: una riga con lo stato globale;
 - **aziendale**: una riga **per ogni azienda**, con il suo stato;
 - vanno mostrati anche i consensi **non ancora espressi** o **ANNULLATI**, perché da qui si avvia il rilascio;
-- consenso con informativa `online = false`: per il cittadino è "non esprimibile online". Per l'operatore **non è un blocco**: è lui il Punto Assistito (BE-18, 22/10/2026).
+- consenso con informativa `online = false`: ~~per il cittadino è "non esprimibile online".~~ non limita il cittadino, perché il contratto della Webapp Cittadino non porta il flag (15/12/2026). Per l'operatore **non è un blocco**: è lui il Punto Assistito (BE-18, 22/10/2026).
 
 Azioni per riga, abilitate in base allo stato:
 
@@ -74,4 +74,4 @@ CDU-07; dati configurati da CDU-12/13/14 (sotto-tipi, informative, enti, endpoin
 
 - ~~Regola esatta di esclusione delle "aziende con endpoint dismessi": basta un endpoint dismesso o devono esserlo tutti? Vale solo per l'elenco o anche per la raccolta?~~ **Chiuso 10/12/2026 (DEV-01, risposta CSI):** nella raccolta l'azienda si propone solo con almeno un endpoint attivo. Il controllo è solo negli elenchi: il salvataggio non verifica gli endpoint, come nel vecchio sistema, così un consenso già espresso resta variabile e revocabile anche se l'azienda perde gli endpoint (decisione Exprivia 14/12/2026). La regola non vale per la configurazione da back office (CDU-12, CDU-13).
 - ~~`modifyToRevoked` AS-IS senza risposta CSI: chiedere di nuovo o chiudere con decisione interna.~~ **Chiuso 27/10/2026 (decisione interna):** non si riporta, i nuovi servizi creano il NO in un passo.
-- ~~Comportamento per l'operatore dei consensi con `online = false`~~ **Chiuso 22/10/2026 (BE-18):** l'operatore può rilasciarli e modificarli; il flag limita solo il canale cittadino (SRS §8.4.5).
+- ~~Comportamento per l'operatore dei consensi con `online = false`~~ **Chiuso 22/10/2026 (BE-18):** l'operatore può rilasciarli e modificarli; ~~il flag limita solo il canale cittadino (SRS §8.4.5).~~ in V1.0 il flag non limita nemmeno il canale cittadino (15/12/2026).

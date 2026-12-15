@@ -14,7 +14,7 @@ Quando si aggiunge un nuovo endpoint, il nuovo SIA va **allineato** con i consen
 
 **Esposizione** (ADR-027, niente API Manager):
 - le operazioni su enti ed endpoint (inserimento, modifica, eliminazione) si fanno **solo dalla webapp Operatore**;
-- le **aziende** in V1.0 non chiamano nessun servizio: allineamento (CDU-17) e manutenzione (§7.4) sono fuori dal flusso di sviluppo V1.0 (27/11). I due `PATCH` per le aziende restano nel codice ma non sono esposti.
+- le **aziende** in V1.0 non chiamano nessun servizio: allineamento (CDU-17) e manutenzione (§7.4) sono fuori dal flusso di sviluppo V1.0 (27/11). ~~I due `PATCH` per le aziende restano nel codice ma non sono esposti.~~ Le rotte per le aziende sono state tolte dal codice il 30/11/2026 (dev BE, 15/12/2026).
 
 ## Precondizioni
 
@@ -27,7 +27,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
 3. Per l'ente, uno o più endpoint: URL, sotto-tipi associati, destinazione, validità.
 4. Salvataggio in `cons_d_asr`, `cons_t_endpoint`, `cons_r_asr_endpoint`, `cons_r_sotto_tipo_cons_asr_endpoint`.
 5. ~~La creazione di un endpoint imposta `stato_allineamento = DA_ALLINEARE`. La modifica non cambia lo stato (scelta esplicita: un endpoint COMPLETATO che cambia URL o destinazione resta COMPLETATO, riallineamento manuale se serve).~~ fuori V1.0 (27/11).
-6. Nuovo endpoint: avviso all'azienda **solo via email** in V1.0 (parametro = `EMAIL`, proposta). Il webhook richiede che il SIA esponga un REST, quindi lavoro per le ASR: non si usa in V1.0.
+6. Nuovo endpoint: avviso all'azienda **solo via email** in V1.0 (parametro = `EMAIL`, proposta). Il webhook richiede che il SIA esponga un REST, quindi lavoro per le ASR: non si usa in V1.0. Oggetto «Nuovo endpoint registrato», non più «da allineare» perché l'allineamento è fuori V1.0. L'avviso parte solo dopo un salvataggio andato a buon fine (dev BE, 15/12/2026).
 7. ~~Endpoint `DA_ALLINEARE`: pulsante «Scarica snapshot» (CDU-17). Il sistema restituisce il CSV e segna l'endpoint `COMPLETATO`.~~ fuori V1.0 (27/11).
 8. ~~Endpoint attivo: pulsante «Manutenzione» (`IN_MANUTENZIONE` / `ATTIVO`, §7.4), su richiesta dell'azienda.~~ fuori V1.0 (27/11).
 
@@ -62,11 +62,11 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
   1. INSERT/UPDATE `cons_t_endpoint` (`endp_url`, validità);
   2. INSERT `cons_r_asr_endpoint` (`cod_asr`, `endp_id`, validità, ~~`stato_allineamento = 'DA_ALLINEARE'`~~ (non in V1.0));
   3. per ogni sotto-tipo: INSERT `cons_r_sotto_tipo_cons_asr_endpoint`;
-  4. alla creazione di un endpoint `NOTIFICA_CONSENSO`, o quando un endpoint di quel tipo già esistente viene associato a un ente (caso CDU-17; non in modifica): avviso out-of-band «nuovo endpoint da allineare» in base al parametro di canale, tracciato in `cons_t_traccia_serv_est` (dettaglio sotto).
+  4. alla creazione di un endpoint `NOTIFICA_CONSENSO`, o quando un endpoint di quel tipo già esistente viene associato a un ente (caso CDU-17; non in modifica): avviso out-of-band «nuovo endpoint registrato» (~~da allineare~~, 15/12/2026), solo dopo un salvataggio andato a buon fine, in base al parametro di canale, tracciato in `cons_t_traccia_serv_est` (dettaglio sotto).
 - Eliminazione: logica (`valida_fine` / `data_cancellazione`), non fisica. Un'azienda senza endpoint attivi non si propone più nella raccolta del consenso (cittadino, Punto Assistito), ma resta negli elenchi di configurazione (CDU-12, CDU-13) finché l'ente è attivo (DEV-01, risposta CSI 10/12/2026).
 - Destinazione (ADR-024): solo gli endpoint `NOTIFICA_CONSENSO` (o senza destinazione) ricevono le notifiche e partecipano all'allineamento. L'URL del webhook out-of-band è un endpoint `WEBHOOK_ALLINEAMENTO` dell'ente, senza `stato_allineamento`; se manca, il webhook non parte e l'errore va in `cons_t_traccia_serv_est`.
-- Avviso «nuovo endpoint da allineare», comportamento del codice (riscontro del dev BE, 12/11/2026):
-  - e-mail: ~~va all'indirizzo del campo facoltativo `notifica_email` dell'endpoint~~ va ai contatti dell'endpoint (ST-19, punto sotto). Mittente `noreply@consensi.piemonte.it` (provvisorio: va in configurazione; server SMTP e mittente di produzione in carico a CSI, BE-24), oggetto «CONSPREF - Nuovo endpoint da allineare (endp_id N)». L'esito (accettata dal server SMTP o errore) va in `cons_t_traccia_serv_est`;
+- Avviso «nuovo endpoint registrato» (~~da allineare~~), comportamento del codice (riscontro del dev BE, 12/11/2026):
+  - e-mail: ~~va all'indirizzo del campo facoltativo `notifica_email` dell'endpoint~~ va ai contatti dell'endpoint (ST-19, punto sotto). Mittente `noreply@consensi.piemonte.it` (provvisorio: va in configurazione; server SMTP e mittente di produzione in carico a CSI, BE-24), oggetto ~~«CONSPREF - Nuovo endpoint da allineare (endp_id N)»~~ «Nuovo endpoint registrato» (dev BE, 15/12/2026). L'esito (accettata dal server SMTP o errore) va in `cons_t_traccia_serv_est`;
   - 🆕 30/11/2026 (ST-19, decisione Exprivia): l'avviso va ai contatti dell'endpoint, da 0 a N e-mail in una tabella dedicata (struttura minima: id, id endpoint, e-mail). La tabella sostituisce `notifica_email`: il valore attuale si migra e il campo si toglie. I contenuti li carica CSI; in V1.0 nessuna maschera di gestione in CDU-14. Testo dell'avviso invariato. 🆕 03/12/2026 (CSI): la tabella serve anche per le mail di errore del batch di notifica (BE-27).
   - webhook: parte solo se l'ente ha anche un endpoint `WEBHOOK_ALLINEAMENTO`;
   - con il vecchio predefinito `ENTRAMBI`: senza indirizzo non partiva nulla e non si tracciava nulla; senza endpoint webhook si tracciava ogni volta l'errore «webhook assente»;
@@ -81,15 +81,15 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
 
 - `GET /internal/v1/backoffice/endpoint/{endpId}/snapshot` → un solo CSV con tutti i consensi associati all'endpoint (CDU-17; ammesso da `DA_ALLINEARE` e `ERRORE`; stesso schema delle altre rotte di CDU-14, da fare).
 - `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato` (manutenzione, §7.4; su dev dal 12/11/2026).
-- Le rotte per le aziende (`/api/v1/endpoints/...`) restano nel codice, non esposte, per un eventuale uso futuro dei SIA.
+- ~~Le rotte per le aziende (`/api/v1/endpoints/...`) restano nel codice, non esposte, per un eventuale uso futuro dei SIA.~~ Tolte dal codice il 30/11/2026 (dev BE, 15/12/2026).
 - `PATCH .../stato-allineamento` non serve in V1.0: COMPLETATO lo imposta lo scaricamento.
-- ⚠️ Il BFF passa al backend, con la chiave condivisa, solo il CF dell'operatore **dopo il login** (al login passa anche token e `ipBrowser` per LCCE, INT-09). L'ente è quello dell'endpoint scelto dall'operatore. Per l'operatore non c'è filtro sull'ente, perché lavora su tutte le aziende. Il filtro su `codice_ente` resta solo sulle rotte delle aziende (`/api/v1`), non esposte. Gli `X-APIM-*` non si scartano: senza la chiave condivisa la richiesta è rifiutata tutta con 401; con la chiave vengono letti come arrivano, quindi la chiave resta solo al BFF (rischio ST-14). Il CRUD degli endpoint resta solo nella webapp. ~~Vanno descritti nell'OpenAPI (PULL-09).~~ OpenAPI non più necessaria (02/12/2026).
+- ⚠️ Il BFF passa al backend, con la chiave condivisa, solo il CF dell'operatore **dopo il login** (al login passa anche token e `ipBrowser` per LCCE, INT-09). L'ente è quello dell'endpoint scelto dall'operatore. Per l'operatore non c'è filtro sull'ente, perché lavora su tutte le aziende. ~~Il filtro su `codice_ente` resta solo sulle rotte delle aziende (`/api/v1`), non esposte.~~ Rotte per le aziende tolte il 30/11/2026. Gli `X-APIM-*` non si scartano: senza la chiave condivisa la richiesta è rifiutata tutta con 401; con la chiave vengono letti come arrivano, quindi la chiave resta solo al BFF (rischio ST-14). Il CRUD degli endpoint resta solo nella webapp. ~~Vanno descritti nell'OpenAPI (PULL-09).~~ OpenAPI non più necessaria (02/12/2026).
 - Scenario futuro, con i due `PATCH` chiamati dal SIA: richiede sviluppo da parte delle ASR, non previsto.
 
 ## Come svilupparlo
 
 **Backend**
-- Service di dominio unico per enti/endpoint. In V1.0 un solo controller: webapp tramite BFF (sessione PUA, chiave condivisa). Il controller per le aziende resta nel codice, non esposto.
+- Service di dominio unico per enti/endpoint. In V1.0 un solo controller: webapp tramite BFF (sessione PUA, chiave condivisa). ~~Il controller per le aziende resta nel codice, non esposto.~~ Tolto dal codice il 30/11/2026 (dev BE, 15/12/2026).
 - Parametro di configurazione del backend per il canale di notifica (EMAIL | WEBHOOK | ENTRAMBI), unico per tutti e non scelto dall'operatore: nel codice il predefinito era `ENTRAMBI`, in V1.0 passa a `EMAIL` (confermato al dev BE il 12/11/2026). Anche il mittente dell'e-mail sta in configurazione.
 - Migrazione: colonne `tipo_ente`, `stato_allineamento` (solo se resta nel codice, vedi sotto), `cons_t_endpoint.destinazione_id`; tabella `cons_d_asr_destinazione` con seed (`NOTIFICA_CONSENSO`, `WEBHOOK_ALLINEAMENTO`); endpoint AS-IS valorizzati a `NOTIFICA_CONSENSO`. Le associazioni degli endpoint del vecchio sistema (`cons_r_asr_endpoint` e `cons_r_sotto_tipo_cons_asr_endpoint`) le crea lo script di migrazione:
   - ~~`stato_allineamento = COMPLETATO`, perché ricevevano già tutti i consensi e senza COMPLETATO BATCH-01 non li notificherebbe;~~ stato di allineamento fuori V1.0 (27/11): BATCH-01 notifica tutti gli endpoint attivi (risposta CSI 2.3). Se la colonna resta nel codice, endpoint migrati e nuovi la hanno a `COMPLETATO`, così il filtro non esclude nessuno (verifica per il dev BE: un endpoint creato in V1.0 non deve restare `DA_ALLINEARE`). Verificato dal dev BE il 03/12/2026: né la preparazione né l'invio delle notifiche guardano lo stato di allineamento;

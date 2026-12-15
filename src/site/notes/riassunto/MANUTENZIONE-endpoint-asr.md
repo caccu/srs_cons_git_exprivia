@@ -6,7 +6,7 @@
 
 **Perimetro:** BE ✅ + messaggio di indisponibilità nella webapp — Riferimenti: SRS v10 §7.4, §6.17; verbale CSI 11/06/2026 (punto 5), call 20/07/2026; `Manutenzione-endpoint_diagramma-sequenza.md`; ADR-027 (proposta A+D del 06/11/2026: in V1.0 solo operatore, da confermare con CSI, ST-11).
 
-> ⛔ **Fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026):** CSI non chiede lo sviluppo dell'allineamento di un nuovo endpoint. Il pregresso lo migrano le ASR fuori linea, come oggi, e CSI fa un export della base dati se un'azienda non può recuperarlo. Escono lo snapshot (pulsante, CSV, stati DA_ALLINEARE, IN_CORSO e COMPLETATO, blocco delle acquisizioni) e la manutenzione dell'endpoint (BE-25 e BE-25b pending). Resta la gestione del nuovo endpoint da CDU-14. Il testo sotto resta come storia.
+> ⛔ **Fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026):** CSI non chiede lo sviluppo dell'allineamento di un nuovo endpoint. Il pregresso lo migrano le ASR fuori linea, come oggi, e CSI fa un export della base dati se un'azienda non può recuperarlo. Escono lo snapshot (pulsante, CSV, stati DA_ALLINEARE, IN_CORSO e COMPLETATO, blocco delle acquisizioni) e la manutenzione dell'endpoint (BE-25 e BE-25b pending). Resta la gestione del nuovo endpoint da CDU-14. Il testo sotto resta come storia. Le rotte per le aziende (`/api/v1/endpoints/...`) sono state tolte dal codice il 30/11/2026 (dev BE, 15/12/2026).
 
 ## Cosa fa
 
@@ -40,7 +40,7 @@ Non è un CDU numerato ed è distinto da CDU-17: non c'è un nuovo endpoint da a
   - servizi di salvataggio consenso → errore di indisponibilità;
   - BATCH-01/02 → salto dei record dell'azienda, lasciati `DA_INVIARE`;
   - CDU-08/Form Renderer → azioni disabilitate e messaggio.
-- **V1.0:** la manutenzione la imposta solo la webapp (CDU-14, BFF con chiave condivisa) con la rotta dell'operatore `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato`. La rotta per le aziende (`PATCH /api/v1/endpoints/{endp_id}/stato`) resta nel codice, non esposta. La rotta dell'operatore serve anche a togliere una manutenzione dimenticata (BE-25b). ⚠️ **Per il dev BE:** il BFF passa solo il CF dell'operatore **dopo il login** (al login passa anche token e `ipBrowser` per LCCE, INT-09). L'ente è quello dell'endpoint scelto e per l'operatore non c'è filtro sull'ente, perché lavora su tutte le aziende. Gli `X-APIM-*` non si scartano: senza la chiave condivisa la richiesta è rifiutata tutta con 401; con la chiave vengono letti come arrivano, quindi la chiave resta solo al BFF (rischio ST-14). ~~API esposta alle aziende in mutual TLS (decisione dedotta).~~ Esposizione al SIA: non prevista, richiederebbe uno sviluppo da parte delle ASR ([[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]]).
+- **V1.0:** la manutenzione la imposta solo la webapp (CDU-14, BFF con chiave condivisa) con la rotta dell'operatore `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato`. ~~La rotta per le aziende (`PATCH /api/v1/endpoints/{endp_id}/stato`) resta nel codice, non esposta.~~ Tolta dal codice il 30/11/2026. La rotta dell'operatore serve anche a togliere una manutenzione dimenticata (BE-25b). ⚠️ **Per il dev BE:** il BFF passa solo il CF dell'operatore **dopo il login** (al login passa anche token e `ipBrowser` per LCCE, INT-09). L'ente è quello dell'endpoint scelto e per l'operatore non c'è filtro sull'ente, perché lavora su tutte le aziende. Gli `X-APIM-*` non si scartano: senza la chiave condivisa la richiesta è rifiutata tutta con 401; con la chiave vengono letti come arrivano, quindi la chiave resta solo al BFF (rischio ST-14). ~~API esposta alle aziende in mutual TLS (decisione dedotta).~~ Esposizione al SIA: non prevista, richiederebbe uno sviluppo da parte delle ASR ([[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]]).
 - Estendere l'OpenAPI (CDU-15/16/17) o definire un CDU dedicato. Il punto è ancora aperto.
 - Audit e tracciatura di ogni cambio di stato.
 
@@ -48,14 +48,14 @@ Non è un CDU numerato ed è distinto da CDU-17: non c'è un nuovo endpoint da a
 
 Pubblicato su DEV secondo le risposte del 30/10:
 - colonna `stato_endpoint` su `cons_t_endpoint`, valori `ATTIVO` e `IN_MANUTENZIONE`;
-- servizio dell'operatore `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato` (su dev dal 12/11/2026; la rotta per le aziende `/api/v1/endpoints/{endp_id}/stato` resta, non esposta); azienda in manutenzione finché almeno un suo endpoint lo è;
+- servizio dell'operatore `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato` (su dev dal 12/11/2026; ~~la rotta per le aziende `/api/v1/endpoints/{endp_id}/stato` resta, non esposta~~ rotta per le aziende tolta il 30/11/2026); azienda in manutenzione finché almeno un suo endpoint lo è;
 - bloccati solo i consensi aziendali di quell'azienda, su tutti i canali (anche SOAP); i regionali si registrano e la notifica resta in coda;
 - BATCH-01 lascia in coda le notifiche verso l'azienda e le invia a fine manutenzione;
 - stato esposto nelle GET di enti, endpoint e cruscotto con `aziendaInManutenzione` e `statoEndpoint`; nella lista consensi gli stessi campi arrivano da `informativa/find`; nel form `regole.bloccato_manutenzione` arriva con BE-05;
 - manutenzione e allineamento si escludono: 409;
 - audit: in V1.0 in `csi_log_audit.utente` il CF dell'operatore (dalla sessione); nello scenario futuro il codice dell'ente del chiamante.
 
-Testo per l'OpenAPI (PULL-09): `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato`, corpo `stato` (`IN_MANUTENZIONE` o `ATTIVO`). Il campo `dati_ultimo_invio` esiste solo sulla rotta per le aziende, non esposta (proposta A+D). Risposte: 200; 400 stato non ammesso; 401 chiamata senza chiave condivisa valida; 404 endpoint inesistente; 409 endpoint già nello stato richiesto o allineamento in corso. `PATCH .../stato-allineamento`: 409 se l'endpoint è `IN_MANUTENZIONE`. In V1.0 il servizio è chiamato solo tramite BFF, non è esposto alle aziende.
+Testo per l'OpenAPI (PULL-09): `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato`, corpo `stato` (`IN_MANUTENZIONE` o `ATTIVO`). ~~Il campo `dati_ultimo_invio` esiste solo sulla rotta per le aziende, non esposta (proposta A+D).~~ Tolto con la rotta per le aziende il 30/11/2026. Risposte: 200; 400 stato non ammesso; 401 chiamata senza chiave condivisa valida; 404 endpoint inesistente; 409 endpoint già nello stato richiesto o allineamento in corso. `PATCH .../stato-allineamento`: 409 se l'endpoint è `IN_MANUTENZIONE`. In V1.0 il servizio è chiamato solo tramite BFF, non è esposto alle aziende.
 
 ## Punti aperti
 

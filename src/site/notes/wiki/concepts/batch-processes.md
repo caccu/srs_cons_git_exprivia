@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/batch-processes/","title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"dg-note-properties":{"title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","aliases":["Processi Batch — BATCH-01, BATCH-02, BATCH-03"],"type":"concept","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"created":"2026-05-05","updated":"2026-12-04","sources":["2026-03-02-conspref-srs-v1-revised","2019-06-01-webservice-consenso-regionale-v03","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2026-10-21-riscontro-dev-deployment-to-be","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali","2026-11-27-risposte-csi-riscontro-stati-cdu17","2026-11-30-risposte-dev-be-stati-endpoint"],"related":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]]","[[Sistemi Esterni Integrati]]","[[valutazione-qualita-srs-consensi|Valutazione Qualità SRS — Gestione Consensi]]","[[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[analysis-2026-05-14-risposte-mf-srs-v3]]","[[ADR-028-macchina-stati-csi|ADR-028 — Macchina a stati TO-BE (logica CSI V01)]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/batch-processes/","title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"dg-note-properties":{"title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","aliases":["Processi Batch — BATCH-01, BATCH-02, BATCH-03"],"type":"concept","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"created":"2026-05-05","updated":"2026-12-15","sources":["2026-03-02-conspref-srs-v1-revised","2019-06-01-webservice-consenso-regionale-v03","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2026-10-21-riscontro-dev-deployment-to-be","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali","2026-11-27-risposte-csi-riscontro-stati-cdu17","2026-11-30-risposte-dev-be-stati-endpoint"],"related":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]]","[[Sistemi Esterni Integrati]]","[[valutazione-qualita-srs-consensi|Valutazione Qualità SRS — Gestione Consensi]]","[[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[analysis-2026-05-14-risposte-mf-srs-v3]]","[[ADR-028-macchina-stati-csi|ADR-028 — Macchina a stati TO-BE (logica CSI V01)]]"]}}
 ---
 
 
@@ -79,12 +79,12 @@ Decisioni Exprivia del 30/10 e del 02/12/2026, confermate da CSI il 03/12/2026 (
 
 ### Notifica al cittadino post-COMPLETATO (MF33R31)
 
-> Notifica cittadino/delegato via **Notificatore di Deleghe** parte **SOLO dopo conferma notifica alle aziende** (stato = COMPLETATO).
+> Notifica al cittadino (solo al cittadino, 15/12/2026) via **Notificatore di Deleghe** parte **SOLO dopo conferma notifica alle aziende** (stato = COMPLETATO).
 
 Implicazione: dipendenza temporale stretta. Quando tutti i record `cons_t_notifica` per una variazione raggiungono `INVIATO`/`COMPLETATO`, viene innescata la notifica al cittadino. Se BATCH-01 ritarda o fallisce, anche la notifica al cittadino è ritardata.
 
 Distinzione canale:
-- **Notificatore di Deleghe**: conferma post-acquisizione al cittadino/delegato (questo caso)
+- **Notificatore di Deleghe**: conferma post-acquisizione al cittadino (questo caso)
 - **Notificatore UNP**: in V1.0 solo la notifica ANNULLATO di BATCH-02, senza chiamata separata di verifica preferenze; nessuna «notifica generica» prevista ([[wiki/sources/2026-10-22-domande-dev-be-unp-cdu-02-08\|BE-09/BE-10, 22/10/2026]]; vedi [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]])
 
 ### ⚠️ RISCHIO CRITICO — Ambiguità operazione WSDL
@@ -311,7 +311,7 @@ CDU-03 (rilascio) o CDU-04/05/10/11 (modifica)
   → INSERT cons_t_notifica
   → [5 min, SKIP LOCKED] BATCH-01 → SRV-03 SOAP → SIA ASR
   → al completamento di tutte le notifiche aziende (stato=COMPLETATO)
-     → Notificatore di Deleghe → notifica cittadino/delegato
+     → Notificatore di Deleghe → notifica cittadino
 
 Informativa A scade
   → BATCH-02 → SELECT consensi ATTIVO/NEGATO legati ad A

@@ -29,7 +29,7 @@ L'operatore, allo sportello, registra un consenso **nuovo** per l'assistito: un 
 7. Il sistema salva e accoda le notifiche.
 8. Messaggio di conferma e ritorno al cruscotto aggiornato.
 
-Dopo la consegna alle aziende (stato `COMPLETATO`), parte la conferma al cittadino/delegato tramite il **Notificatore di Deleghe**. È gestita a valle da BATCH-01 (ADR-012). Il Notificatore di Deleghe è `notify-mb`, la stessa API del client UNP di BATCH-02 (**INT-10** chiuso il 20/11/2026): si riusa quel client.
+Dopo la consegna alle aziende (stato `COMPLETATO`), parte la conferma al cittadino (~~cittadino/delegato~~: solo al cittadino, come il requisito V03 e il vecchio sistema, 15/12/2026) tramite il **Notificatore di Deleghe**, un avviso per ogni record consegnato. È gestita a valle da BATCH-01 (ADR-012). Il Notificatore di Deleghe è `notify-mb`, la stessa API del client UNP di BATCH-02 (**INT-10** chiuso il 20/11/2026): si riusa quel client.
 
 ## Campi (dal CDU-03)
 
