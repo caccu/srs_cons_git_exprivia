@@ -7,7 +7,7 @@
 
 **Scopo:** consolidare in un unico tracker tutte le domande, ambiguità, TBD e proposte in attesa di conferma sparse nel corpus wiki. Ogni voce rimanda alla pagina autoritativa.
 
-**Stato alla data (rev. 11/12/2026):** tracker riallineato al log e alle pagine wiki fino all'11/12/2026. Nessuna domanda aperta verso CSI; restano attività a cura di CSI. SRS fermo alla rev. 1.29. Il quadro sintetico dei punti ancora aperti è in §Riepilogo punti aperti.
+**Stato alla data (rev. 15/12/2026):** tracker riallineato al log e alle pagine wiki fino al 15/12/2026. Nessuna domanda aperta verso CSI; restano attività a cura di CSI. SRS fermo alla rev. 1.29. Il quadro sintetico dei punti ancora aperti è in §Riepilogo punti aperti.
 
 > 🆕 **Aggiornamento 10/12/2026** — [[wiki/sources/2026-12-10-risposta-csi-dev-01\|risposta CSI]] su **DEV-01**, l'ultima domanda aperta: per la raccolta del consenso (cittadino, Punto Assistito) l'azienda si propone solo con almeno un endpoint attivo, come sviluppato; in configurazione da back office (CDU-12, CDU-13) l'endpoint non è richiesto e l'elenco mostra tutte le aziende e gli enti attivi. DEV-01 e BE-16 chiusi. Nessuna domanda aperta verso CSI.
 
@@ -294,7 +294,7 @@ Attività emerse dalla [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|call CS
 
 ---
 
-## Riepilogo punti aperti (23/10/2026, righe aggiornate all'11/12/2026)
+## Riepilogo punti aperti (23/10/2026, righe aggiornate al 15/12/2026)
 
 > 🔄 **Riscritto il 09/10/2026.** Il riepilogo per Sprint del 14/05/2026 e lo «stato residuo post-call 20/07/2026» elencavano come aperti molti punti chiusi in seguito (ID-01, ID-03, SEC-01÷06, PULL-01/02/05/06/08, API-01/02, INT-01÷03, INT-05, INF-01, INF-03/04, BAT-01/02, GOV-03, DEV-02/03/06). Qui restano solo i punti non chiusi, raggruppati per chi deve rispondere. Il dettaglio è nelle sezioni sopra.
 
@@ -311,7 +311,7 @@ Attività emerse dalla [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|call CS
 | INF-05 | IaaS: ingress/TLS, gestione dei segreti applicativi, segmentazione security group (21/10/2026) | 🟡 Attività CSI |
 | INT-06 / INT-08 | Contratto cittadino = SOAP `ConsensoBeService` via APISAN (ADR-025): mantenimento del SOAP confermato da CSI il 16/11/2026; resta la conferma di unico consumatore e WSDL TEST = PROD | 🟡 Attività CSI |
 | INT-10 | ~~Notificatore di Deleghe = `notify.csi.it/notify-mb`? Codice: un solo notificatore, stessa API del client UNP di BATCH-02; testo della domanda pronto (22/10/2026)~~ ✅ Sì, confermato il 20/11/2026 da un collega Exprivia (altro progetto CSI): si riusa il client già sviluppato | ✅ Chiuso |
-| DEV-07÷DEV-09 | ~~Domande BE del 09/10/2026: regionali sull'ASR 999, TELEMED, correzione informativa~~ Chiusi il 02/12/2026 con decisione Exprivia (adeguamento dati 999 e collegamenti TELEMED: attività CSI); DEV-10 chiuso il 23/11, DEV-11 il 18/11 | ✅ Chiuso |
+| DEV-07÷DEV-09 | ~~Domande BE del 09/10/2026: regionali sull'ASR 999, TELEMED, correzione informativa~~ Chiusi il 02/12/2026 con decisione Exprivia (adeguamento dati 999 e collegamenti TELEMED: attività CSI); DEV-10 chiuso il 23/11, DEV-11 il 18/11. 🆕 15/12/2026: 999 come tipologia REGIONALE impostata da CSI | ✅ Chiuso |
 | DEV-12 | ~~Blocchi su modifica/disattivazione di ente ed endpoint (CDU-14)~~ ✅ Nessun blocco (risposta CSI 23/11) | ✅ Chiuso |
 | CDU-14 (avviso) | ~~Destinatari dell'avviso «endpoint aggiunto»~~ ✅ `notifica_email` confermato (23/11); resta ST-19 sulla tabella dei contatti | ✅ Chiuso |
 | BE-24 | Server SMTP per gli avvisi (in V1.0 solo email; il webhook resta nel codice ma non parte). In sviluppo si usa il server SMTP del vecchio sistema (dev BE, 24/11). Server SMTP, mittente e token UNP di produzione: in carico a CSI (24/11/2026); destinatario `notifica_email` confermato il 23/11 | 🟡 In carico a CSI |
@@ -321,6 +321,8 @@ Attività emerse dalla [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|call CS
 | BE-27 | Mail di errore del batch di notifica (03/12/2026, [[wiki/sources/2026-12-03-risposte-csi-domande-henri\|risposta CSI]]): si mantengono i tre casi del vecchio batch (azienda che non risponde alla chiamata di verifica SRV-05, acquisizione non consegnata, avvisi ai cittadini non partiti con l'elenco dei codici fiscali). Destinatari dei primi due casi da `cons_t_endpoint_contatto` (più e-mail per endpoint); terzo caso: destinatario fisso in configurazione, indicato da CSI (decisione Exprivia). 🆕 03/12/2026 (decisione Exprivia): la mail parte anche per le revoche non consegnate, non solo per le acquisizioni come nel vecchio batch. | 🟠 Da sviluppare; indirizzo del terzo caso a cura di CSI |
 | BE-28 | Modalità test del batch di notifica (03/12/2026, risposta CSI): in TEST il batch gira senza chiamare le aziende; va bene un servizio finto che registra gli invii nel log (al posto di `conspref.testmode`) | ✅ Fatto il 03/12/2026 (dev BE, 15/12/2026) |
 | BE-29 | Percorsi sul proxy: `/services/ConsensoBeService` e `/services/ConsprefService` (prima `/consprefbe-web/...`). CSI chiede se riguarda Apache: sì, le regole di Apache devono coprire entrambi 🆕 03/12/2026: risposta inviata a CSI (sì, configurazione degli Apache). | ✅ Chiuso 03/12/2026; configurazione a cura di CSI |
+| Informative nuove | Indirizzi web di PDF e testo pubblicati su fsepiemonte.it da registrare sul database (15/12/2026, [[wiki/sources/2026-12-15-risposte-domande-chiusura-henri\|risposte al dev BE]], punto 3) | 🟡 Attività CSI |
+| Conservazione | Audit e tracce: in V1.0 nessuna pulizia; periodo da concordare con il cliente (15/12/2026, punto 6) | 🟡 Attività CSI |
 
 **Da CSI: in verifica o parziali**
 
@@ -342,6 +344,7 @@ Attività emerse dalla [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|call CS
 | Mockup FE | Rev. 12 (23/10/2026): punti della rev. 10 recepiti, N-02÷N-07 chiusi; restano N-01 parziale, N-08 (codice ente modificabile a pag. 31) e N-09 (tipo ente modificabile a pag. 31): decisione 29/10/2026, entrambi in sola lettura, il FE li rende non modificabili; A-01 (API modifica ente: campi recepiti in SRS rev. 1.27 dal requisito CSI V03, API da definire ai BE); A-02 (`notificaEmail`) recepito in SRS rev. 1.26 il 29/10/2026, destinatari dell'avviso da confermare a CSI (domanda CDU-14) ([[wiki/sources/2026-10-22-mockup-fe-cdu-rev12\|verifica]]). M-01÷M-03 confermano di fatto la composizione dinamica (FE-08). 🆕 24/11/2026: A-01 e A-02 fatti dal 12/11 (dev BE): dell'ente si modificano descrizione e data di fine; l'e-mail dell'endpoint si può cancellare. | 🟡 |
 | FE-03 | ~~Verifica sull'AS-IS: multi-azienda, filtri per ASR~~ una azienda per operazione (02/12) | ✅ Chiuso |
 | BE-01 | ~~Valore reale di `fonte_cod` per il Punto Assistito~~ ✅ `WA_PASS` (24/11) | ✅ Chiuso |
+| Consultazione con 999 | Il servizio del cittadino cerca il regionale sulle aziende collegate e lo restituisce una volta; piccolo sviluppo, unica eccezione al criterio «nessuno sviluppo» (15/12/2026, punto 1) | 🟡 Dev BE |
 
 **Non bloccanti o differiti:** PULL-04 (`page_size`), API-03 (paginazione CDU-16), API-04 e GOV-04 (SLA/NFR, prima dell'UAT), API-05 e GOV-05 (lista ASR).
 

@@ -81,9 +81,11 @@ Decisioni Exprivia del 30/10 e del 02/12/2026, confermate da CSI il 03/12/2026 (
 
 > Notifica al cittadino (solo al cittadino, 15/12/2026) via **Notificatore di Deleghe** parte **SOLO dopo conferma notifica alle aziende** (stato = COMPLETATO).
 
-Implicazione: dipendenza temporale stretta. Quando tutti i record `cons_t_notifica` per una variazione raggiungono `INVIATO`/`COMPLETATO`, viene innescata la notifica al cittadino. Se BATCH-01 ritarda o fallisce, anche la notifica al cittadino è ritardata.
+Implicazione: dipendenza temporale stretta. Quando tutti i record `cons_t_notifica` per un record di consenso (un avviso per record; uno solo per i record dello stesso cittadino pronti nello stesso giro, 15/12/2026) raggiungono `INVIATO`/`COMPLETATO`, viene innescata la notifica al cittadino. Se BATCH-01 ritarda o fallisce, anche la notifica al cittadino è ritardata.
 
 Distinzione canale:
+> 🆕 20/11/2026 (INT-10): sono lo stesso servizio, `notify-mb`; cambia solo l'uso.
+
 - **Notificatore di Deleghe**: conferma post-acquisizione al cittadino (questo caso)
 - **Notificatore UNP**: in V1.0 solo la notifica ANNULLATO di BATCH-02, senza chiamata separata di verifica preferenze; nessuna «notifica generica» prevista ([[wiki/sources/2026-10-22-domande-dev-be-unp-cdu-02-08\|BE-09/BE-10, 22/10/2026]]; vedi [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]])
 
