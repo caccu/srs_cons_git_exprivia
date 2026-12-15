@@ -32,7 +32,7 @@ Non servono librerie di generazione PDF (SRS §6.6: «Non applicabile»).
 ## Come svilupparlo
 
 **Backend**
-- Un solo servizio, ad esempio `GET /informative/{d_informativa_id}/pdf` (stesso URL che il Form Renderer espone come `pdf_url`). Risposta `Content-Type: application/pdf`, stream binario.
+- Un solo servizio, ad esempio `GET /informative/{d_informativa_id}/pdf` (~~stesso URL che il Form Renderer espone come `pdf_url`~~: `pdf_url` contiene l'indirizzo web del PDF solo per le informative migrate; per quelle nuove è vuoto e il FE scarica il PDF da questo servizio, dev BE 15/12/2026). Risposta `Content-Type: application/pdf`, stream binario.
 - Lato operatore: sessione PUA. Lato cittadino il backend non riceve l'identità GASP: la Webapp Cittadino passa da APISAN sul SOAP `ConsensoBeService` (ADR-025), che espone anche l'informativa. Il servizio di dominio è unico, i due canali restano distinti.
 - Lettura del file dallo storage dedicato (CDU-13 lo salva e memorizza il percorso). 404 RFC 7807 se manca.
 - Informative migrate: `pdf_informativa` contiene un indirizzo web e il PDF si scarica da lì; le nuove stanno su file system. Il 404 sulle informative reali non c'è più (dev BE, 24/11/2026).

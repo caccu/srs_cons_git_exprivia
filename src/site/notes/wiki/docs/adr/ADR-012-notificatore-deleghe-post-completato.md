@@ -35,7 +35,7 @@ Inoltre, il **timing** della notifica al cittadino è critico: non deve partire 
 
 Notifica cittadino post-acquisizione:
 - **Canale: Notificatore di Deleghe** (NON Notificatore UNP) 🆕 20/11/2026: il Notificatore di Deleghe è `notify-mb`, la stessa API del client UNP di BATCH-02 (INT-10). Il timing resta invariato.
-- **Timing: parte SOLO dopo conferma notifica alle aziende** — quando tutti i record `cons_t_notifica` ~~per la variazione~~ di un record di consenso raggiungono `INVIATO`/`COMPLETATO` lato BATCH-01. 🆕 15/12/2026: un avviso per ogni record, come il codice di oggi; per un regionale consegnato alle aziende in giri diversi il cittadino può riceverne più di uno (nessuno sviluppo nuovo, [[wiki/sources/2026-12-15-risposte-domande-chiusura-henri\|2026-12-15-risposte-domande-chiusura-henri]]).
+- **Timing: parte SOLO dopo conferma notifica alle aziende** — quando tutti i record `cons_t_notifica` ~~per la variazione~~ di un record di consenso raggiungono `INVIATO`/`COMPLETATO` lato BATCH-01. 🆕 15/12/2026: un avviso per ogni record, come il codice di oggi; i record dello stesso cittadino pronti nello stesso giro del batch danno un solo avviso, quindi più avvisi arrivano solo se le aziende ricevono in giri diversi (nessuno sviluppo nuovo, [[wiki/sources/2026-12-15-risposte-domande-chiusura-henri\|2026-12-15-risposte-domande-chiusura-henri]]).
 
 Documentazione obbligatoria:
 - ~~Distinguere chiaramente Notificatore di Deleghe vs UNP in SRS §3 e §7 (sezione notifiche)~~ superato: sono lo stesso servizio (INT-10, 20/11/2026); l'SRS va corretto nell'allineamento pendente.
