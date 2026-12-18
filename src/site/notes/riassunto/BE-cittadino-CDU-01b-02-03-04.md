@@ -4,7 +4,7 @@
 
 # Backend area Cittadino — CDU-01b, CDU-02, CDU-03, CDU-04 (e CDU-06 lato cittadino)
 
-**Perimetro:** FE ❌ (la Webapp Cittadino esiste, non si tocca) · BE ✅ da migrare **a iso-funzionalità** — Riferimenti: SRS v10 §4.2 (nota contratto Web App Cittadino), §6.1÷6.4, §6.6; ADR-010, ADR-021 (precisazione 22/09/2026), ADR-022, **ADR-025**; riscontro CSI 25/09/2026; risposte al dev BE del 22/10/2026 (BE-11÷BE-15).
+**Perimetro:** FE ❌ (la Webapp Cittadino esiste, non si tocca) · BE ✅ da migrare **a iso-funzionalità** — Riferimenti: ADR-010, ADR-021 (precisazione 22/09/2026), ADR-022, **ADR-025**; riscontro CSI 25/09/2026; risposte al dev BE del 22/10/2026 (BE-11÷BE-15).
 
 ## Cosa significa per lo sviluppo
 

@@ -53,7 +53,7 @@ Risposta presa come definitiva (23/11/2026): nessun blocco su modifica o disatti
 
 ### 2.4 A chi va l'avviso quando si aggiunge un sistema (CDU-14)
 
-**Chiedevamo:** conferma che l'avviso automatico all'azienda per un nuovo endpoint va per mail all'indirizzo facoltativo del nuovo endpoint (`notifica_email`, SRS rev. 1.26).
+**Chiedevamo:** conferma che l'avviso automatico all'azienda per un nuovo endpoint va per mail all'indirizzo facoltativo del nuovo endpoint (`notifica_email`).
 
 **Risposta CSI:** confermato; «sarà modificata la tabella di gestione dei contatti per endpoint».
 

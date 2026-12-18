@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-001-stack-tecnologico/","title":"Stack tecnologico applicativo (Spring Boot 3 + Java 17 + Angular 21 + PostgreSQL 18)","tags":["stack","spring-boot","java","angular","postgresql"],"dg-note-properties":{"adr":1,"title":"Stack tecnologico applicativo (Spring Boot 3 + Java 17 + Angular 21 + PostgreSQL 18)","status":"accepted","date":"2026-03-02","updated":"2026-11-18","deciders":["CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["stack","spring-boot","java","angular","postgresql"],"related_wiki":["[[wiki/concepts/stack-tecnologico-applicativo\|Stack Tecnologico Applicativo]]","[[wiki/sources/2026-03-12-pile-tecnologiche-csi\|Pile Tecnologiche CSI Piemonte]]","[[architettura-iaas|Architettura IaaS]]"],"sources":["[[wiki/sources/2026-03-02-domande-srs-csi-v02\|Domande SRS Consensi — Revisione CSI V02]] Q&A #2, #5, #10","[[2026-03-02-conspref-srs-v1-revised|CONSPREF-SRS-V1.0 revised bozza v2]] §3"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-001-stack-tecnologico/","title":"Stack tecnologico applicativo (Spring Boot 3 + Java 17 + Angular 21 + PostgreSQL 18)","tags":["stack","spring-boot","java","angular","postgresql"],"dg-note-properties":{"adr":1,"title":"Stack tecnologico applicativo (Spring Boot 3 + Java 17 + Angular 21 + PostgreSQL 18)","status":"accepted","date":"2026-03-02","updated":"2026-11-18","deciders":["CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["stack","spring-boot","java","angular","postgresql"],"related_wiki":["[[wiki/concepts/stack-tecnologico-applicativo\|Stack Tecnologico Applicativo]]","[[wiki/sources/2026-03-12-pile-tecnologiche-csi\|Pile Tecnologiche CSI Piemonte]]","[[architettura-iaas|Architettura IaaS]]"],"sources":["[[wiki/sources/2026-03-02-domande-srs-csi-v02\|Q&A CSI V02]] Q&A #2, #5, #10"]}}
 ---
 
 
@@ -7,11 +7,11 @@
 
 ## Status
 
-`accepted` — confermato da CSI in Q&A V02 e formalizzato in SRS bozza v2 §3.
+`accepted` — confermato da CSI in Q&A V02.
 
 > 🔄 **Aggiornamento 06/08/2026 (call CSI):** versione database aggiornata **PostgreSQL 17 → 18** (CSI ha nel frattempo migrato il DBaaS). Resto dello stack invariato.
 >
-> 🔄 **Aggiornamento 21/10/2026 (team di sviluppo):** frontend **migrato da Angular 19 ad Angular 21**, confermato dagli sviluppatori. Compatibile con il vincolo SRS §3 «Angular 19.x come versione minima». Residuo: la Q&A CSI #2 validava esplicitamente la 19.x come CURRENT; per la 21 non c'è ancora riscontro dal catalogo pile CSI.
+> 🔄 **Aggiornamento 21/10/2026 (team di sviluppo):** frontend **migrato da Angular 19 ad Angular 21**, confermato dagli sviluppatori. Compatibile con il vincolo «Angular 19.x come versione minima». Residuo: la Q&A CSI #2 validava esplicitamente la 19.x come CURRENT; per la 21 non c'è ancora riscontro dal catalogo pile CSI.
 
 ## Context
 
@@ -62,7 +62,7 @@ Lo stack TO-BE è:
 
 ## References
 
-- [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Domande SRS Consensi — Revisione CSI V02]] — Q&A #2 (Angular), #5 (Spring Boot 3.4.10+), #10 (PostgreSQL DBaaS, versione aggiornata a PG18 il 06/08/2026)
+- [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Q&A CSI V02]] — Q&A #2 (Angular), #5 (Spring Boot 3.4.10+), #10 (PostgreSQL DBaaS, versione aggiornata a PG18 il 06/08/2026)
 - [[wiki/sources/2026-03-12-pile-tecnologiche-csi\|Pile Tecnologiche CSI Piemonte]]
 - [[wiki/concepts/stack-tecnologico-applicativo\|Stack Tecnologico Applicativo]]
 - Correlato: [[wiki/docs/adr/ADR-002-piattaforma-ecaas\|ADR-002-piattaforma-ecaas]] piattaforma ECaaS, [[wiki/docs/adr/ADR-013-migrazione-pg-dump-restore\|ADR-013-migrazione-pg-dump-restore]] migrazione PG

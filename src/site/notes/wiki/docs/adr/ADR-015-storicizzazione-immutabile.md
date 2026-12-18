@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-015-storicizzazione-immutabile/","title":"Storicizzazione immutabile dei consensi (no sovrascrittura, UPDATE+INSERT)","tags":["storicizzazione","audit","modello-dati","cons-s-consenso","cons-t-consenso","immutabilita"],"dg-note-properties":{"adr":15,"title":"Storicizzazione immutabile dei consensi (no sovrascrittura, UPDATE+INSERT)","status":"accepted","date":"2026-03-02","deciders":["CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["storicizzazione","audit","modello-dati","cons-s-consenso","cons-t-consenso","immutabilita"],"related_wiki":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE]]"],"sources":["[[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] §5, §8.3"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-015-storicizzazione-immutabile/","title":"Storicizzazione immutabile dei consensi (no sovrascrittura, UPDATE+INSERT)","tags":["storicizzazione","audit","modello-dati","cons-s-consenso","cons-t-consenso","immutabilita"],"dg-note-properties":{"adr":15,"title":"Storicizzazione immutabile dei consensi (no sovrascrittura, UPDATE+INSERT)","status":"accepted","date":"2026-03-02","deciders":["CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["storicizzazione","audit","modello-dati","cons-s-consenso","cons-t-consenso","immutabilita"],"related_wiki":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE]]"],"sources":[]}}
 ---
 
 
@@ -7,7 +7,7 @@
 
 ## Status
 
-`accepted`, con un'eccezione per l'annullamento dal 27/11/2026 — vincolo TO-BE formalizzato in SRS §5 (macchina a stati) e §8.3 (modello dati).
+`accepted`, con un'eccezione per l'annullamento dal 27/11/2026 — vincolo TO-BE della macchina a stati e del modello dati.
 
 > ⚠️ **Conflict (23/11/2026):** la [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|logica di stati CSI V01]] rispetta questo ADR sulle variazioni sì ↔ no (il record precedente passa a SCA, poi si crea un nuovo record ATT). Al cambio di informativa invece modifica lo stesso record (ATT/SI → ANN/NE, con data di modifica) invece di chiuderlo e crearne uno nuovo. Unresolved, da chiarire nel riscontro a CSI (ST-18). ✅ Risolto 27/11/2026, vedi sotto.
 
@@ -70,6 +70,5 @@ Per UUID dei nuovi record storicizzati: `gen_random_uuid()` nativa PostgreSQL 18
 ## References
 
 - [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]] §Regola fondamentale — No sovrascrittura
-- [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] §5 (macchina a stati), §8.3 (modello dati)
 - [[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE]] §Storicizzazione — attivazione feature
 - Correlato: [[wiki/docs/adr/ADR-016-scaduto-async-batch-02\|ADR-016-scaduto-async-batch-02]] SCADUTO via BATCH-02 (anch'esso storicizzato), [[wiki/docs/adr/ADR-001-stack-tecnologico\|ADR-001-stack-tecnologico]] stack (PG18 `gen_random_uuid` nativa)

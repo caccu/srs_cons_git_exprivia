@@ -5,6 +5,8 @@
 
 # Checklist Avvio Progetto — Gestione Consensi
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 **Scopo** Quadro completo dei punti cardine per far partire il progetto. Distingue ciò che è già confermato da ciò che deve essere richiesto a [[wiki/entities/csi-piemonte\|CSI Piemonte]] o prodotto internamente da [[wiki/entities/exprivia\|Exprivia S.p.A.]].
 
 **Fonti:** SRS V1.0 bozza v2, Q&A CSI V02, appunti, pianificazione, spec WebService v03, ACC-DEL-CDU-01.

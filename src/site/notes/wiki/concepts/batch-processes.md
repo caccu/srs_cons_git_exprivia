@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/batch-processes/","title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"dg-note-properties":{"title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","aliases":["Processi Batch — BATCH-01, BATCH-02, BATCH-03"],"type":"concept","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"created":"2026-05-05","updated":"2026-12-18","sources":["2026-03-02-conspref-srs-v1-revised","2019-06-01-webservice-consenso-regionale-v03","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2026-10-21-riscontro-dev-deployment-to-be","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali","2026-11-27-risposte-csi-riscontro-stati-cdu17","2026-11-30-risposte-dev-be-stati-endpoint"],"related":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]]","[[Sistemi Esterni Integrati]]","[[valutazione-qualita-srs-consensi|Valutazione Qualità SRS — Gestione Consensi]]","[[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[analysis-2026-05-14-risposte-mf-srs-v3]]","[[ADR-028-macchina-stati-csi|ADR-028 — Macchina a stati TO-BE (logica CSI V01)]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/batch-processes/","title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"dg-note-properties":{"title":"Processi Batch — BATCH-01, BATCH-02, BATCH-03","aliases":["Processi Batch — BATCH-01, BATCH-02, BATCH-03"],"type":"concept","tags":["batch","notifica","scadenza","allineamento","soap","asincrono","rischio","mf64","mf66","mf33","skip-locked"],"created":"2026-05-05","updated":"2026-12-18","sources":["2019-06-01-webservice-consenso-regionale-v03","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2026-10-21-riscontro-dev-deployment-to-be","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali","2026-11-27-risposte-csi-riscontro-stati-cdu17","2026-11-30-risposte-dev-be-stati-endpoint"],"related":["[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]]","[[Sistemi Esterni Integrati]]","[[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[analysis-2026-05-14-risposte-mf-srs-v3|Risposte MF ai commenti CSI]]","[[ADR-028-macchina-stati-csi|ADR-028 — Macchina a stati TO-BE (logica CSI V01)]]"]}}
 ---
 
 
@@ -7,7 +7,7 @@
 
 Processi asincroni del sistema TO-BE [[wiki/concepts/gestione-consensi-applicativo\|Gestione Consensi - Applicativo]]. Assenti nell'AS-IS — introdotti per disaccoppiare la logica di notifica/scadenza/allineamento dall'acquisizione sincrona.
 
-> **Aggiornamento revisione SRS v3 (2026-05-14):**
+> **Aggiornamento risposte ai commenti CSI (2026-05-14):**
 > - BATCH-01: scheduling **5 minuti** con `SELECT FOR UPDATE SKIP LOCKED` (MF64R63) — sostituisce AS-IS 30 minuti
 > - BATCH-02: SQL canonico per nuova informativa (MF66R65)
 > - BATCH-03 push: **rimosso** — sostituito da PULL CDU-17 (MF69R68, ex TR34/TR68). Vedi [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]
@@ -55,7 +55,7 @@ Conseguenze:
 
 Vedi 6.14 CDU-14 (Gestione ente ed endpoint) e ALG01 (Selezione nuovi endpoint) per la logica di selezione degli endpoint in base alla configurazione dell'ente.
 
-### Tabella transizioni stato `cons_t_notifica` (MF64R63 — da aggiungere SRS)
+### Tabella transizioni stato `cons_t_notifica` (MF64R63)
 
 | Da | A | Trigger |
 |---|---|---|
@@ -64,7 +64,7 @@ Vedi 6.14 CDU-14 (Gestione ente ed endpoint) e ALG01 (Selezione nuovi endpoint) 
 | `IN_INVIO` | `INVIATO` | Response 2xx da SIA |
 | `IN_INVIO` | `ERRORE` | Response 4xx/5xx o timeout |
 | `ERRORE` | `IN_INVIO` | Retry da BATCH-01 al giro successivo (ogni 5 minuti, senza backoff; EXP-06) |
-| `ERRORE` | `ERRORE_PERMANENTE` | Dopo 3 tentativi falliti (SRS §7.1 ALG02 / §8.4.2) → `cons_t_notifica_errore_dett` |
+| `ERRORE` | `ERRORE_PERMANENTE` | Dopo 3 tentativi falliti → `cons_t_notifica_errore_dett` |
 
 ### Gestione errori
 
@@ -91,11 +91,11 @@ Distinzione canale:
 
 ### ⚠️ RISCHIO CRITICO — Ambiguità operazione WSDL
 
-> **Problema:** SRS §7.1 nomina "operazione Acquisizione" per BATCH-01. Nella [[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]], i servizi **uscenti** dal Regionale verso le ASR sono **SRV-03 NotificaAcquisizioneConsenso** — non SRV-01 AcquisizioneConsenso (che è inbound ASR→Regionale).
+> **Problema:** il disegno iniziale nominava "operazione Acquisizione" per BATCH-01. Nella [[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]], i servizi **uscenti** dal Regionale verso le ASR sono **SRV-03 NotificaAcquisizioneConsenso** — non SRV-01 AcquisizioneConsenso (che è inbound ASR→Regionale).
 >
 > Implementare BATCH-01 chiamando SRV-01 invece di SRV-03 = contratto WSDL sbagliato = errore grave di integrazione.
 >
-> Per le notifiche di **revoca/annullamento** l'operazione corretta è **SRV-04 NotificaRevocaConsenso** (anch'essa in uscita). L'SRS §7.1 recepisce SRV-03/SRV-04 come nota.
+> Per le notifiche di **revoca/annullamento** l'operazione corretta è **SRV-04 NotificaRevocaConsenso** (anch'essa in uscita).
 >
 > ✅ **Confermato (call CSI 20/07/2026):** SRV-03/SRV-04 sono le operazioni esistenti, **"solo da svecchiare e integrare la nuova logica"**. Non ci sono nuovi servizi. **Resta solo** il dettaglio dei nomi esatti dei campi del tracciato, da recepire in implementazione.
 >
@@ -105,7 +105,7 @@ Distinzione canale:
 
 ## BATCH-02 — Scadenza informative
 
-**Trigger:** Schedulato — **giornaliero notturno (SRS §7.2)**. ✅ **Call CSI 20/07/2026:** la cadenza esatta è **non vincolante**, da concordare in seguito (ipotesi confermata: una volta al giorno, notturno).
+**Trigger:** Schedulato — **giornaliero notturno**. ✅ **Call CSI 20/07/2026:** la cadenza esatta è **non vincolante**, da concordare in seguito (ipotesi confermata: una volta al giorno, notturno).
 **Azione:** Quando un'informativa scade, aggiorna i consensi collegati in base al parametro `annulla_consensi`:
 
 | `annulla_consensi` | Nuovo stato | Notifica ASR? |
@@ -113,15 +113,15 @@ Distinzione canale:
 | NO | SCADUTO | No |
 | SI | ANNULLATO | Sì → INSERT `cons_t_notifica` → BATCH-01 |
 
-> **Notifica al cittadino su ANNULLATO (SRS §7.2):** inviata **direttamente da BATCH-02** tramite **Notificatore Regionale (UNP)** con `flag_notifica_cittadino = TRUE` (distinta dalla conferma di rilascio, che va via Notificatore di Deleghe). Lo stato SCADUTO non genera notifica. ✅ 02/12/2026: confermato, lo prevede il requisito CSI V03 (ST-18 chiuso).
+> **Notifica al cittadino su ANNULLATO:** inviata **direttamente da BATCH-02** tramite **Notificatore Regionale (UNP)** con `flag_notifica_cittadino = TRUE` (distinta dalla conferma di rilascio, che va via Notificatore di Deleghe). Lo stato SCADUTO non genera notifica. ✅ 02/12/2026: confermato, lo prevede il requisito CSI V03 (ST-18 chiuso).
 
 Vedi [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]] per semantica completa degli stati.
 
 > 🆕 **Logica TO-BE indicata da CSI il 23/11/2026 ([[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|Passaggi di stato V01]]); ST-18 chiuso il 27/11/2026 (avviso UNP al cittadino confermato il 02/12/2026):** al cambio di informativa un processo automatico (batch) porta sempre tutti i consensi ATT di tutti gli assistiti in ANN con valore NE; la variazione si notifica alle aziende con valore NE. Niente flag `annulla_consensi` e niente SCADUTO per scadenza dell'informativa.
 >
-> ⚠️ **Conflict:** tabella sopra e ALG02 (SCADUTO o ANNULLATO secondo `annulla_consensi`, nuovo record ancorato all'informativa scaduta); [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|2026-11-23-passaggi-stato-consenso-csi]] (solo ANN/NE, sullo stesso record, senza flag). Vale la logica CSI: ALG02 e SRS da adeguare; ~~la scrittura sullo stesso record è da chiarire in ST-18~~. ✅ **Risolto 27/11/2026** ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|risposte CSI]]): annullamento sullo stesso record, eccezione ad [[wiki/docs/adr/ADR-015-storicizzazione-immutabile\|ADR-015]]. BATCH-02 copia il record ATT in `cons_s_consenso` e aggiorna lo stesso record ad ANN/NE (`data_fine` NULL, informativa scaduta), scelta utente del 27/11.
+> ⚠️ **Conflict:** tabella sopra e ALG02 (SCADUTO o ANNULLATO secondo `annulla_consensi`, nuovo record ancorato all'informativa scaduta); [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|2026-11-23-passaggi-stato-consenso-csi]] (solo ANN/NE, sullo stesso record, senza flag). Vale la logica CSI: ALG02 da adeguare; ~~la scrittura sullo stesso record è da chiarire in ST-18~~. ✅ **Risolto 27/11/2026** ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|risposte CSI]]): annullamento sullo stesso record, eccezione ad [[wiki/docs/adr/ADR-015-storicizzazione-immutabile\|ADR-015]]. BATCH-02 copia il record ATT in `cons_s_consenso` e aggiorna lo stesso record ad ANN/NE (`data_fine` NULL, informativa scaduta), scelta utente del 27/11.
 >
-> ⚠️ **Conflict:** regola già in DEV «ANNULLATO notificato alle aziende come NO» (SRS rev. 1.28); la [[wiki/sources/2026-11-23-risposte-csi-domande-funzionali\|risposta CSI 2.1]] la respinge e la logica CSI notifica NE, mentre oggi SRV-03 ammette solo SI/NO. Vale la logica CSI; ~~da chiarire in ST-18 se le ASR accettano NE~~. ✅ **Risolto 27/11/2026:** l'annullamento si notifica alle aziende con SRV-04 (decisione Exprivia); l'accettazione di NE da parte delle aziende è a carico di CSI.
+> ⚠️ **Conflict:** regola già in DEV «ANNULLATO notificato alle aziende come NO»; la [[wiki/sources/2026-11-23-risposte-csi-domande-funzionali\|risposta CSI 2.1]] la respinge e la logica CSI notifica NE, mentre oggi SRV-03 ammette solo SI/NO. Vale la logica CSI; ~~da chiarire in ST-18 se le ASR accettano NE~~. ✅ **Risolto 27/11/2026:** l'annullamento si notifica alle aziende con SRV-04 (decisione Exprivia); l'accettazione di NE da parte delle aziende è a carico di CSI.
 
 ### SQL canonico — determinazione nuova informativa (MF66R65)
 
@@ -151,7 +151,7 @@ WHERE d_informativa_id = :id_informativa_scaduta
 
 ### ALG02 — Aggiornamento storicizzato (SC67 risolto per via tecnica)
 
-> ✅ **RISOLTO per via tecnica — SC67 (2026-07-23).** La divergenza §6.13 vs §7.2 si scioglie **ancorando la storicizzazione all'informativa che scade**, senza interpellare CSI (funzionamento lineare, nessun impatto a valle — vedi sotto). Non è una scelta arbitraria: allinea l'SQL §7.2 alla **prosa autoritativa §6.13**.
+> ✅ **RISOLTO per via tecnica — SC67 (2026-07-23).** La divergenza tra la regola di CDU-13 e l'SQL di BATCH-02 si scioglie **ancorando la storicizzazione all'informativa che scade**, senza interpellare CSI (funzionamento lineare, nessun impatto a valle — vedi sotto). Non è una scelta arbitraria: allinea l'SQL di BATCH-02 alla **regola di CDU-13**.
 >
 > **Regola.** Alla scadenza dell'informativa **A**, per ogni consenso `ATTIVO`/`NEGATO` collegato ad A, BATCH-02:
 > - legge il flag `annulla_consensi` **dall'informativa scaduta A** (sorgente autoritativa = `cons_d_informativa` dell'informativa in scadenza) → nuovo stato `SCADUTO` (flag NO) o `ANNULLATO` (flag SI);
@@ -160,13 +160,13 @@ WHERE d_informativa_id = :id_informativa_scaduta
 > **Motivazione.** `annulla_consensi` descrive *cosa accade ai consensi alla scadenza di quella informativa* → è una proprietà dell'informativa **A** che scade. La determinazione della "nuova informativa corrente B" **non serve** a BATCH-02: B rileva solo quando il cittadino ri-esprime il consenso (CDU-04, accettazione nuova informativa), non alla scadenza.
 >
 > **Nessun impatto verificato:**
-> - **CDU-17 snapshot** esporta **solo consensi attivi** (SRS §6.17); i record terminali `SCADUTO`/`ANNULLATO` non vi compaiono → l'informativa cui sono agganciati è invisibile al SIA. ⛔ 27/11/2026: fuori dal flusso di sviluppo V1.0 ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|risposte CSI]]).
+> - **CDU-17 snapshot** esporta **solo consensi attivi**; i record terminali `SCADUTO`/`ANNULLATO` non vi compaiono → l'informativa cui sono agganciati è invisibile al SIA. ⛔ 27/11/2026: fuori dal flusso di sviluppo V1.0 ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|risposte CSI]]).
 > - Notifica ASR su `ANNULLATO` (BATCH-01/SRV-04) invariata: guidata da `A.annulla_consensi = SI`.
 > - `SCADUTO` async (BAT-03) invariato.
 >
-> ⚠️ **Conseguenza semantica (nota, non blocco).** Nello scenario misto `A(NO) → B(SI)` la regola produce **SCADUTO + no-notifica** (letto da A), non `ANNULLATO`. È l'esito coerente con §6.13. Da segnalare a CSI come *scelta di design*, non come domanda aperta.
+> ⚠️ **Conseguenza semantica (nota, non blocco).** Nello scenario misto `A(NO) → B(SI)` la regola produce **SCADUTO + no-notifica** (letto da A), non `ANNULLATO`. È l'esito coerente con la regola di CDU-13. Da segnalare a CSI come *scelta di design*, non come domanda aperta.
 >
-> **Allineamento SRS:** SQL §7.2 corretto (2026-07-23) su `.md` e `.docx` — JOIN su `c.d_informativa_id`, flag e `d_informativa_id` letti dall'informativa scaduta, riga STATO VARIAZIONI 1.4. Vedi [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]].
+> **SQL (2026-07-23):** JOIN su `c.d_informativa_id`, flag e `d_informativa_id` letti dall'informativa scaduta. Vedi [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]].
 
 Per ogni `cons_id` individuato:
 
@@ -178,7 +178,7 @@ SET data_fine = NOW(), data_modifica = NOW(), login_operazione = 'BATCH_SCADENZA
 WHERE cons_id = :cons_id_da_chiudere AND data_fine IS NULL;
 ```
 
-**2. Storicizzare il record chiuso** (stessa transazione, ADR-016): `INSERT INTO cons_s_consenso (...) SELECT ... FROM cons_t_consenso WHERE cons_id = :cons_id_da_chiudere`, con FK `cons_id` (SRS §7.2 ALG02, rev. 1.18).
+**2. Storicizzare il record chiuso** (stessa transazione, ADR-016): `INSERT INTO cons_s_consenso (...) SELECT ... FROM cons_t_consenso WHERE cons_id = :cons_id_da_chiudere`, con FK `cons_id` (ALG02).
 
 **3. Inserire il nuovo record storicizzato** (stato `SCADUTO`/`ANNULLATO`, ancorato all'informativa scaduta A):
 
@@ -213,7 +213,7 @@ WHERE c.cons_id = :cons_id_da_chiudere;
 
 **4. Solo per ANNULLATO:** accodare `cons_t_notifica` (`DA_INVIARE`) per ogni endpoint attivo del sotto-tipo (invio ASR via BATCH-01) e notifica UNP al cittadino. `SCADUTO` non accoda notifiche.
 
-Note tecniche (SRS §BATCH-02):
+Note tecniche (BATCH-02):
 - `sotto_tipo_consenso` copiato direttamente dal record originale
 - `d_informativa_id` → **informativa scaduta A** (invariata), non una nuova (SC67 risolto)
 - `annulla_consensi` letto da `cons_d_informativa` dell'**informativa scaduta A**
@@ -275,7 +275,7 @@ Il sistema Gestione Consensi espone servizi che permettono alle ASR di segnalare
 
 **Onere in capo all'ASR**: è l'ASR che trasmette l'avviso di manutenzione via i servizi messi a disposizione — non è CSI a rilevare il problema proattivamente.
 
-> ⚠️ **Gap aperto:** Questi servizi start/stop non sono ancora documentati nell'SRS né nella specifica OpenAPI. Da aggiungere come nuovi endpoint.
+> ⚠️ **Gap aperto:** Questi servizi start/stop non sono ancora documentati nella specifica OpenAPI. Da aggiungere come nuovi endpoint.
 
 ### Impatto su webapp cittadini
 
@@ -346,9 +346,9 @@ Nuovo endpoint configurato (CDU-14 Back Office)
 
 | ID | Origine | Argomento | Stato |
 |---|---|---|---|
-| SC67 | Revisione SRS v3 lavorazione | Sorgente `annulla_consensi` (informativa scaduta vs nuova) in storicizzazione batch | ✅ **Risolto per via tecnica (2026-07-23):** storicizzazione ancorata all'informativa **scaduta A** (flag da A, record su A); allinea §7.2 a §6.13; nessun impatto CDU-17. SQL SRS §7.2 corretto (2026-07-23, `.md`+`.docx`, riga variazioni 1.4) |
+| SC67 | Commenti CSI | Sorgente `annulla_consensi` (informativa scaduta vs nuova) in storicizzazione batch | ✅ **Risolto per via tecnica (2026-07-23):** storicizzazione ancorata all'informativa **scaduta A** (flag da A, record su A); allinea l'SQL di BATCH-02 alla regola di CDU-13; nessun impatto CDU-17 |
 | BATCH-01 SRV-01 vs SRV-03 | Rischio interno | Ambiguità contratto WSDL outbound | ✅ Confermato (call 20/07/2026): SRV-03/SRV-04, "solo da svecchiare"; restano nomi campi |
-| BATCH-02 frequenza | SRS non specifica | Schedulazione precisa BATCH-02 | ⚪ Non vincolante (call 20/07/2026), da concordare in seguito |
+| BATCH-02 frequenza | Non specificata | Schedulazione precisa BATCH-02 | ⚪ Non vincolante (call 20/07/2026), da concordare in seguito |
 
 ---
 

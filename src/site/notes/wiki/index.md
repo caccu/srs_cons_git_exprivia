@@ -27,7 +27,6 @@ Master catalogo di tutte le pagine. Aggiornato.
 | ~~BATCH-03 push contestato TR34~~ ✅ risolto                                                                                                                                                                          | Onere infra regionale, cliente vuole "centro stella"                           | PULL CDU-17 ([[wiki/docs/adr/ADR-006-batch-03-pull-cdu-17\|ADR-006-batch-03-pull-cdu-17]], **accepted**) — **confermato dal committente 20/07/2026**, Variante B eliminata |
 | ~~SC67 — INSERT storicizzazione BATCH-02~~ — ✅ **RISOLTO** per via tecnica (23/07/2026, BAT-02); superato dall'annullamento sullo stesso record (27/11/2026)                                                         | —                                                                              | —                                                                                                                              |
 
-Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]]
 
 ---
 
@@ -61,10 +60,10 @@ Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazion
 
 ### Specifica TO-BE
 
-- [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] — SRS TO-BE completo: 17 CDU, architettura, NFR, batch, modello dati 26 tabelle (25 §8.3 + cons_t_client_ente §8.4.11)
-- [[wiki/sources/2026-03-02-sommario-srs-consensi\|Sommario SRS Gestione Consensi — Indice Strutturale]] — TOC/mappa strutturale SRS: 26 tabelle TO-BE, 11 proposte §8.4
+- [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] — ➡️ *storico: SRS da rigenerare da zero dopo il consolidamento (18/12/2026)* — bozza v2: 17 CDU, architettura, NFR, batch, modello dati 26 tabelle
+- [[wiki/sources/2026-03-02-sommario-srs-consensi\|Sommario SRS Gestione Consensi — Indice Strutturale]] — ➡️ *storico* — indice della bozza v2: 26 tabelle TO-BE, 11 proposte
 - [[wiki/sources/2026-03-02-appunti-e-pianificazione\|Appunti Sistema + Pianificazione Progetto Consensi]] — Sintesi architetturale + 8 fasi + 10 sprint + procedura migrazione PG9→PG17 (target storico, aggiornato a PG18 il 06/08/2026 — vedi [[wiki/concepts/migrazione-postgres-9-17\|migrazione-postgres-9-17]])
-- [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Domande SRS Consensi — Revisione CSI V02]] — 13 Q&A Exprivia/CSI: no API Gateway, GASP Salute IdP, SOAP AS-IS, DBaaS Nivola
+- [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Q&A CSI V02]] — 13 Q&A Exprivia/CSI: no API Gateway, GASP Salute IdP, SOAP AS-IS, DBaaS Nivola
 
 ### Requisiti e standard CSI
 
@@ -96,9 +95,9 @@ Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazion
 - [[wiki/sources/2026-12-18-commenti-csi-deck-v3\|Commenti CSI sul deck tecnico V3 e risposte Exprivia (18/12/2026)]] — 28 commenti su 11 slide di glossario: TELEMED non in produzione (DEV-08), ruolo OAM (ID-02), Notificatore cittadini (INT-10), INT-06/08 e INT-07 confermati; risposte in `presentazione/Risposte_CSI_commenti_deck_V3_2026-12-18.docx` (12 pagine toccate)
 - [[wiki/sources/2026-12-03-risposte-csi-domande-henri\|Risposte CSI alle domande tecniche del dev BE (03/12/2026)]] — stessi errori su back office e cittadino (DEV-04 rivisto); avviso UNP nel template del notificatore; mail di errore del batch mantenute, destinatari da `cons_t_endpoint_contatto`; ritentativi EXP-06 confermati con invio in ordine; modalità test con servizio finto; certificati gestiti da CSI come oggi
 - [[wiki/sources/2026-11-30-risposte-dev-be-stati-endpoint\|Risposte al dev BE su stati, contatti endpoint e notifiche (30/11/2026)]] — decisioni Exprivia: sì → no con SRV-04, primo no e no → sì con SRV-03; annullato riespresso resta ANN/NE con data di fine; ST-19 tabella contatti (0..N e-mail, sostituisce notifica_email); avviso invariato; nessuna vista notifiche in V1.0 (3 pagine toccate)
-- [[wiki/sources/2026-10-27-revisione-be-slide-domande\|Revisione dev BE di slide e domande CSI (27/10/2026)]] — 12 punti (E09/NE, migrazione notifiche, `modifyToRevoked`, ritentativi BATCH-01, INT-05); doppio significato dello stato S, snapshot CDU-17 con SCADUTO senza ANNULLATO (SRS rev. 1.20)
+- [[wiki/sources/2026-10-27-revisione-be-slide-domande\|Revisione dev BE di slide e domande CSI (27/10/2026)]] — 12 punti (E09/NE, migrazione notifiche, `modifyToRevoked`, ritentativi BATCH-01, INT-05); doppio significato dello stato S, snapshot CDU-17 con SCADUTO senza ANNULLATO
 - [[wiki/sources/2026-10-22-mockup-fe-cdu\|Mockup FE Webapp Operatore (rev. 10) — riscontro]] — ➡️ *storico, superata dalla rev. 12* — 23 schermate CDU-06, 08-14; da correggere: form CDU-09/10/11 statico (etichette fisse, mancano parametri), CDU-09 multi-azienda, banner San Luigi, CDU-12 su «tipi» senza Associazione Enti, card CDU-08 senza valore/data acquisizione (2 pagine toccate)
-- [[wiki/sources/2026-10-22-mockup-fe-cdu-rev11\|Mockup FE Webapp Operatore (rev. 11) — verifica correzioni]] — ➡️ *storico, superata dalla rev. 12* — 30 schermate; recepiti tutti i 17 punti della rev. 10; 7 rifiniture FE (N-01÷N-07) e 3 azioni BE/SRS (API modifica ente, e-mail endpoint, residuo flag CDU-12 §6.12) (2 pagine toccate)
+- [[wiki/sources/2026-10-22-mockup-fe-cdu-rev11\|Mockup FE Webapp Operatore (rev. 11) — verifica correzioni]] — ➡️ *storico, superata dalla rev. 12* — 30 schermate; recepiti tutti i 17 punti della rev. 10; 7 rifiniture FE (N-01÷N-07) e 3 azioni BE (API modifica ente, e-mail endpoint, residuo flag CDU-12) (2 pagine toccate)
 - [[wiki/sources/2026-10-22-mockup-fe-cdu-rev12\|Mockup FE Webapp Operatore (rev. 12) — verifica correzioni]] — 30 schermate; N-02÷N-07 chiusi, N-01 parziale, nuova N-08 (codice ente modificabile a pag. 31); A-01 e A-02 aperti (3 pagine toccate)
 - [[wiki/sources/2026-10-21-riscontro-dev-deployment-to-be\|Riscontro dev sul deployment TO-BE]] — BFF `rconsprefboweb` + backend `rconsprefbe` con batch interni; cittadino via APISAN, SOAP `ConsensoBeService` ⚠️; Angular 21; SMTP e webhook CDU-14; Notificatore Deleghe assente nel codice ⚠️ (INT-10) (7 pagine toccate)
 - [[wiki/sources/2026-10-21-deployment-diagram-as-is-csi\|Deployment diagram AS-IS CONSPREF (CSI)]] — topologia attuale su Nivola: `consprefboweb`/`consprefbe` su JBoss 6.4, PG 9.6, security group SG-INT/SG-RUP/SG-APPL/SG-DBAAS; AURA, LCCE, Notificatore; APISAN su HTTP:80 senza bilanciatore (4 pagine toccate)
@@ -109,28 +108,28 @@ Dettaglio completo: [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazion
 
 ## Analyses
 
-- [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]] — Analisi critica SRS: 7 punti forza, 5 rischi (3 critici + 2 moderati), checklist pre-sprint 12 item
+- [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]] — ➡️ *storico* — Analisi critica della bozza SRS: 7 punti forza, 5 rischi (3 critici + 2 moderati), checklist pre-sprint 12 item
 - [[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE — Gestione Consensi]] — Delta 6→17 CDU, 12→26 entità DB, 3 cambiamenti semantici critici per integrazione SIA ASR
 - [[wiki/analyses/analysis-2026-05-06-checklist-avvio-progetto\|Checklist Avvio Progetto — Gestione Consensi]] — ⚠️ *superata in parte: perimetro solo Operatore (ADR-021)* — Quadro completo per sviluppatori: 6 sezioni (confermato/da chiedere CSI/da produrre/rischi/azioni giorno 1)
 - `openapi-cdu-15-16-v0.1.yaml` — Specifica OpenAPI 3.0 DRAFT: CDU-15 (stato consenso) + CDU-16 (configurazione ente), auth via APIMBBONE, RFC 7807; TBD residui: paginazione, SLA, URL server, header Gateway (agg. 06/10/2026) (file YAML in `wiki/analyses/`, vedi [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]]) · ⏸ **non esposta in V1.0** (ADR-027)
 - [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]] — Descrizione OpenAPI CDU-15/16: 19 punti consolidati, 5 TBD CSI, 8 attività interne, cronologia versioni, prossimi passi
 - [[wiki/analyses/analysis-2026-05-14-tr34-alternativa-batch-03\|analysis-2026-05-14-tr34-alternativa-batch-03]] — Risposta TR34: tracker decisionale CDU-17 PULL (centro stella); ✅ **confermato 20/07/2026** (storico della proposta iniziale)
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]] — ➡️ *storico (SRS v3)* — Tracker master 69 commenti SRS v3 lavorazione + 30 risposte MF; mappatura per tema (A–J) e propagazione wiki
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] — ➡️ *storico (SRS v3)* — Tracker master 69 commenti SRS v3 lavorazione + 30 risposte MF; mappatura per tema (A–J) e propagazione wiki
 - [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Punti Aperti da Chiedere a CSI Piemonte — Tracker Unificato]] — Tracker dei punti aperti raggruppati per area (auth, security, pull, openapi, batch, integrazioni, infra, gov) e sprint; §11 domande BE su CDU-09/10/11 e CDU-13 (DEV-07÷11 chiusi; adeguamento dati 999 a cura di CSI; TELEMED non in produzione); §12 domande FE su CDU-14 (FE-09/10, DEV-12 per CSI); riepilogo punti aperti per responsabile riscritto il 09/10/2026
 - [[wiki/analyses/analysis-2026-05-27-punti-aperti-spiegati\|Punti Aperti — Spiegati in Modo Semplice]] — ⚠️ *fermo al 20/07/2026, stato attuale nel tracker unificato* — Versione in linguaggio piano del tracker: per ogni punto cosa significa, perché blocca, come si chiude
 - [[wiki/analyses/analysis-2026-06-10-riassunto-presentazione-cliente\|Riassunto Esecutivo — Presentazione Progetto Gestione Consensi]] — ⚠️ *snapshot 10/06/2026, superato in parte (ADR-021)* — Sintesi completa per presentazione cliente: contesto, funzionalità, architettura, sicurezza, batch, migrazione, pianificazione, ADR, punti aperti
 - [[wiki/analyses/conspref-dmp-tracker\|CONSPREF-DMP — Tracker Piano Migrazione Dati]] — Tracker stato Data Migration Plan PG9→PG18 (target aggiornato da PG17); 7 sezioni con owner.
-- [[wiki/analyses/analysis-2026-08-05-stato-scaduto-comunicazione-sia\|Stato SCADUTO — semantica e comunicazione asincrona ai SIA/ASR (BAT-03)]] — Stato consolidato SCADUTO (wiki + SRS v6), omonimia AS-IS/TO-BE, buco canale async (no notifica, fuori snapshot CDU-17), 3 opzioni + checklist call CSI
+- [[wiki/analyses/analysis-2026-08-05-stato-scaduto-comunicazione-sia\|Stato SCADUTO — semantica e comunicazione asincrona ai SIA/ASR (BAT-03)]] — Stato consolidato SCADUTO, omonimia AS-IS/TO-BE, buco canale async (no notifica, fuori snapshot CDU-17), 3 opzioni + checklist call CSI
 - [[wiki/analyses/analysis-2026-08-05-stato-scaduto-spiegato-semplice\|Stato SCADUTO — Spiegato in Modo Semplice]] — ⚠️ *fermo al 05/08/2026, superato dalla call CSI del 28/10* — Versione in linguaggio piano per il cliente non tecnico: analogia del modulo firmato, tranello del cambio di significato, 3 strade con pro/contro, 8 domande per la call
-- [[wiki/analyses/analysis-2026-10-22-allineamento-srs-wiki\|Allineamento SRS v10 → Wiki (22/10/2026)]] — Audit SRS rev. 1.17 vs wiki: 36 incongruenze (4 critiche: storicizzazione BATCH-02/CDU-13, Online/Annulla in CDU-12 ALG02, takeover multi-nodo BATCH-02); residui GASP/Deleghe/Cittadino nel corpo
-- [[wiki/analyses/analysis-2026-07-15-allineamento-srs-wiki\|Allineamento SRS v5 → Wiki (15/07/2026)]] — Audit storico SRS v5 vs wiki dopo la riunione CSI/Exprivia dell'11/06/2026; superato dall'audit del 22/10/2026
+- [[wiki/analyses/analysis-2026-10-22-allineamento-srs-wiki\|Allineamento SRS v10 → Wiki (22/10/2026)]] — ➡️ *storico: SRS da rigenerare* — Audit SRS rev. 1.17 vs wiki: 36 incongruenze (4 critiche: storicizzazione BATCH-02/CDU-13, Online/Annulla in CDU-12 ALG02, takeover multi-nodo BATCH-02); residui GASP/Deleghe/Cittadino nel corpo
+- [[wiki/analyses/analysis-2026-07-15-allineamento-srs-wiki\|Allineamento SRS v5 → Wiki (15/07/2026)]] — ➡️ *storico* — Audit storico SRS v5 vs wiki dopo la riunione CSI/Exprivia dell'11/06/2026; superato dall'audit del 22/10/2026
 - [[wiki/analyses/proposte-allineamento-SRS-vs-wiki\|Proposte di allineamento SRS ↔ Wiki (CDU-15/16/17)]] — ➡️ *storico, applicate il 18/06/2026; superate dall'audit del 22/10/2026* — Proposte di review SRS v1.0 su CDU-15/16/17, BATCH-03 e sicurezza (giugno-agosto 2026; `cons_t_client_ente` fuori scope V1.0)
 
 ---
 
 ## Riassunto CDU per lo sviluppo (`riassunto/`)
 
-Cartella fuori da `wiki/` (05/10/2026): un file per ogni oggetto di sviluppo, con cosa fa, perimetro FE/BE, flusso, campi, logica BE e tabelle, contratto API, passi di sviluppo, dipendenze e punti aperti. Fonte: SRS v10 rev. 1.9 + ADR-001÷023 + riscontro CSI 25/09 + risposta FE Form Renderer 01/10. **Riallineata il 23/10/2026** a SRS rev. 1.19, ADR-025, risposte al dev BE del 22/10 (BE-09÷BE-20) e mockup FE rev. 12.
+Cartella fuori da `wiki/` (05/10/2026): un file per ogni oggetto di sviluppo, con cosa fa, perimetro FE/BE, flusso, campi, logica BE e tabelle, contratto API, passi di sviluppo, dipendenze e punti aperti. Fonte: wiki (ADR-001÷028, riscontri CSI e risposte ai dev). **Riallineata il 23/10/2026** ad ADR-025, risposte al dev BE del 22/10 (BE-09÷BE-20) e mockup FE rev. 12.
 
 - [[riassunto/00-README\|Indice riassunto]] — perimetro, mappa CDU FE/BE, ordine di sviluppo, punti aperti trasversali
 - [[riassunto/TRASV-componenti-comuni\|Componenti trasversali]] — stack, sicurezza (PUA/LCCE, chiave condivisa tra BFF e backend, ADR-027), ciclo di vita, storicizzazione canonica, coda notifiche, audit, integrazioni, RFC 7807, Form Renderer, colonne nuove in migrazione

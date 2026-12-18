@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/migrazione-postgres-9-17/","title":"Migrazione PostgreSQL 9 → 18","tags":["database","postgresql","migrazione","rischio-critico","sprint-0","fase-6"],"dg-note-properties":{"title":"Migrazione PostgreSQL 9 → 18","aliases":["Migrazione PostgreSQL 9 → 17","Migrazione PostgreSQL 9 → 18","Migrazione PG9 PG17","Migrazione PG9 PG18","PG9 → PG17","PG9 → PG18"],"type":"concept","tags":["database","postgresql","migrazione","rischio-critico","sprint-0","fase-6"],"created":"2026-05-15","updated":"2026-08-06","sources":["2026-03-02-appunti-e-pianificazione","2026-03-02-conspref-srs-v1-revised","2026-03-12-pile-tecnologiche-csi","2019-04-08-dizionario-dati-as-is"],"related":["[[conspref-dmp-tracker|CONSPREF-DMP — Tracker Piano Migrazione Dati]]","[[Architettura IaaS]]","[[wiki/sources/2026-03-12-pile-tecnologiche-csi\|Pile Tecnologiche CSI Piemonte]]","[[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]]","[[CSI Piemonte]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/migrazione-postgres-9-17/","title":"Migrazione PostgreSQL 9 → 18","tags":["database","postgresql","migrazione","rischio-critico","sprint-0","fase-6"],"dg-note-properties":{"title":"Migrazione PostgreSQL 9 → 18","aliases":["Migrazione PostgreSQL 9 → 17","Migrazione PostgreSQL 9 → 18","Migrazione PG9 PG17","Migrazione PG9 PG18","PG9 → PG17","PG9 → PG18"],"type":"concept","tags":["database","postgresql","migrazione","rischio-critico","sprint-0","fase-6"],"created":"2026-05-15","updated":"2026-08-06","sources":["2026-03-02-appunti-e-pianificazione","2026-03-12-pile-tecnologiche-csi","2019-04-08-dizionario-dati-as-is"],"related":["[[conspref-dmp-tracker|CONSPREF-DMP — Tracker Piano Migrazione Dati]]","[[Architettura IaaS]]","[[wiki/sources/2026-03-12-pile-tecnologiche-csi\|Pile Tecnologiche CSI Piemonte]]","[[CSI Piemonte]]"]}}
 ---
 
 
@@ -7,7 +7,7 @@
 
 **Salto di 9 major release.** Strategia: **dump/restore** (pg_dump custom format → pg_restore). Pianificata in **Fase 6** (Sprint 9) del progetto.
 
-> ⚠️ **Rischio critico:** Il documento formale di piano migrazione ([[wiki/analyses/conspref-dmp-tracker\|CONSPREF-DMP]]) **non è ancora formalizzato**. Senza piano, Fase 6 è a rischio slittamento (vedi [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]] §Rischio Critico 1). ✅ Responsabile redazione: **[[wiki/entities/csi-piemonte\|CSI Piemonte]]** (confermato 16/07/2026 — GOV-03 chiuso).
+> ⚠️ **Rischio critico:** Il documento formale di piano migrazione ([[wiki/analyses/conspref-dmp-tracker\|CONSPREF-DMP]]) **non è ancora formalizzato**. Senza piano, Fase 6 è a rischio slittamento. ✅ Responsabile redazione: **[[wiki/entities/csi-piemonte\|CSI Piemonte]]** (confermato 16/07/2026 — GOV-03 chiuso).
 
 > 🔄 **Aggiornamento 06/08/2026 (call CSI):** target di migrazione **aggiornato da PG17 a PG18** — CSI ha confermato di aver nel frattempo migrato lo stack DBaaS a PostgreSQL 18. Strategia e procedura cutover restano invariate.
 
@@ -71,11 +71,11 @@ Step:
 
 ## Modello dati TO-BE post-migrazione
 
-25 tabelle (§8.3 SRS) + 11 [PROPOSTA] (§8.4, incl. cons_t_client_ente) — vs 12 tabelle AS-IS. Vedi [[wiki/sources/2026-03-02-sommario-srs-consensi\|Sommario SRS Gestione Consensi — Indice Strutturale]] per elenco completo.
+25 tabelle TO-BE più 11 proposte (incl. `cons_t_client_ente`, fuori V1.0) — vs 12 tabelle AS-IS.
 
 Trasformazioni schema PG9 → PG18:
 - Conversione struttura storicizzazione (UPDATE+INSERT vs trigger storico AS-IS)
-- Nuove tabelle: `cons_t_traccia_serv_est` (§8.4.1), `cons_d_asr_destinazione` (§8.4.7), `cons_t_batch_errori` (§8.4.9)
+- Nuove tabelle: `cons_t_traccia_serv_est`, `cons_d_asr_destinazione`, `cons_t_batch_errori`
 - Estensioni colonne in `cons_s_consenso`, `cons_t_consenso`, `cons_d_informativa`, `cons_t_notifica`, `cons_r_asr_endpoint`
 
 ---

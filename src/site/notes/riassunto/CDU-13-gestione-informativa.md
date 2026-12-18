@@ -4,7 +4,7 @@
 
 # CDU-13 — Gestione informativa (Back Office)
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.13, §7.2, §8.3.5, §8.3.6, §8.3.9, §8.4.5, §8.4.8; ADR-015, ADR-016 (superato da ADR-028), ADR-028; logica stati CSI 23/11/2026.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: ADR-015, ADR-016 (superato da ADR-028), ADR-028; logica stati CSI 23/11/2026.
 
 ## Cosa fa
 
@@ -91,6 +91,6 @@ CDU-12 (sotto-tipi); storage; a valle BATCH-02, CDU-06 e il Form Renderer.
 - ~~Storage dei PDF su IaaS → DEV-11~~ Chiuso il 18/11: PDF su file system; caricamento fino a 10 MB, oltre il limite errore nel formato standard (dev BE, 24/11/2026). `pdf_informativa`: indirizzo web per le informative migrate, file system per le nuove (dev BE, 24/11/2026). Per il cittadino valgono gli indirizzi web pubblici (sito fsepiemonte.it): per le informative nuove li pubblica CSI e li registra sul database. L'indirizzo va nello stesso campo `pdf_informativa`, al posto del percorso: finché CSI non lo sostituisce, al cittadino arriva il percorso sul server, che dal portale non si apre; CSI lo registra prima della data di decorrenza. Con più server la cartella dei PDF è condivisa tra tutti (dev, 18/12/2026). La maschera CDU-13 non cambia (15/12/2026). CSI scrive l'indirizzo web anche in `html_informativa`, che il form dell'operatore mostra come testo: per le informative nuove l'operatore vede l'indirizzo al posto del testo, come già per le migrate. Il PDF si scarica anche con l'indirizzo (nessuno sviluppo, dev BE 15/12/2026).
 - Correzione di una versione già pubblicata (es. refuso) → **DEV-09** chiuso il 02/12/2026: prima della decorrenza tutto modificabile; in vigore solo `data_scadenza` (il testo accettato dal cittadino non può cambiare); un errore si corregge con una nuova versione.
 - Prima informativa propria di un'azienda che usava la generale → **DEV-10** chiuso il 23/11/2026: CSI risponde che non è possibile uno scambio tra tipologie di consenso; la generale resta valida e i consensi già espressi non scadono.
-- ~~Rapporto con i flag Online/Annulla della maschera CDU-12~~ **Chiuso 22/10/2026:** la maschera CDU-12 non li ha più (SRS rev. 1.19).
+- ~~Rapporto con i flag Online/Annulla della maschera CDU-12~~ **Chiuso 22/10/2026:** la maschera CDU-12 non li ha più.
 - «Informativa generale» e «Aziende associate» si escludono: con la generale spuntata l'elenco aziende va disabilitato (rifinitura FE N-01, ancora parziale nel mockup rev. 12).
 - ~~Associazione di aziende a un'informativa già pubblicata: il mockup non la prevede; il vincolo e l'eventuale associazione prima della decorrenza vanno concordati con il BE (R-01).~~ **Deciso 02/12/2026 (DEV-09):** le aziende associate si modificano solo prima della decorrenza.

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/sources/2019-04-08-dizionario-dati-as-is/","title":"Modello Dizionario Dati AS-IS (2019)","tags":["modello-dati","as-is","database",2019,"dizionario"],"dg-note-properties":{"title":"Modello Dizionario Dati AS-IS (2019)","aliases":["Modello Dizionario Dati AS-IS (2019)"],"type":"source","tags":["modello-dati","as-is","database",2019,"dizionario"],"created":"2026-05-05","updated":"2026-05-05","sources":[],"related":["[[2026-03-02-conspref-srs-v1-revised|CONSPREF-SRS-V1.0 revised bozza v2]]","[[Gestione Consensi - Applicativo]]","[[2019-03-20-acc-del-cdu-01-servizi-acquisizione|ACC-DEL-CDU-01 Servizi Acquisizione Consensi (AS-IS)]]"]}}
+{"dg-publish":true,"permalink":"/wiki/sources/2019-04-08-dizionario-dati-as-is/","title":"Modello Dizionario Dati AS-IS (2019)","tags":["modello-dati","as-is","database",2019,"dizionario"],"dg-note-properties":{"title":"Modello Dizionario Dati AS-IS (2019)","aliases":["Modello Dizionario Dati AS-IS (2019)"],"type":"source","tags":["modello-dati","as-is","database",2019,"dizionario"],"created":"2026-05-05","updated":"2026-05-05","sources":[],"related":["[[Gestione Consensi - Applicativo]]","[[2019-03-20-acc-del-cdu-01-servizi-acquisizione|ACC-DEL-CDU-01 Servizi Acquisizione Consensi (AS-IS)]]"]}}
 ---
 
 
@@ -67,7 +67,7 @@
 ## Implicazioni per audit migrazione
 
 1. Eseguire `\d` su ogni tabella AS-IS per ottenere il DDL reale
-2. Confrontare con tabelle TO-BE dell'SRS (cap. 8)
+2. Confrontare con le tabelle TO-BE
 3. Verificare che `cons_s_consenso` esista e abbia struttura compatibile con il TO-BE
 4. Identificare colonne deprecate/rinominate tra AS-IS e TO-BE
 5. Verificare presenza di SERIAL/BIGSERIAL da migrare a `GENERATED ALWAYS AS IDENTITY`

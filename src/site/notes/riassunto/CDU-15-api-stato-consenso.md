@@ -4,7 +4,7 @@
 
 # CDU-15 — API di recupero stato consenso (per i SIA)
 
-**Perimetro:** solo BE ✅ (machine-to-machine) — Riferimenti: SRS v10 §3.3 (OpenAPI), §6.15, §6.16 "Modello di sicurezza"; ADR-027 (supersede ADR-004 e ADR-005), ADR-018; `wiki/analyses/openapi-cdu-15-16-v0.1.yaml` (bozza v0.1).
+**Perimetro:** solo BE ✅ (machine-to-machine) — Riferimenti: ADR-027 (supersede ADR-004 e ADR-005), ADR-018; `wiki/analyses/openapi-cdu-15-16-v0.1.yaml` (bozza v0.1).
 
 > ⏸ **Non esposto in V1.0** (ADR-027, call CSI 05/11/2026: niente API Manager). Il servizio si sviluppa nel backend ma i SIA non lo chiamano. Le parti su APIMBBONE, token, Gateway e rate limit non si applicano. Se in futuro verrà esposto, un nuovo ADR deciderà l'autenticazione.
 
@@ -39,7 +39,7 @@ Risposta 200:
 }
 ```
 
-Codici: 200, 400 (parametri mancanti/malformati), 401, 403 (ente non autorizzato), 404 (consenso non trovato), 429, 500. Tutti gli errori in **RFC 7807** `application/problem+json`. Ordine dei controlli: prima i parametri (codice fiscale malformato o codice consenso inesistente → 400), poi l'ente (403), poi la ricerca (404), come SRS §6.15. Anche il 401 è in RFC 7807 (dev BE, 24/11/2026).
+Codici: 200, 400 (parametri mancanti/malformati), 401, 403 (ente non autorizzato), 404 (consenso non trovato), 429, 500. Tutti gli errori in **RFC 7807** `application/problem+json`. Ordine dei controlli: prima i parametri (codice fiscale malformato o codice consenso inesistente → 400), poi l'ente (403), poi la ricerca (404). Anche il 401 è in RFC 7807 (dev BE, 24/11/2026).
 
 ## Logica di backend
 
@@ -52,7 +52,7 @@ Codici: 200, 400 (parametri mancanti/malformati), 401, 403 (ente non autorizzato
 Mapping da chiarire:
 - `codice_consenso` → `sotto_tipo_consenso` (codice in `cons_d_sotto_tipo_cons`);
 - `codice_ente` → `cod_asr`;
-- Versione dell'informativa: **nessun campo `versione`** (decisione 06/10/2026). Ogni versione è una riga di `cons_d_informativa`; il SIA la identifica con `informativa.id` (`d_informativa_id`) e la colloca nel tempo con `data_decorrenza`/`data_scadenza`. Rimosso anche dall'esempio di SRS §6.15 (rev. 1.10).
+- Versione dell'informativa: **nessun campo `versione`** (decisione 06/10/2026). Ogni versione è una riga di `cons_d_informativa`; il SIA la identifica con `informativa.id` (`d_informativa_id`) e la colloca nel tempo con `data_decorrenza`/`data_scadenza`.
 
 Semantica (logica stati CSI 23/11/2026): SCA indica il record superato da una variazione, come nell'AS-IS; il consenso corrente è ATT (SI o NO) oppure ANN (valore NE). Lo SCADUTO da riaccettare non esiste più. Da documentare nell'OpenAPI.
 

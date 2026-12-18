@@ -5,6 +5,8 @@
 
 # Risposte MF — Revisione SRS v3 lavorazione
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 > ➡️ **Storico.** Tracker dei commenti alla revisione SRS v3 (maggio 2026). L'SRS è oggi alla rev. 1.27: per lo stato attuale vedi [[wiki/analyses/analysis-2026-10-22-allineamento-srs-wiki\|analysis-2026-10-22-allineamento-srs-wiki]] e [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|analysis-2026-05-14-punti-aperti-csi]]. Contenuto lasciato invariato come registro.
 
 **File sorgente:** `raw/CONSPREF-SRS-V1.0-revised_bozza_v3_CSI_lavorazione.pdf`

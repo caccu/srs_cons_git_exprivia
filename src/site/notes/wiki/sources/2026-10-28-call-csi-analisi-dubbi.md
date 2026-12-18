@@ -9,7 +9,7 @@
 
 **Presenti.** [[wiki/entities/csi-piemonte\|CSI]]: Tommaso Ruggiero, Gaia Bourlot, Manuela Bontempi, Sabina Caroni. Team di sviluppo ([[wiki/entities/exprivia\|Exprivia]]): Donato Palmieri, Boris Minardo Incitti, Henri Molla, Roberto Bruno, Marco Forneris («Relatore 1» nella trascrizione).
 
-> ✅ **Approvato da CSI (call 05/11/2026):** il disegno TO-BE senza API Manager è confermato da Tommaso Ruggiero («Nessun API Manager. Mi confermate?» «Sì»). I punti segnati «architettura» si recepiscono in wiki e SRS. Fonte: [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|2026-11-05-call-csi-analisi-dubbi]].
+> ✅ **Approvato da CSI (call 05/11/2026):** il disegno TO-BE senza API Manager è confermato da Tommaso Ruggiero («Nessun API Manager. Mi confermate?» «Sì»). I punti segnati «architettura» si recepiscono in wiki. Fonte: [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|2026-11-05-call-csi-analisi-dubbi]].
 
 ## Servizi
 
@@ -62,7 +62,7 @@ Confermato da Manuela come requisito CSI ([[wiki/concepts/composizione-dinamica-
 | Area | Stato |
 |---|---|
 | Diagramma TO-BE | Aggiornato in `CONSPREF-deployment-TO-BE.html` (senza API Manager); in attesa di approvazione CSI |
-| Form dinamico | Wiki e deck già allineati il 28/10 ([[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|analysis-2026-05-14-punti-aperti-csi]], FE-08); **ADR e documento scritti il 29/10/2026**: [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]] (proposta, catalogo di campi tipizzati) e `presentazione/Specifica-tecnica_form-dinamico_2026-10-29.docx` per Boris; da condividere e far confermare a CSI sul modello dati; SRS non ancora allineata |
-| Profili | **Recepiti il 28/10/2026**: SRS rev. 1.24 (§2.3 e riferimenti), ADR-010, ADR-021, [[wiki/concepts/gestione-consensi-applicativo\|gestione-consensi-applicativo]], [[wiki/concepts/sistemi-esterni-integrati\|sistemi-esterni-integrati]], tracker (ID-02). Deck glossario (slide 4, 9, 43, 60, 61) e `domande-csi.js` (docx rigenerato) allineati; SRS rev. 1.24 include anche gli attori di CDU-07÷CDU-11 (profilo operatore di sportello) |
-| SCADUTO/consensi permanenti | **Recepiti il 28/10/2026** come nota: SRS rev. 1.25 (§5.1), [[wiki/docs/adr/ADR-016-scaduto-async-batch-02\|ADR-016]], [[wiki/concepts/ciclo-vita-consenso\|ciclo-vita-consenso]], tracker (BAT-03 → «risposta a voce»). Nessuna modifica agli algoritmi. CPROL = informativa generale del consenso permanente, non scade (dubbio sul glossario risolto) |
+| Form dinamico | Wiki e deck già allineati il 28/10 ([[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|analysis-2026-05-14-punti-aperti-csi]], FE-08); **ADR e documento scritti il 29/10/2026**: [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]] (proposta, catalogo di campi tipizzati) e `presentazione/Specifica-tecnica_form-dinamico_2026-10-29.docx` per Boris; da condividere e far confermare a CSI sul modello dati |
+| Profili | **Recepiti il 28/10/2026**: ADR-010, ADR-021, [[wiki/concepts/gestione-consensi-applicativo\|gestione-consensi-applicativo]], [[wiki/concepts/sistemi-esterni-integrati\|sistemi-esterni-integrati]], tracker (ID-02). Deck glossario (slide 4, 9, 43, 60, 61) e `domande-csi.js` (docx rigenerato) allineati; attori di CDU-07÷CDU-11: profilo operatore di sportello |
+| SCADUTO/consensi permanenti | **Recepiti il 28/10/2026** come nota: [[wiki/docs/adr/ADR-016-scaduto-async-batch-02\|ADR-016]], [[wiki/concepts/ciclo-vita-consenso\|ciclo-vita-consenso]], tracker (BAT-03 → «risposta a voce»). Nessuna modifica agli algoritmi. CPROL = informativa generale del consenso permanente, non scade (dubbio sul glossario risolto) |
 | API Manager, CDU-15/16/17, autenticazione, INF-05 | Da recepire dopo l'approvazione CSI |

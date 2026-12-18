@@ -4,7 +4,7 @@
 
 # CDU-14 — Gestione enti ed endpoint (Back Office + API per le aziende)
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.14, §6.17, §7.4, §8.3.7, §8.3.8, §8.3.10, §8.3.23, §8.4.3, §8.4.6, §8.4.7; ADR-006; ADR-027. ⛔ Snapshot (CDU-17) e manutenzione (§7.4) fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026, ST-11 chiuso).
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: ADR-006; ADR-027. ⛔ Snapshot (CDU-17) e manutenzione fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026, ST-11 chiuso).
 
 ## Cosa fa
 
@@ -14,7 +14,7 @@ Quando si aggiunge un nuovo endpoint, il nuovo SIA va **allineato** con i consen
 
 **Esposizione** (ADR-027, niente API Manager):
 - le operazioni su enti ed endpoint (inserimento, modifica, eliminazione) si fanno **solo dalla webapp Operatore**;
-- le **aziende** in V1.0 non chiamano nessun servizio: allineamento (CDU-17) e manutenzione (§7.4) sono fuori dal flusso di sviluppo V1.0 (27/11). ~~I due `PATCH` per le aziende restano nel codice ma non sono esposti.~~ Le rotte per le aziende sono state tolte dal codice il 30/11/2026 (dev BE, 15/12/2026).
+- le **aziende** in V1.0 non chiamano nessun servizio: allineamento (CDU-17) e manutenzione sono fuori dal flusso di sviluppo V1.0 (27/11). ~~I due `PATCH` per le aziende restano nel codice ma non sono esposti.~~ Le rotte per le aziende sono state tolte dal codice il 30/11/2026 (dev BE, 15/12/2026).
 
 ## Precondizioni
 
@@ -29,7 +29,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
 5. ~~La creazione di un endpoint imposta `stato_allineamento = DA_ALLINEARE`. La modifica non cambia lo stato (scelta esplicita: un endpoint COMPLETATO che cambia URL o destinazione resta COMPLETATO, riallineamento manuale se serve).~~ fuori V1.0 (27/11).
 6. Nuovo endpoint: avviso all'azienda **solo via email** in V1.0 (parametro = `EMAIL`, proposta). Il webhook richiede che il SIA esponga un REST, quindi lavoro per le ASR: non si usa in V1.0. Oggetto «CONSPREF - Nuovo endpoint registrato» seguito dal numero dell'endpoint (dev BE, 18/12/2026), non più «da allineare» perché l'allineamento è fuori V1.0. L'avviso parte solo dopo un salvataggio andato a buon fine (dev BE, 15/12/2026).
 7. ~~Endpoint `DA_ALLINEARE`: pulsante «Scarica snapshot» (CDU-17). Il sistema restituisce il CSV e segna l'endpoint `COMPLETATO`.~~ fuori V1.0 (27/11).
-8. ~~Endpoint attivo: pulsante «Manutenzione» (`IN_MANUTENZIONE` / `ATTIVO`, §7.4), su richiesta dell'azienda.~~ fuori V1.0 (27/11).
+8. ~~Endpoint attivo: pulsante «Manutenzione» (`IN_MANUTENZIONE` / `ATTIVO`), su richiesta dell'azienda.~~ fuori V1.0 (27/11).
 
 ## Campi
 
@@ -72,7 +72,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
   - con il vecchio predefinito `ENTRAMBI`: senza indirizzo non partiva nulla e non si tracciava nulla; senza endpoint webhook si tracciava ogni volta l'errore «webhook assente»;
   - con `EMAIL` (V1.0): il webhook non parte in nessun caso e l'errore «webhook assente» sparisce; senza indirizzo l'avviso non parte e si traccia l'errore «e-mail assente»;
   - l'endpoint `WEBHOOK_ALLINEAMENTO` di prova sul DEV non va portato negli ambienti successivi.
-- Disattivazione ente (requisito CSI V03, SRS rev. 1.12 §6.14): la fine validità si propaga a `cons_r_asr_endpoint`, `cons_r_sotto_tipo_cons_asr_endpoint` e `cons_r_informativa_asr`; l'eliminazione di un endpoint chiude anche i suoi legami. ~~Blocchi su modifica/disattivazione: da chiedere a CSI (DEV-12).~~ Nessun blocco su modifica o disattivazione (DEV-12, risposta CSI 23/11/2026).
+- Disattivazione ente (requisito CSI V03): la fine validità si propaga a `cons_r_asr_endpoint`, `cons_r_sotto_tipo_cons_asr_endpoint` e `cons_r_informativa_asr`; l'eliminazione di un endpoint chiude anche i suoi legami. ~~Blocchi su modifica/disattivazione: da chiedere a CSI (DEV-12).~~ Nessun blocco su modifica o disattivazione (DEV-12, risposta CSI 23/11/2026).
 - Effetti su altri CDU: ~~CDU-09/10/11 non generano notifiche verso endpoint `IN_CORSO` e bloccano l'acquisizione per i sotto-tipi associati all'endpoint finché l'allineamento è in corso.~~ (nessun blocco di allineamento in V1.0, 27/11). BATCH-01 legge l'URL di destinazione.
 
 ## Servizi per allineamento e manutenzione (⛔ fuori V1.0 dal 27/11)
@@ -80,7 +80,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
 > ⛔ Fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026); le rotte sotto restano come storia.
 
 - `GET /internal/v1/backoffice/endpoint/{endpId}/snapshot` → un solo CSV con tutti i consensi associati all'endpoint (CDU-17; ammesso da `DA_ALLINEARE` e `ERRORE`; stesso schema delle altre rotte di CDU-14, da fare).
-- `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato` (manutenzione, §7.4; su dev dal 12/11/2026).
+- `PATCH /internal/v1/backoffice/endpoint/{endpId}/stato` (manutenzione; su dev dal 12/11/2026).
 - ~~Le rotte per le aziende (`/api/v1/endpoints/...`) restano nel codice, non esposte, per un eventuale uso futuro dei SIA.~~ Tolte dal codice il 30/11/2026 (dev BE, 15/12/2026).
 - `PATCH .../stato-allineamento` non serve in V1.0: COMPLETATO lo imposta lo scaricamento.
 - ⚠️ Il BFF passa al backend, con la chiave condivisa, solo il CF dell'operatore **dopo il login** (al login passa anche token e `ipBrowser` per LCCE, INT-09). L'ente è quello dell'endpoint scelto dall'operatore. Per l'operatore non c'è filtro sull'ente, perché lavora su tutte le aziende. ~~Il filtro su `codice_ente` resta solo sulle rotte delle aziende (`/api/v1`), non esposte.~~ Rotte per le aziende tolte il 30/11/2026. Gli `X-APIM-*` non si scartano: senza la chiave condivisa la richiesta è rifiutata tutta con 401; con la chiave vengono letti come arrivano, quindi la chiave resta solo al BFF (rischio ST-14). Il CRUD degli endpoint resta solo nella webapp. ~~Vanno descritti nell'OpenAPI (PULL-09).~~ OpenAPI non più necessaria (02/12/2026).
@@ -105,13 +105,13 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
 
 ## Dipendenze
 
-CDU-12 (sotto-tipi); CDU-17 e §7.4 consumano lo stato; BATCH-01 consuma gli URL.
+CDU-12 (sotto-tipi); CDU-17 e la manutenzione consumano lo stato; BATCH-01 consuma gli URL.
 
 ## Punti aperti
 
 - Webhook verso i SIA: solo scenario futuro (richiede sviluppo da parte delle ASR). In V1.0 solo email, ai contatti dell'endpoint: la tabella dei contatti sostituisce `notifica_email` dal 30/11 (ST-19). L'URL del webhook resta configurabile come endpoint `WEBHOOK_ALLINEAMENTO` (ADR-024).
 - ~~Blocchi su modifica/disattivazione di ente ed endpoint (DEV-12).~~ Chiuso il 23/11/2026: nessun blocco (risposta CSI).
 - ~~Destinatari della notifica "endpoint aggiunto" quando l'azienda non ha ancora altri endpoint.~~ Chiuso il 23/11/2026: `notifica_email` del nuovo endpoint, confermato da CSI. ST-19 (27/11): la struttura della tabella dei contatti per endpoint è a carico di Exprivia, il resto a carico di CSI.
-- Formalizzazione di `IN_MANUTENZIONE`: SRS rev. 1.18 (§7.4) lo separa da `stato_allineamento`, con orientamento a colonna di stato dedicata; il dettaglio resta alla progettazione. ⏸ Manutenzione fuori V1.0 dal 27/11.
-- **A-01** ✅ Fatto dal 12/11 (dev BE, 24/11/2026): dell'ente si modificano descrizione e data di fine. API di aggiornamento ente (§6.14 passo 3) assente dall'OpenAPI 0.2-DRAFT. Campi modificabili recepiti in SRS rev. 1.27 dal requisito CSI V03: descrizione ente, data fine validità, eliminazione endpoint; codice, tipo ente e data creazione in sola lettura. Resta al BE la definizione dell'API. Il mockup rev. 12 (pag. 31) lascia modificabile il tipo ente (N-09): deciso il 29/10/2026 che resta in sola lettura, il FE allinea la schermata.
-- **A-02** E-mail di avviso dell'endpoint: recepita in SRS rev. 1.26 (campo facoltativo `notifica_email` nella maschera Endpoint e in `cons_t_endpoint`). ✅ Dal 12/11 l'e-mail dell'endpoint si può cancellare (dev BE, 24/11/2026). Destinatari dell'avviso: confermati da CSI il 23/11/2026 (ST-19 sulla tabella dei contatti). Dal 30/11 (ST-19) il campo si toglie: lo sostituisce la tabella dei contatti, caricata da CSI e senza maschera in CDU-14. Quindi il campo e-mail esce dalla maschera Endpoint (FE).
+- Formalizzazione di `IN_MANUTENZIONE`: separato da `stato_allineamento`, con orientamento a colonna di stato dedicata; il dettaglio resta alla progettazione. ⏸ Manutenzione fuori V1.0 dal 27/11.
+- **A-01** ✅ Fatto dal 12/11 (dev BE, 24/11/2026): dell'ente si modificano descrizione e data di fine. API di aggiornamento ente assente dall'OpenAPI 0.2-DRAFT. Campi modificabili dal requisito CSI V03: descrizione ente, data fine validità, eliminazione endpoint; codice, tipo ente e data creazione in sola lettura. Resta al BE la definizione dell'API. Il mockup rev. 12 (pag. 31) lascia modificabile il tipo ente (N-09): deciso il 29/10/2026 che resta in sola lettura, il FE allinea la schermata.
+- **A-02** E-mail di avviso dell'endpoint: decisa il 29/10/2026 (campo facoltativo `notifica_email` nella maschera Endpoint e in `cons_t_endpoint`). ✅ Dal 12/11 l'e-mail dell'endpoint si può cancellare (dev BE, 24/11/2026). Destinatari dell'avviso: confermati da CSI il 23/11/2026 (ST-19 sulla tabella dei contatti). Dal 30/11 (ST-19) il campo si toglie: lo sostituisce la tabella dei contatti, caricata da CSI e senza maschera in CDU-14. Quindi il campo e-mail esce dalla maschera Endpoint (FE).

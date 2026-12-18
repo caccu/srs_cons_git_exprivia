@@ -5,6 +5,8 @@
 
 # CONSPREF-SRS-V1.0 — Specifica Requisiti Sistema Gestione Consensi
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: questa pagina e i suoi capitoli e paragrafi sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 **Documento:** CONSPREF-SRS-V1.0 (bozza v2, revised)
 **Autore:** Marco Forneris / Exprivia S.p.A.
 **Data:** 02/03/2026

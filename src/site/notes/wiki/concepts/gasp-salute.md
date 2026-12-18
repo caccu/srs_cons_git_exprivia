@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/gasp-salute/","title":"GASP Salute","tags":["autenticazione","idp","spid","cie","sso","saml2","csi-piemonte"],"dg-note-properties":{"title":"GASP Salute","aliases":["GASP Salute"],"type":"concept","tags":["autenticazione","idp","spid","cie","sso","saml2","csi-piemonte"],"created":"2026-05-05","updated":"2026-12-01","sources":["2026-03-02-conspref-srs-v1-revised","2026-03-02-domande-srs-csi-v02","2026-03-12-pile-tecnologiche-csi"],"related":["[[CSI Piemonte]]","[[Gestione Consensi - Applicativo]]","[[Architettura IaaS]]","[[valutazione-qualita-srs-consensi|Valutazione Qualità SRS — Gestione Consensi]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/gasp-salute/","title":"GASP Salute","tags":["autenticazione","idp","spid","cie","sso","saml2","csi-piemonte"],"dg-note-properties":{"title":"GASP Salute","aliases":["GASP Salute"],"type":"concept","tags":["autenticazione","idp","spid","cie","sso","saml2","csi-piemonte"],"created":"2026-05-05","updated":"2026-12-01","sources":["2026-03-02-domande-srs-csi-v02","2026-03-12-pile-tecnologiche-csi"],"related":["[[CSI Piemonte]]","[[Gestione Consensi - Applicativo]]","[[Architettura IaaS]]"]}}
 ---
 
 
@@ -56,13 +56,12 @@ File fornito da CSI: `preprod_metadata_tst-consprefbo-spid.isan.csi.it_gasprp_sa
 | NameID | transient / persistent / unspecified |
 | Federazione | inviare metadata + template a `identita.federazione@csi.it` (rif. `Template-richiesta-Federazione-Service-Provider-V02`) |
 
-> ⚠️ **Correzione da riportare nell'SRS (§3.3.1):** l'integrazione avviene tramite **Shibboleth SP**, non `spring-security-saml2-service-provider`. Il backend Spring riceve l'identità già autenticata (attributi/header dal SP), senza implementare direttamente il flusso SAML.
+> ⚠️ **Correzione:** l'integrazione avviene tramite **Shibboleth SP**, non `spring-security-saml2-service-provider`. Il backend Spring riceve l'identità già autenticata (attributi/header dal SP), senza implementare direttamente il flusso SAML.
 
 ---
 
-## Come appare nell'SRS e nei documenti
+## Come appare nei documenti
 
-- **SRS §3.2:** "L'autenticazione avverrà tramite GASP Salute a seconda del protocollo esposto (OIDC/SAML2) — dettaglio da definire con referente CSI in fase di design tecnico"
 - **Domande CSI V02:** confermato che GASP Salute è l'IdP, protocollo non specificato
 - **Diagramma Mermaid:** `WC -. "Autenticazione gestita da GASP Salute" .-> CR` (linea tratteggiata = dipendenza esterna)
 - **Pile tecnologiche CSI:** GASP Salute non catalogato direttamente — componente infrastrutturale CSI

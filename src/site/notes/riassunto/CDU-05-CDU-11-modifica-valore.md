@@ -4,7 +4,7 @@
 
 # CDU-05 / CDU-11 — Modifica del valore di un consenso (per conto dell'assistito)
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.5, §6.11 (nota chiarimenti 29/09/2026); ADR-023, ADR-015; logica stati CSI 23/11/2026.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: ADR-023, ADR-015; logica stati CSI 23/11/2026.
 
 > Lato operatore **CDU-05 e CDU-11 coincidono**: stessa maschera, stesso servizio. Si sviluppano e si stimano una volta sola.
 

@@ -5,6 +5,8 @@
 
 # Domande SRS Consensi — Revisione CSI V02
 
+> 🗄️ **Storico (18/12/2026).** Le risposte di CSI restano valide; i riferimenti a capitoli e paragrafi dell'SRS sono storici, perché l'SRS sarà rigenerato da zero dopo il consolidamento della wiki.
+
 **Tipo:** Q&A tra Exprivia (domande) e CSI Piemonte (risposte)
 **Rilevanza:** Le risposte hanno determinato scelte architetturali definitive nell'SRS
 

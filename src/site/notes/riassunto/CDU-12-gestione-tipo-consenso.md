@@ -4,7 +4,7 @@
 
 # CDU-12 — Gestione tipo consenso (Back Office)
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.12 (rev. 1.19), §8.3.2-8.3.4, §8.3.23-25, §8.4.5, §8.4.6; requisiti [1] par. 2.2.2.1; ADR-008, ADR-023.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: requisiti CSI V03 par. 2.2.2.1; ADR-008, ADR-023.
 
 ## Cosa fa
 
@@ -53,7 +53,7 @@ In V1.0 i due flag **non** vanno in `cons_r_consenso_parametro`. La loro unica s
 
 Le due colonne **non esistono nel DB AS-IS**: vanno create con gli script di migrazione TO-BE. In caso di conflitto tra tipo consenso e informativa prevale l'informativa.
 
-Conseguenza: i due flag **non compaiono nella maschera CDU-12**. Si impostano solo sull'informativa, in [CDU-13](CDU-13-gestione-informativa.md) (SRS rev. 1.19 del 22/10/2026, punto A-03 della verifica mockup).
+Conseguenza: i due flag **non compaiono nella maschera CDU-12**. Si impostano solo sull'informativa, in [CDU-13](CDU-13-gestione-informativa.md) (22/10/2026, punto A-03 della verifica mockup).
 
 > ⚠️ **Logica stati CSI (23/11/2026):** il flag `annulla_consensi` non serve più (al cambio di informativa l'annullamento è automatico). Resta solo `online`, su `cons_d_informativa`.
 
@@ -96,7 +96,7 @@ Colonne/tabelle nuove in migrazione (`tipo_ente`, `cons_r_consenso_valore`, `con
 
 ## Punti aperti
 
-- ~~Rapporto tra i flag Online/Annulla nella maschera CDU-12 e i flag sull'informativa (CDU-13)~~ **Chiuso 22/10/2026:** i flag stanno solo in CDU-13 (SRS rev. 1.19).
+- ~~Rapporto tra i flag Online/Annulla nella maschera CDU-12 e i flag sull'informativa (CDU-13)~~ **Chiuso 22/10/2026:** i flag stanno solo in CDU-13.
 - Codici di `cons_d_parametro`. ~~Formato (testo o HTML) di Descrizione estesa / Testo aggiuntivo~~ deciso 02/12/2026: HTML ripulito dal FE.
 - ~~Colonna d'ordine per i valori ammessi.~~ Deciso 02/12/2026: nessuna colonna, ordine fisso dal catalogo `cons_d_valore_cons` (SI, poi NO).
 - ~~Elenco ASR della "Regione Piemonte" per la logica regionale: con quale criterio? Tutte le `tipo_ente = 'AZIENDALE'`?~~ **Deciso 10/12/2026 (decisione Exprivia, da DEV-01):** tutte le aziende attive (`tipo_ente = 'AZIENDALE'`, ente non cancellato), con o senza endpoint.

@@ -98,7 +98,7 @@ SELECT da cons_t_consenso WHERE informativa_id + cfCittadino + fonte_id + stato_
 
 ## Confronto AS-IS vs TO-BE
 
-| Aspetto | AS-IS (ACC-DEL-CDU-01) | TO-BE (SRS CDU-03) |
+| Aspetto | AS-IS (ACC-DEL-CDU-01) | TO-BE (CDU-03) |
 |---|---|---|
 | Storicizzazione | UPDATE tipo_stato='scaduto' + INSERT | UPDATE data_fine=NOW() + INSERT in cons_s_consenso + INSERT nuovo |
 | Stato 'scaduto' | Impostato su UPDATE durante acquisizione | Impostato da BATCH-02 su scadenza informativa |

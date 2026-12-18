@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/sicurezza-cdu-15-16/","title":"Sicurezza CDU-15-16 — Modello Autorizzazione per Ente","tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30"],"dg-note-properties":{"title":"Sicurezza CDU-15-16 — Modello Autorizzazione per Ente","aliases":["Sicurezza CDU-15-16 — Modello Autorizzazione per Ente"],"type":"concept","tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30"],"created":"2026-05-14","updated":"2026-11-20","sources":["2026-03-02-conspref-srs-v1-revised","2026-03-02-domande-srs-csi-v02","2026-09-25-riscontro-csi-domande-sviluppo"],"related":["[[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]]","[[2026-11-05-call-csi-analisi-dubbi|Call CSI 05/11/2026]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]]","[[Sistemi Esterni Integrati]]","[[Architettura IaaS]]","[[CSI Piemonte]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]]","[[Gestione Consensi - Applicativo]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/sicurezza-cdu-15-16/","title":"Sicurezza CDU-15-16 — Modello Autorizzazione per Ente","tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30"],"dg-note-properties":{"title":"Sicurezza CDU-15-16 — Modello Autorizzazione per Ente","aliases":["Sicurezza CDU-15-16 — Modello Autorizzazione per Ente"],"type":"concept","tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30"],"created":"2026-05-14","updated":"2026-11-20","sources":["2026-03-02-domande-srs-csi-v02","2026-09-25-riscontro-csi-domande-sviluppo"],"related":["[[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]]","[[2026-11-05-call-csi-analisi-dubbi|Call CSI 05/11/2026]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]]","[[Sistemi Esterni Integrati]]","[[Architettura IaaS]]","[[CSI Piemonte]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]]","[[Gestione Consensi - Applicativo]]"]}}
 ---
 
 
@@ -26,7 +26,7 @@
 > - Precondizione diventata esplicita: il backend deve essere **raggiungibile esclusivamente tramite gateway**. Senza segregazione di rete, gli header `codice_ente`/CF sarebbero falsificabili da chiunque raggiunga il backend. Da garantire e verificare nel deploy IaaS ([[wiki/concepts/architettura-iaas\|Architettura IaaS]]).
 > - CSI ribadisce che **le aziende oggi federate continuano sulla canalità esistente**. È la doppia esposizione di §1.2: canale AS-IS (SOAP `/services/ConsprefService`, mantenuto per DEV-03) per le ASR già integrate; API Manager solo per i nuovi fruitori.
 
-**Origine:** risposta tecnica al commento cliente **TR30** sulla revisione SRS bozza v3 (PDF righe 4456–4459, sez. §6.16). Rinumerato come **TR58** nella revisione `CONSPREF-SRS-V1.0-revised_bozza_v3_CSI_lavorazione.pdf` (MF59-62R58). Vedi mapping in [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]].
+**Origine:** risposta tecnica al commento CSI **TR30** sulla sicurezza di CDU-16 (poi **TR58**, MF59-62R58). Vedi [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]].
 
 **Quesito originale TR30 / TR58:**
 > "Si richiede di dettagliare meglio il comportamento del WS e la security (come si lega la possibilità di vedere unicamente i propri ws, passiamo dal API manger?)"
@@ -101,9 +101,9 @@ Il token per i servizi REST verso i SIA è **rilasciato e gestito dall'API Manag
 
 ---
 
-### 1.3 Riferimento storico — Decisione SRS v3 §3.2 (valida AS-IS)
+### 1.3 Riferimento storico — Decisione «no API Gateway» (valida AS-IS)
 
-Decisione confermata da CSI ([[wiki/sources/2026-03-02-domande-srs-csi-v02\|Domande SRS Consensi — Revisione CSI V02]] §Q&A #6) e formalizzata in SRS v3 §3.2:
+Decisione confermata da CSI ([[wiki/sources/2026-03-02-domande-srs-csi-v02\|Q&A CSI V02]] §Q&A #6):
 
 > "il progetto non adotterà l'API Gateway centralizzato del CSI Piemonte come punto d'ingresso esterno. L'architettura adotta un modello di integrazione diretta: le chiamate HTTP [...] vengono instradate direttamente ai Servizi Backend Spring Boot 3, senza intermediari gateway esterni al progetto. La sicurezza delle API (autenticazione e autorizzazione) è interamente gestita a livello applicativo tramite Spring Security"
 
@@ -159,7 +159,7 @@ Decisione confermata da CSI ([[wiki/sources/2026-03-02-domande-srs-csi-v02\|Doma
 > - **Emissione/validazione token** (ex Livello A, JWKS, Authorization Server) e **rate limiting** (ex `bucket4j`) sono **a carico dell'APIM** → i riferimenti a JWKS/`bucket4j`/Authorization Server qui sotto sono **superati** e mantenuti come storico.
 > - **Livello B — `cons_t_client_ente` è FUORI SCOPE V1.0:** il `codice_ente` autoritativo arriva dal **Gateway APIM** via header/claim (insieme al CF da Shibboleth). La tabella di mapping `client_id → codice_ente` è mantenuta come **estensione futura** (scenari multi-ente/aggregatori), non implementata in V1.0.
 > - **Restano validi e a nostro carico** l'**isolamento per ente** tramite **Livello C** (`WHERE codice_ente = :authorizedEnte`, con ente preso dall'header del gateway) e l'**audit log applicativo**.
-> - Il **testo per l'SRS** effettivamente recepito in `CONSPREF-SRS-V1.0-revised_v5/v6` §6.16 è la versione **APIM** (vedi §8, riquadro aggiornato).
+> - Il testo descrittivo valido prima di ADR-027 è la versione **APIM** (vedi §8, riquadro aggiornato).
 
 ## 3. Isolamento dati per ente — difesa a 3 livelli
 
@@ -178,7 +178,7 @@ Il requisito "vedere unicamente i propri WS/consensi" non si poggia sul trasport
 
 > ⚠️ **Fuori scope V1.0 (decisione progetto, call CSI 20/07/2026):** il `codice_ente` autoritativo è **inoltrato dal Gateway APIM** in header/claim, quindi il mapping applicativo `client_id → codice_ente` **non serve in V1.0**. La tabella `cons_t_client_ente` è conservata come **estensione futura** per scenari multi-ente/aggregatori (un `client_id` che deve vedere più enti) ed è attivabile via CR. Contenuto sotto = riferimento per l'estensione futura.
 
-- Tabella applicativa `cons_t_client_ente` (da aggiungere in SRS §8 modello dati) lega ogni `client_id` a **uno e un solo** `codice_ente` autorizzato.
+- Tabella applicativa `cons_t_client_ente` lega ogni `client_id` a **uno e un solo** `codice_ente` autorizzato.
 - Lookup eseguito dal filter, non encoded nel JWT → consente revoca senza riemissione token, audit storico, ruoli speciali (es. ente "aggregatore" multi-ente in futuro).
 - Schema tabella proposto:
 
@@ -221,7 +221,7 @@ Optional<Consenso> findByCfAndAuthEnte(@Param("cf") String cf, @Param("authEnte"
 
 ---
 
-## 5. Specifica tecnica per SRS
+## 5. Specifica tecnica
 
 ### 5.1 Security Scheme OpenAPI
 
@@ -360,22 +360,11 @@ Ogni invocazione di CDU-15/CDU-16 registra (struttura JSON):
 }
 ```
 
-Codice fiscale **NON** loggato in chiaro (vedi [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]] §sicurezza, OWASP). Hash dei parametri per ricerca breach post-mortem.
+Codice fiscale **NON** loggato in chiaro (OWASP). Hash dei parametri per ricerca breach post-mortem.
 
 ---
 
 ## 7. Gap aperti / azioni richieste
-
-### Aggiornamenti SRS richiesti
-
-| # | Sezione SRS | Modifica |
-|---|---|---|
-| G1 | §6.15, §6.16 | Aggiungere paragrafo "Modello di sicurezza per ente" (testo proposto in §8 sotto) |
-| G2 | §3.3 Componenti software | Aggiungere componente `EnteAuthorizationFilter` (Spring Security custom filter) |
-| G3 | §3.6 (sicurezza, se esistente) | ~~rate limiting `bucket4j`~~ → **superato:** rate limiting a carico APIM (Traffic Manager) |
-| G4 | §8 Modello dati | ~~Aggiungere `cons_t_client_ente`~~ → **fuori scope V1.0:** `codice_ente` inoltrato dal Gateway APIM; tabella solo come estensione futura |
-| G5 | §10 Test plan | Aggiungere caso E2E cross-tenant: client A tenta lettura ente B → atteso 403 |
-| G6 | §11 Ops/Monitoring | Definire dashboard audit log con outcome 401/403/429 anomali |
 
 ### Punti da chiarire con CSI — ✅ CHIUSI (call CSI 20/07/2026)
 
@@ -392,9 +381,9 @@ Codice fiscale **NON** loggato in chiaro (vedi [[wiki/analyses/valutazione-quali
 
 ---
 
-## 8. Testo per SRS §6.15 e §6.16 — versione APIM (recepita in v5)
+## 8. Modello di sicurezza CDU-15/16 — versione APIM (superata da ADR-027)
 
-> ⚠️ **Aggiornato 07/2026.** Il riquadro sotto è la versione **APIMBBONE** effettivamente inserita in `CONSPREF-SRS-V1.0-revised_v5` §6.16. La precedente formulazione (Authorization Server + JWKS + `bucket4j`, "senza API Gateway/Manager") è **superata** ed è conservata solo nel log storico.
+> ⚠️ **Aggiornato 07/2026.** Il riquadro sotto è la versione **APIMBBONE**. La precedente formulazione (Authorization Server + JWKS + `bucket4j`, "senza API Gateway/Manager") è **superata** ed è conservata solo nel log storico.
 
 > **Modello di sicurezza CDU-15/16**
 >
@@ -416,7 +405,7 @@ Codice fiscale **NON** loggato in chiaro (vedi [[wiki/analyses/valutazione-quali
 
 ## 9. Riferimenti
 
-- Decisione architetturale "no API Gateway": [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Domande SRS Consensi — Revisione CSI V02]] Q&A #6, [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] §3.2
+- Decisione architetturale "no API Gateway": [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Q&A CSI V02]] Q&A #6
 - Specifica OpenAPI dei due endpoint: [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]]
 - Stack tecnologico Spring Boot 3 + Spring Security: [[wiki/sources/2026-03-12-pile-tecnologiche-csi\|Pile Tecnologiche CSI Piemonte]]
 - Vincoli ECaaS / Ingress / TLS: [[wiki/sources/2019-06-01-linea-guida-fornitori-cloud-native\|Linee Guida Cloud Native per Fornitori v1.0.1]], [[wiki/concepts/architettura-iaas\|Architettura IaaS]]

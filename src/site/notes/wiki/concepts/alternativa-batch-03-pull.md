@@ -1,11 +1,11 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/alternativa-batch-03-pull/","title":"Alternativa BATCH-03 — PULL CDU-17 (centro stella)","tags":["batch-03","cdu-17","pull","centro-stella","allineamento","sia","openapi","tr34","proposta"],"dg-note-properties":{"title":"Alternativa BATCH-03 — PULL CDU-17 (centro stella)","aliases":["Alternativa BATCH-03 — PULL CDU-17 (centro stella)"],"type":"concept","tags":["batch-03","cdu-17","pull","centro-stella","allineamento","sia","openapi","tr34","proposta"],"created":"2026-05-14","updated":"2026-11-27","sources":["2026-03-02-conspref-srs-v1-revised"],"related":["[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16 — Modello Autorizzazione per Ente]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]]","[[Sistemi Esterni Integrati]]","[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/alternativa-batch-03-pull/","title":"Alternativa BATCH-03 — PULL CDU-17 (centro stella)","tags":["batch-03","cdu-17","pull","centro-stella","allineamento","sia","openapi","tr34","proposta"],"dg-note-properties":{"title":"Alternativa BATCH-03 — PULL CDU-17 (centro stella)","aliases":["Alternativa BATCH-03 — PULL CDU-17 (centro stella)"],"type":"concept","tags":["batch-03","cdu-17","pull","centro-stella","allineamento","sia","openapi","tr34","proposta"],"created":"2026-05-14","updated":"2026-11-27","sources":[],"related":["[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16 — Modello Autorizzazione per Ente]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|analysis-2026-05-06-openapi-cdu-15-16]]","[[Sistemi Esterni Integrati]]","[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Gestione Consensi - Applicativo]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]]"]}}
 ---
 
 
 # Alternativa BATCH-03 — PULL CDU-17 (centro stella)
 
-**Origine:** risposta tecnica al commento cliente **TR34** sulla revisione SRS bozza v3 (PDF righe 4951–4956, sez. §7.3 BATCH-03). Rinumerato come **TR68** nella revisione `CONSPREF-SRS-V1.0-revised_bozza_v3_CSI_lavorazione.pdf` (MF69R68). Vedi mapping in [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]].
+**Origine:** risposta tecnica al commento CSI **TR34** su BATCH-03 (poi **TR68**, MF69R68). Vedi [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]].
 
 **Quesito originale TR34 (cliente CSI/Regione):**
 > "No, allineamento massivo deve avvenire con un passaggio di dati all'interno dell'azienda, altrimenti ci carichiamo di un onere che non ci è dovuto. Vogliamo spingere verso un centro stella!!!!! Or export dei dati ma con interruzione del servizio online fino al caricamento."
@@ -25,7 +25,7 @@
 > - **PULL-02 (canale notifica) DECISO:** email **e/o** webhook, via **parametro di configurazione** (solo email / solo webhook / entrambi). Con il **webhook** il SIA **espone un servizio REST** il cui **contratto, firma e sicurezza sono forniti da CSI**.
 > - **PULL-01 DECISO** (blocco obbligatorio), **PULL-08 DECISO** (il SIA **può** chiamare i servizi REST).
 > - **Servizi endpoint CRUD** (inserimento/modifica/eliminazione endpoint) della web app **esposti anche alle aziende via API Manager (APIMBBONE)**; le operazioni della **web app NON passano dall'API Manager** (doppia esposizione). ⛔ *Superato (ADR-027): vedi avviso in testa.*
-> - **Nuovo scenario di manutenzione endpoint** (senza inserimento di nuovo endpoint): stato **`IN_MANUTENZIONE`**, blocco acquisizione consensi + notifica webapp di blocco/ripresa ~~(`COMPLETATO` + dati ultimo invio)~~. 🆕 Ripresa = **`ATTIVO`** (SRS rev. 1.29); in V1.0 la imposta l'operatore di configurazione da CDU-14 e i dati dell'ultimo invio non servono. Diagramma dedicato: [[Manutenzione-endpoint_diagramma-sequenza\|Manutenzione endpoint]].
+> - **Nuovo scenario di manutenzione endpoint** (senza inserimento di nuovo endpoint): stato **`IN_MANUTENZIONE`**, blocco acquisizione consensi + notifica webapp di blocco/ripresa ~~(`COMPLETATO` + dati ultimo invio)~~. 🆕 Ripresa = **`ATTIVO`**; in V1.0 la imposta l'operatore di configurazione da CDU-14 e i dati dell'ultimo invio non servono. Diagramma dedicato: [[Manutenzione-endpoint_diagramma-sequenza\|Manutenzione endpoint]].
 > - Sicurezza allineata al modello 07/2026: token via **API Manager APIMBBONE**, `codice_ente` inoltrato dal Gateway; **`cons_t_client_ente` fuori scope V1.0** (cfr. [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]]). ⛔ *Superato (ADR-027): vedi avviso in testa.*
 >
 > Diagrammi di sequenza aggiornati: [[CDU-17_diagramma-sequenza\|CDU-17 — Allineamento PULL]] · [[Manutenzione-endpoint_diagramma-sequenza\|Manutenzione endpoint]].
@@ -40,14 +40,14 @@
 - Riusa interamente il modello di sicurezza già definito per [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16 — Modello Autorizzazione per Ente]] (token via API Manager APIMBBONE; `codice_ente` dal Gateway) ⛔ *Superato (ADR-027): vedi avviso in testa.*
 - Paginazione cursor-based → scala su qualunque volume
 - Idempotente: SIA può rieseguire pull senza side-effect
-- BATCH-03 eliminato dal SRS → modello dati semplificato (`cons_t_notifica` non viene popolata in massa)
+- BATCH-03 eliminato → modello dati semplificato (`cons_t_notifica` non viene popolata in massa)
 - **Blocco temporaneo delle acquisizioni durante il pull (Variante A, obbligatoria):** breve indisponibilità per il `sotto_tipo_consenso` in allineamento — accettabile perché gli allineamenti sono rari (onboarding nuovo endpoint)
 
 ---
 
 ## 2. Problema con design attuale (BATCH-03 push)
 
-### Disegno SRS bozza v3 §7.3
+### Disegno iniziale (BATCH-03 push)
 ```
 Operatore CSI registra nuovo endpoint (CDU-14)
   → cons_r_asr_endpoint.stato_allineamento = DA_ALLINEARE
@@ -283,7 +283,7 @@ Raccomandazione: **CDU-17 PULL** come primaria. Export disponibile come fallback
 
 ## 8. Confronto con design attuale BATCH-03
 
-| Dimensione | BATCH-03 push (attuale SRS) | CDU-17 PULL (proposta) |
+| Dimensione | BATCH-03 push (disegno iniziale) | CDU-17 PULL (proposta) |
 |---|---|---|
 | Iniziativa | Sistema regionale | SIA |
 | Direzione flusso | Outbound SOAP push | Inbound REST pull |
@@ -298,21 +298,7 @@ Raccomandazione: **CDU-17 PULL** come primaria. Export disponibile come fallback
 
 ---
 
-## 9. Gap SRS da chiudere
-
-| # | Sezione SRS | Modifica richiesta |
-|---|---|---|
-| G1 | §7.3 BATCH-03 | Marcare deprecato; sostituire con riferimento al nuovo §6.17 CDU-17. Oppure rimuovere completamente §7.3 |
-| G2 | §6 Casi d'uso | Aggiungere nuovo §6.17 CDU-17 con testo proposto in §11 sotto |
-| G3 | §6.14 CDU-14 | Modificare step 6: dopo INSERT endpoint, sistema invia notifica out-of-band a SIA (canale da definire). Eliminare trigger BATCH-03 |
-| G4 | §8 Modello dati | Rimuovere `cons_t_batch_errori` se non più necessaria (verificare uso da BATCH-01/02) |
-| G5 | §6.15/§6.16 | Aggiornare sezione "Modello di sicurezza" per includere scope `consensi:snapshot` (rimando a [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16 — Modello Autorizzazione per Ente]]) |
-| G6 | §10 Test plan | Aggiungere E2E: registrazione endpoint → notifica → pull paginato → conferma → consensi visibili lato SIA |
-| G7 | §3.3 Componenti software | Aggiungere componente "Snapshot Service" (Spring Boot service con cursor pagination) |
-
----
-
-## 10. Domande aperte CSI
+## 9. Domande aperte CSI
 
 | # | Domanda | Esito (call CSI 20/07/2026) |
 |---|---|---|
@@ -321,17 +307,17 @@ Raccomandazione: **CDU-17 PULL** come primaria. Export disponibile come fallback
 | Q3 | Scope OAuth `consensi:snapshot` + lifecycle | Delegato ad APIMBBONE (scope gestiti dall'API Manager). Resta lo swagger da produrre ⛔ *superato (ADR-027)* |
 | Q4 | `page_size` massimo + tarabilità per ASR | ⚪ Da precisare (non bloccante) |
 | Q5 | ~~Variante export-with-downtime~~ | ✅ **Non perseguita** — si adotta il PULL con blocco |
-| Q6 | ~~Mantenere o rimuovere BATCH-03?~~ | ✅ **Rimosso** dal SRS (sostituito da §6.17 CDU-17) |
+| Q6 | ~~Mantenere o rimuovere BATCH-03?~~ | ✅ **Rimosso** (sostituito da CDU-17) |
 | Q7 | Conferma completamento via PATCH idempotente | PATCH idempotente confermato come modalità |
 | Q8 | ~~SIA può fare chiamate REST attive? (PULL-08)~~ | ✅ **Sì** — i SIA/aziende chiamano i servizi via API Manager ⛔ *superato (ADR-027)* |
 
 ---
 
-## 11. Testo proposto per inserimento in SRS
+## 10. Testo descrittivo di CDU-17
 
-### 11.1 Nuovo §6.17 (sostituisce §7.3)
+### 10.1 CDU-17 (sostituisce BATCH-03)
 
-> **6.17 CDU-17: Snapshot consensi per allineamento endpoint (PULL)**
+> **CDU-17: Snapshot consensi per allineamento endpoint (PULL)**
 >
 > **Attore primario:** Sistema Informativo Aziendale (SIA) della ASR a cui è stato associato un nuovo endpoint.
 >
@@ -354,25 +340,25 @@ Raccomandazione: **CDU-17 PULL** come primaria. Export disponibile come fallback
 > 7. Sistema imposta `stato_allineamento = COMPLETATO`, sblocca CDU-03/CDU-09
 > 8. **(nuovo)** Il SIA **comunica alla webapp** lo stato `COMPLETATO` e i **dati dell'ultimo invio andato a buon fine**, tramite la canalità PULL-02
 >
-> **Servizi endpoint esposti alle aziende:** i servizi di inserimento/modifica/eliminazione endpoint (CDU-14) sono esposti anche alle aziende **via API Manager**; le operazioni della web app restano dirette (senza API Manager). Scenario di manutenzione (stato `IN_MANUTENZIONE`): vedi §7.4 SRS. ⛔ *Superato (ADR-027): vedi avviso in testa.*
+> **Servizi endpoint esposti alle aziende:** i servizi di inserimento/modifica/eliminazione endpoint (CDU-14) sono esposti anche alle aziende **via API Manager**; le operazioni della web app restano dirette (senza API Manager). Scenario di manutenzione (stato `IN_MANUTENZIONE`): vedi [[wiki/concepts/batch-processes\|Processi Batch]]. ⛔ *Superato (ADR-027): vedi avviso in testa.*
 >
 > **Specifiche tecniche API:** vedi swagger (OpenAPI) di CDU-17, da produrre.
 >
-> **Autenticazione:** token OAuth2 Client Credentials **emesso e validato dall'API Manager CSI (APIMBBONE)**, scope `consensi:snapshot`. Modello autorizzazione per ente identico a CDU-15/CDU-16 (`codice_ente` inoltrato dal Gateway; vedi §6.15/§6.16 "Modello di sicurezza"). ⛔ *Superato (ADR-027): vedi avviso in testa.*
+> **Autenticazione:** token OAuth2 Client Credentials **emesso e validato dall'API Manager CSI (APIMBBONE)**, scope `consensi:snapshot`. Modello autorizzazione per ente identico a CDU-15/CDU-16 (`codice_ente` inoltrato dal Gateway; vedi [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]]). ⛔ *Superato (ADR-027): vedi avviso in testa.*
 >
 > **Codici di risposta:** 200 OK, 400 (cursor invalido o parametri mancanti), 401 Unauthorized, 403 Forbidden (ente non autorizzato), 404 Not Found (endpoint non esistente), 409 Conflict (stato_allineamento già COMPLETATO), 429 Too Many Requests, 500 Internal Server Error.
 
-### 11.2 Eliminazione §7.3
+### 10.2 Eliminazione di BATCH-03
 
-> **7.3 BATCH-03 (RIMOSSO)**
+> **BATCH-03 (RIMOSSO)**
 >
-> Il processo BATCH-03 di allineamento massivo via push SOAP è stato rimosso dalla specifica TO-BE. L'allineamento di un nuovo endpoint con i consensi pre-esistenti è ora gestito in modalità PULL dal SIA tramite CDU-17 (vedi §6.17), in coerenza con il modello "centro stella" richiesto dal committente.
+> Il processo BATCH-03 di allineamento massivo via push SOAP è stato rimosso dalla specifica TO-BE. L'allineamento di un nuovo endpoint con i consensi pre-esistenti è ora gestito in modalità PULL dal SIA tramite CDU-17, in coerenza con il modello "centro stella" richiesto dal committente.
 
 > ℹ️ **AS-IS (06/11/2026):** oggi l'allineamento di un nuovo endpoint è un CSV prodotto da CSI su richiesta dell'ASR ([[wiki/sources/2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c\|documento CPROL v02c]] cap. 9). Lo snapshot di CDU-17 rende automatico questo passaggio manuale.
 
 ---
 
-## 12. Riferimenti
+## 11. Riferimenti
 
 - Decisione sicurezza: [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16]] — AS-IS: Spring Security diretta (no API Gateway per fruitori esistenti); TO-BE: API Manager CSI Piemonte per nuovi fruitori (verbale 11/06/2026; vedi [[wiki/docs/adr/ADR-004-no-api-gateway\|ADR-004]]) ⛔ *Superato (ADR-027): vedi avviso in testa.*
 - Pattern sicurezza riusato: [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15-16 — Modello Autorizzazione per Ente]]

@@ -18,8 +18,8 @@
 | 3 | Manca la freccia batch → SIA ASR: BATCH-01 notifica le aziende in SOAP | Recepito |
 | 4 | I batch girano dentro `rconsprefbe`, non in un nodo separato | Recepito. Con più nodi, BATCH-01 è protetto da `SKIP LOCKED` ([[wiki/docs/adr/ADR-007-batch-01-5min-skip-locked\|ADR-007]]); per BATCH-02 va garantita l'esecuzione su un solo nodo |
 | 5 | PUA/LCCE si collega al BFF, non al backend | Recepito. Coerente con l'AS-IS e con INT-09 |
-| 6 | Il FE è su **Angular 21** | Recepito in [[wiki/docs/adr/ADR-001-stack-tecnologico\|ADR-001]], [[wiki/concepts/stack-tecnologico-applicativo\|Stack Tecnologico]] e SRS rev. 1.13. Migrazione confermata dagli sviluppatori |
-| 7 | Uscite **SMTP** e **webhook** verso i SIA (CDU-14). Del Notificatore oggi c'è solo **UNP** | SMTP/webhook recepiti (SRS §6.14 passo 6, [[wiki/docs/adr/ADR-024-cdu-14-destinazione-endpoint\|ADR-024]]). «Solo UNP» ⚠️ in conflitto con CSI 06/08/2026 → INT-10 |
+| 6 | Il FE è su **Angular 21** | Recepito in [[wiki/docs/adr/ADR-001-stack-tecnologico\|ADR-001]], [[wiki/concepts/stack-tecnologico-applicativo\|Stack Tecnologico]] . Migrazione confermata dagli sviluppatori |
+| 7 | Uscite **SMTP** e **webhook** verso i SIA (CDU-14). Del Notificatore oggi c'è solo **UNP** | SMTP/webhook recepiti ([[wiki/docs/adr/ADR-024-cdu-14-destinazione-endpoint\|ADR-024]]). «Solo UNP» ⚠️ in conflitto con CSI 06/08/2026 → INT-10 |
 
 ---
 

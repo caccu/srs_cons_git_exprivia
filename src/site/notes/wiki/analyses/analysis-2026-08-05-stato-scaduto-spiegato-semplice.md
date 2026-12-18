@@ -144,7 +144,7 @@ Il progetto va avanti comunque: tecnicamente il sistema funziona anche così. Il
 
 | Documento | Contenuto |
 |---|---|
-| [[wiki/analyses/analysis-2026-08-05-stato-scaduto-comunicazione-sia\|Stato SCADUTO — versione tecnica]] | Stessa analisi con riferimenti puntuali a SRS, servizi, tabelle e ADR |
+| [[wiki/analyses/analysis-2026-08-05-stato-scaduto-comunicazione-sia\|Stato SCADUTO — versione tecnica]] | Stessa analisi con riferimenti puntuali a servizi, tabelle e ADR |
 | [[wiki/concepts/batch-processes\|Processi Batch]] | Come funziona la procedura notturna che produce lo stato SCADUTO |
 | [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]] | Tutti gli stati possibili di un consenso e i passaggi fra l'uno e l'altro |
 | [[wiki/analyses/analysis-2026-05-27-punti-aperti-spiegati\|Punti Aperti — Spiegati in Modo Semplice]] | Gli altri punti ancora da chiudere con CSI, stesso registro |

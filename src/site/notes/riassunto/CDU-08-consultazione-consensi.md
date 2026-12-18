@@ -4,7 +4,7 @@
 
 # CDU-08 — Consultazione dei consensi di un assistito
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.8 (rinvia a §6.2 CDU-02), §6.3 ALG01, §7.4; riscontro CSI 25/09/2026 (DEV-01); logica stati CSI 23/11/2026.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: riscontro CSI 25/09/2026 (DEV-01); logica stati CSI 23/11/2026.
 
 ## Cosa fa
 
@@ -38,7 +38,7 @@ Azioni per riga, abilitate in base allo stato:
 |---|---|
 | non espresso / ANN | Rilascia (CDU-09); per ANN anche Modifica (CDU-10, resta separato, 27/11) |
 | ATT (SI o NO) | **Cambia valore** (CDU-11), Scarica informativa (CDU-06) |
-| ~~endpoint in allineamento (`IN_CORSO`) o in manutenzione (`IN_MANUTENZIONE`, stato dell'endpoint, §7.4)~~ fuori V1.0 (27/11) | ~~rilascio, modifica e cambio valore disabilitati, con messaggio di indisponibilità~~; consultazione e PDF sempre disponibili |
+| ~~endpoint in allineamento (`IN_CORSO`) o in manutenzione (`IN_MANUTENZIONE`, stato dell'endpoint)~~ fuori V1.0 (27/11) | ~~rilascio, modifica e cambio valore disabilitati, con messaggio di indisponibilità~~; consultazione e PDF sempre disponibili |
 
 Variante: nessun consenso espresso → messaggio informativo e invito al rilascio.
 
@@ -57,7 +57,7 @@ Due comportamenti AS-IS da **non** replicare così come sono:
   - il record corrente in `cons_t_consenso` (`data_fine IS NULL`) oppure "non espresso" (nessun record oppure stato ANN);
   - `tipo_stato`, `valore_consenso`, `data_acquisizione`, `d_informativa_id` + descrizione;
   - lo stato dell'endpoint dell'azienda (`stato_allineamento`, manutenzione). Per la manutenzione il BE usa `aziendaInManutenzione` e `statoEndpoint`, aggiunti anche al servizio legacy `informativa/find` da cui il FE costruisce la lista (righe da concordare tra BE e FE, 02/11/2026). ⛔ Allineamento e manutenzione fuori V1.0 dal 27/11.
-- Le **azioni** le ricava il FE solo dallo stato del consenso (~~flag `online` e stato dell'endpoint~~: il flag non blocca l'operatore dal 22/10 né il cittadino dal 15/12, la manutenzione è fuori V1.0; dev BE, 18/12/2026): un calcolo lato BE non è requisito di SRS né wiki (BE-20, 22/10/2026). Non va confuso con `valori_ammessi`, che è requisito (ADR-023).
+- Le **azioni** le ricava il FE solo dallo stato del consenso (~~flag `online` e stato dell'endpoint~~: il flag non blocca l'operatore dal 22/10 né il cittadino dal 15/12, la manutenzione è fuori V1.0; dev BE, 18/12/2026): un calcolo lato BE non è requisito (BE-20, 22/10/2026). Non va confuso con `valori_ammessi`, che è requisito (ADR-023).
 - Elenco ASR: da `cons_d_asr` e `cons_r_sotto_tipo_cons_asr_endpoint` / `cons_r_asr_endpoint`, escludendo le aziende senza endpoint validi: azienda mostrata solo se ha almeno un endpoint attivo (BE-16, confermata da CSI il 10/12/2026, DEV-01).
 - Audit della consultazione in `csi_log_audit` (operazione su dati sanitari dell'assistito).
 
@@ -74,4 +74,4 @@ CDU-07; dati configurati da CDU-12/13/14 (sotto-tipi, informative, enti, endpoin
 
 - ~~Regola esatta di esclusione delle "aziende con endpoint dismessi": basta un endpoint dismesso o devono esserlo tutti? Vale solo per l'elenco o anche per la raccolta?~~ **Chiuso 10/12/2026 (DEV-01, risposta CSI):** nella raccolta l'azienda si propone solo con almeno un endpoint attivo. Il controllo è solo negli elenchi: il salvataggio non verifica gli endpoint, come nel vecchio sistema, così un consenso già espresso resta variabile e revocabile anche se l'azienda perde gli endpoint (decisione Exprivia 14/12/2026). La regola non vale per la configurazione da back office (CDU-12, CDU-13).
 - ~~`modifyToRevoked` AS-IS senza risposta CSI: chiedere di nuovo o chiudere con decisione interna.~~ **Chiuso 27/10/2026 (decisione interna):** non si riporta, i nuovi servizi creano il NO in un passo.
-- ~~Comportamento per l'operatore dei consensi con `online = false`~~ **Chiuso 22/10/2026 (BE-18):** l'operatore può rilasciarli e modificarli; ~~il flag limita solo il canale cittadino (SRS §8.4.5).~~ in V1.0 il flag non limita nemmeno il canale cittadino (15/12/2026).
+- ~~Comportamento per l'operatore dei consensi con `online = false`~~ **Chiuso 22/10/2026 (BE-18):** l'operatore può rilasciarli e modificarli; ~~il flag limita solo il canale cittadino.~~ in V1.0 il flag non limita nemmeno il canale cittadino (15/12/2026).

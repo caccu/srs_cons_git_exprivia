@@ -5,6 +5,8 @@
 
 # Valutazione Qualità SRS — Progetto Consensi
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 **Oggetto valutato:** CONSPREF-SRS-V1.0 (bozza v2) + appunti + pianificazione + Q&A CSI
 **Data valutazione:** 2026-05-05
 **Metodo:** analisi incrociata di tutti i documenti disponibili

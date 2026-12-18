@@ -9,7 +9,7 @@
 
 **Fonte:** `raw/Consensi-mockup-cdu_v1.pdf`, «Proposte di schermate — Gestione consensi», revisione 11 del 22/10/2026, prodotto dallo sviluppatore FE dopo il [[wiki/sources/2026-10-22-mockup-fe-cdu\|riscontro sulla rev. 10]]. 32 pagine: indice, 30 schermate (CDU-06, 08-14) e una pagina finale «Note funzionali e punti da confermare». CDU-14 riferita all'OpenAPI 0.2-DRAFT.
 
-**Verifica:** Exprivia, 22/10/2026, contro SRS `revised_v10` rev. 1.18, ADR e wiki. Tutti i 17 punti della rev. 10 risultano recepiti; restano rifiniture minori e tre azioni fuori dal mockup (BE, SRS).
+**Verifica:** Exprivia, 22/10/2026, contro ADR e wiki. Tutti i 17 punti della rev. 10 risultano recepiti; restano rifiniture minori e tre azioni fuori dal mockup (BE e modello dati).
 
 | Pagine | CDU | Schermate |
 |---|---|---|
@@ -40,7 +40,7 @@
 | R-01 | ✅ «Associa azienda» rimosso dall'informativa pubblicata; vincolo prima della decorrenza da concordare con il BE | pag. 21-22 |
 | R-02 | ✅ «punto di servizio assistito» | pag. 20 |
 | R-03 | ✅ Senza PDF icone nascoste e «PDF non disponibile» | pag. 2, 4 |
-| R-04 | ✅ nel mockup: e-mail facoltativa (`notificaEmail` dell'OpenAPI 0.2-DRAFT). Resta l'azione su SRS e modello dati (A-02) | pag. 26-27 |
+| R-04 | ✅ nel mockup: e-mail facoltativa (`notificaEmail` dell'OpenAPI 0.2-DRAFT). Resta l'azione sul modello dati (A-02) | pag. 26-27 |
 | R-05 | ✅ come proposta: API di aggiornamento ente mancante (A-01) | pag. 25, 31 |
 | R-06 | ✅ disattivazione consentita anche in allineamento, in attesa di DEV-12 | pag. 30 |
 | R-07 | ✅ FSE come Nazionale, ASL Città di Torino = 001 ovunque, ATTIVO maiuscolo. Nuove incoerenze nei dati demo in N-06 | — |
@@ -62,7 +62,7 @@
 | # | Azione | Chi |
 |---|---|---|
 | A-01 | API di aggiornamento ente (CDU-14 §6.14 passo 3) assente dall'OpenAPI 0.2-DRAFT: definire campi modificabili (codice in sola lettura) | BE |
-| A-02 | E-mail di avviso dell'endpoint (`notificaEmail`, canale email PULL-02): aggiungerla alla maschera SRS §6.14 e decidere la colonna nel modello dati. L'OpenAPI 0.2-DRAFT non è nel repository: verificare il campo nel contratto | Exprivia (SRS) + BE |
-| A-03 | Residuo SRS §6.12: la tabella della maschera CDU-12 elenca ancora i campi «Online» e «Annulla consensi» e la variante «Modifica tipo consenso» cita «Flag (Online, Annulla)». Con GOV-02 i flag sono solo in CDU-13 (`cons_d_informativa`), come già nel mockup | ✅ Chiuso: SRS rev. 1.19 (22/10/2026) |
+| A-02 | E-mail di avviso dell'endpoint (`notificaEmail`, canale email PULL-02): aggiungerla alla maschera endpoint di CDU-14 e decidere la colonna nel modello dati. L'OpenAPI 0.2-DRAFT non è nel repository: verificare il campo nel contratto | Exprivia + BE |
+| A-03 | Residuo: la tabella della maschera CDU-12 elencava ancora i campi «Online» e «Annulla consensi» e la variante «Modifica tipo consenso» cita «Flag (Online, Annulla)». Con GOV-02 i flag sono solo in CDU-13 (`cons_d_informativa`), come già nel mockup | ✅ Chiuso (22/10/2026) |
 
 **Aperti con CSI:** DEV-01 (visibilità aziende ed enti associabili) e DEV-12 (disattivazione durante l'allineamento), invariati ([[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).

@@ -5,6 +5,8 @@
 
 # Stato SCADUTO — come funziona oggi e cosa manca per i SIA/ASR
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 > 🆕 **Aggiornamento 23/11/2026 — logica di stati indicata da CSI.** La [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|logica CSI V01]] riporta SCA al significato AS-IS (record superato da una variazione) e toglie lo SCADUTO aperto di BATCH-02: al cambio di informativa i consensi passano automaticamente ad ANN con valore NE, notificato alle aziende. Con questa logica il problema descritto qui (SCADUTO vigente letto come storico dai SIA) non si pone più; resta il tema del valore NE nelle notifiche SRV-03. La [[wiki/sources/2026-11-23-risposte-csi-domande-funzionali\|risposta scritta CSI]] (2.1) respinge la regola «ANNULLATO come NO» del 02/11. Dettagli da chiarire in ST-18 ([[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
 
 > 🆕 **Aggiornamento 02/11/2026 — call dedicata non più necessaria.** Nella [[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI del 28/10/2026]] CSI ha risposto a voce: verso le aziende si comunicano solo SÌ/NO, nessuno stato nuovo; il consenso permanente non diventa mai SCADUTO né ANNULLATO. Resta da ottenere la conferma scritta e la regola per «annullato» (domanda BAT-03 nel [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]). Le opzioni di canale asincrono sotto restano come analisi storica.

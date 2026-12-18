@@ -6,7 +6,7 @@
 
 Questi componenti vanno costruiti una volta sola e riusati. Quasi tutti i CDU operativi passano da qui.
 
-Riferimenti: SRS v10 §2.3, §3, §4, §5, §6.4 (algoritmo canonico), §8; ADR-004, 005, 007, 008, 014, 015, 018, 021, 023.
+Riferimenti: ADR-004, 005, 007, 008, 014, 015, 018, 021, 023.
 
 ---
 
@@ -44,7 +44,7 @@ Regole pratiche:
 - `cons_t_client_ente` **non** si implementa in V1.0.
 
 **Aziende federate (canale AS-IS)**
-- Il servizio SOAP in ingresso `/services/ConsprefService` resta **a contratto invariato** (documento CPROL v02c, maggio 2019; l'SRS cita la v03). Namespace: nel documento `http://conspref.csi.it`, nella wiki finora `http://consprefbe.csi.it/`: fa fede il WSDL reale. Va sbloccato nella configurazione di sicurezza del nuovo backend con autenticazione equivalente all'AS-IS: secondo il documento WS-Security X509 Sign and Encrypt con timestamp, un certificato per sistema ASR associato nel DB, certificato vecchio e nuovo accettati insieme durante il rinnovo (verificato sul sorgente dal team di sviluppo il 06/11/2026: firma XML e timestamp con keystore `TrustedCAKeyStore.jks`, ma **nessun legame tra certificato e azienda**, al contrario di quanto dice il documento; conflitto in ADR-027, ST-11).
+- Il servizio SOAP in ingresso `/services/ConsprefService` resta **a contratto invariato** (documento CPROL v02c, maggio 2019; la v03 citata nei documenti di progetto non l'abbiamo). Namespace: nel documento `http://conspref.csi.it`, nella wiki finora `http://consprefbe.csi.it/`: fa fede il WSDL reale. Va sbloccato nella configurazione di sicurezza del nuovo backend con autenticazione equivalente all'AS-IS: secondo il documento WS-Security X509 Sign and Encrypt con timestamp, un certificato per sistema ASR associato nel DB, certificato vecchio e nuovo accettati insieme durante il rinnovo (verificato sul sorgente dal team di sviluppo il 06/11/2026: firma XML e timestamp con keystore `TrustedCAKeyStore.jks`, ma **nessun legame tra certificato e azienda**, al contrario di quanto dice il documento; conflitto in ADR-027, ST-11).
 - Le aziende già federate restano su questo canale. In V1.0 non c'è un REST per le aziende (proposta A+D). ~~Il REST in mutual TLS si affianca.~~
 
 ## 3. Ciclo di vita del consenso (logica TO-BE indicata da CSI, 23/11/2026)
@@ -75,7 +75,7 @@ Deciso il 30/11/2026 (decisioni Exprivia sulle domande del dev BE; logica comple
 - verso le aziende: da sì a no la revoca SRV-04, come nel vecchio sistema; primo no e da no a sì l'acquisizione SRV-03;
 - consenso annullato ed espresso di nuovo: il record ANN/NE riceve la data di fine e nasce il nuovo ATT; le query sugli annullati in vigore filtrano anche su data di fine vuota.
 
-## 4. Motore di storicizzazione (algoritmo canonico, SRS §6.4 ALG02, ADR-015)
+## 4. Motore di storicizzazione (algoritmo canonico ALG02, ADR-015)
 
 Un consenso **non si sovrascrive mai**. Ogni modifica, in **un'unica transazione**:
 
@@ -88,7 +88,7 @@ Un consenso **non si sovrascrive mai**. Ogni modifica, in **un'unica transazione
 
 Il rilascio di un consenso nuovo (CDU-09) fa solo i passi 4, 5, 6. Con la logica CSI il record chiuso al passo 2 prende lo stato SCA e tiene il suo valore (come la S chiusa di oggi). Un record ANN chiuso da una nuova espressione resta invece ANN/NE (30/11). BATCH-02 invece non chiude il record: copia il record ATT nello storico e aggiorna lo stesso record ad ANN/NE (schema CSI, 27/11; eccezione ad ADR-015).
 
-Coerenza obbligatoria (§8.4.10): `cons_t_consenso.sotto_tipo_consenso` (NOT NULL) deve coincidere con `cons_d_informativa.sotto_tipo_consenso` dell'informativa referenziata. Va garantita nel codice.
+Coerenza obbligatoria: `cons_t_consenso.sotto_tipo_consenso` (NOT NULL) deve coincidere con `cons_d_informativa.sotto_tipo_consenso` dell'informativa referenziata. Va garantita nel codice.
 
 **Consenso regionale**: il valore si salva N volte, una per ogni ASR collegata al consenso, tutte con lo stesso valore. Il legame consenso-azienda è salvato a parte, anche per le aziende senza endpoint (modifica al DB da segnalare a CSI, 14/12/2026). Un'azienda che perde tutti gli endpoint resta collegata: riceve i record, ma nessuna notifica. Senza aziende collegate il salvataggio è rifiutato con errore (BE-05). Un'azienda collegata dopo l'espressione non ha record (mai espresso); alla prima variazione o revoca il salvataggio scrive il record anche per lei, come prima espressione notificata con SRV-03 (04/12/2026). Vale per tutti i canali: operatore, cittadino e sistemi aziendali (03/12/2026); contratti SOAP invariati, il cittadino vede un solo consenso regionale. I consensi regionali AS-IS migrati in un solo record sull'ASR 999 li adegua CSI al nuovo modello (DEV-07, 02/12/2026); la 999 resta come ente regionale «Regione Piemonte». **Consenso aziendale**: un record per coppia consenso/azienda, ogni azienda con la propria informativa.
 
@@ -100,7 +100,7 @@ Il frontend non li invia mai:
 |---|---|---|---|
 | `fonte_id` | fonte Punto Assistito censita in `cons_d_fonte` (`PASS` etichetta logica; `WA_PASS`, già usato (BE-01 chiuso il 24/11); nel contratto SOAP, documento CPROL v02c: `PASS` / `WA_PASS`) | fonte cittadino AS-IS (`CITT`) | invariato dal record originale |
 | `login_operazione` | CF operatore da sessione PUA | CF cittadino | `BATCH-02` / `BATCH_SCADENZA_INF` |
-| `ruoloop_id` | vuoto, come nel vecchio sistema che non lo ha mai scritto (decisione 24/11/2026; l'SRS chiede i dati dell'operatore, da correggere) | NULL | — |
+| `ruoloop_id` | vuoto, come nel vecchio sistema che non lo ha mai scritto (decisione 24/11/2026) | NULL | — |
 | `cf_delegato` | NULL | CF del delegato se in sessione di delega (ricevuto in input) | copiato |
 
 ## 6. Audit e tracciatura

@@ -14,7 +14,7 @@ Secondo il dev, le slide su CDU-17, manutenzione, CDU-12 e modifiche al database
 - **CDU-01a (slide 9 e 47):** non è più da sviluppare. Dal 18/11 il backend verifica il token del PUA con l'IP della postazione, confronta il codice fiscale, legge i due profili e apre la sessione. Dal 24/11 il login restituisce anche nome e cognome dell'operatore, quindi copre il «chi sono». Da CSI mancano i codici dei profili, le credenziali e gli utenti di prova. Il PUA reindirizza alla webapp, che poi chiama il BFF (non direttamente al BFF).
 - **CDU-07 (slide 11 e 40):** la ricerca usa solo `FindProfiliAnagrafici`, come il vecchio back office. `getProfiloSanitario` non è usato e l'«ASR di appartenenza» non viene restituita, né oggi né nel vecchio sistema. **Decisione 24/11/2026:** si toglie, come nel vecchio back office.
 - **CDU-06 (slide 15 e 47):** il 404 non c'è più. Le informative migrate si scaricano dall'indirizzo salvato in `pdf_informativa`; le nuove stanno su file system.
-- **CDU-09 (slide 17):** `ruoloop_id` resta vuoto, come nel vecchio sistema, che non lo ha mai scritto (in test è vuoto su tutti i consensi). L'SRS chiede di valorizzarlo con i dati dell'operatore; il Configuratore restituisce il ruolo scelto sul PUA come codice testuale (es. `OAM`). **Decisione 24/11/2026:** resta vuoto come nell'AS-IS; l'SRS va corretto.
+- **CDU-09 (slide 17):** `ruoloop_id` resta vuoto, come nel vecchio sistema, che non lo ha mai scritto (in test è vuoto su tutti i consensi). Il disegno iniziale chiedeva di valorizzarlo con i dati dell'operatore; il Configuratore restituisce il ruolo scelto sul PUA come codice testuale (es. `OAM`). **Decisione 24/11/2026:** resta vuoto come nell'AS-IS.
 - **CDU-14 (slide 29, 43 e glossario):** A-01 e A-02 sono fatti dal 12/11. Dell'ente si modificano descrizione e data di fine; l'e-mail dell'endpoint si può cancellare.
 - **CDU-15/16 (slide 32):** anche il 401 è nel formato standard degli errori (RFC 7807).
 - **BATCH-01 (slide 36, 47 e glossario):** i ritentativi ci sono già: tre, uno per giro, poi errore permanente; un sistema che non risponde viene saltato fino al giro dopo. È la proposta EXP-06, resta solo la conferma di CSI. Da togliere la frase «nessun ritentativo automatico».
@@ -26,10 +26,10 @@ Secondo il dev, le slide su CDU-17, manutenzione, CDU-12 e modifiche al database
   - la fonte del Punto Assistito è `WA_PASS` ed è già usata: BE-01 si può chiudere.
 - **Swagger (ST-01, PULL-09):** lo swagger generato dal codice c'è già e comprende snapshot e manutenzione; il dev lo esporta aggiornato e lo manda.
 
-## Novità del 24/11/2026 (utili per SRS e wiki)
+## Novità del 24/11/2026 (utili per la wiki)
 
 - Date di audit e tracciature scritte in ora italiana, come nel vecchio sistema (prima risultavano un'ora indietro).
-- CDU-15 controlla prima i parametri: codice fiscale malformato o codice consenso inesistente danno 400, prima del controllo sull'ente (403) e della ricerca (404), come dice SRS §6.15.
+- CDU-15 controlla prima i parametri: codice fiscale malformato o codice consenso inesistente danno 400, prima del controllo sull'ente (403) e della ricerca (404).
 - Richiesta rifiutata (dalle aziende via SOAP o dal back office): l'audit della chiamata e la traccia della verifica su AURA restano salvati, come nel vecchio sistema (prima si perdevano).
 - PDF di un'informativa caricabile fino a 10 MB (prima 1 MB); oltre il limite, errore nel formato standard. Coerente con la proposta DEV-11.
 - I due batch sono spenti per default: negli ambienti di deploy vanno accesi con la loro variabile.
@@ -38,4 +38,3 @@ Secondo il dev, le slide su CDU-17, manutenzione, CDU-12 e modifiche al database
 
 - Tracker [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|analysis-2026-05-14-punti-aperti-csi]]: ST-01, PULL-09, BE-01, ST-06, EXP-06, BE-24, INT-09, ID-02, ST-16, token UNP.
 - [[wiki/concepts/sistemi-esterni-integrati\|sistemi-esterni-integrati]] e [[wiki/entities/notificatore-unp\|notificatore-unp]]: AURA solo `FindProfiliAnagrafici`; token UNP di test.
-- SRS da allineare (§6.7 AURA e ASR di appartenenza, `ruoloop_id` in CDU-09/10/11), nell'allineamento dedicato.

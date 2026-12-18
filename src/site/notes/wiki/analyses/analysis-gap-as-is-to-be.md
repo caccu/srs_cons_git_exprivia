@@ -1,14 +1,14 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/analyses/analysis-gap-as-is-to-be/","title":"Analisi Gap AS-IS → TO-BE — Gestione Consensi","tags":["gap-analysis","as-is","to-be","migrazione","delta","dismissione"],"dg-note-properties":{"title":"Analisi Gap AS-IS → TO-BE — Gestione Consensi","aliases":["Analisi Gap AS-IS → TO-BE — Gestione Consensi"],"type":"analysis","tags":["gap-analysis","as-is","to-be","migrazione","delta","dismissione"],"created":"2026-05-05","updated":"2026-09-29","sources":["2019-02-01-sfu-gestione-consensi-v1-7","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2019-04-08-dizionario-dati-as-is","2019-06-01-webservice-consenso-regionale-v03","2026-03-02-conspref-srs-v1-revised","2023-09-01-conspref-srs-01-v03"],"related":["[[Gestione Consensi - Applicativo]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]","[[batch-processes|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[Sistemi Esterni Integrati]]","[[2019-04-08-dizionario-dati-as-is|Modello Dizionario Dati AS-IS (2019)]]","[[2026-03-02-conspref-srs-v1-revised|CONSPREF-SRS-V1.0 revised bozza v2]]","[[2019-02-01-sfu-gestione-consensi-v1-7|Studio Funzionale Gestione Consensi SoL V1.7 (AS-IS 2019)]]","[[alternativa-batch-03-pull|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[composizione-dinamica-form-consenso|Composizione Dinamica Form Consenso — Single Source of Truth]]","[[analysis-2026-05-14-risposte-mf-srs-v3]]"]}}
+{"dg-publish":true,"permalink":"/wiki/analyses/analysis-gap-as-is-to-be/","title":"Analisi Gap AS-IS → TO-BE — Gestione Consensi","tags":["gap-analysis","as-is","to-be","migrazione","delta","dismissione"],"dg-note-properties":{"title":"Analisi Gap AS-IS → TO-BE — Gestione Consensi","aliases":["Analisi Gap AS-IS → TO-BE — Gestione Consensi"],"type":"analysis","tags":["gap-analysis","as-is","to-be","migrazione","delta","dismissione"],"created":"2026-05-05","updated":"2026-09-29","sources":["2019-02-01-sfu-gestione-consensi-v1-7","2019-03-20-acc-del-cdu-01-servizi-acquisizione","2019-04-08-dizionario-dati-as-is","2019-06-01-webservice-consenso-regionale-v03","2026-03-02-conspref-srs-v1-revised","2023-09-01-conspref-srs-01-v03"],"related":["[[Gestione Consensi - Applicativo]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]","[[batch-processes|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[Sistemi Esterni Integrati]]","[[2019-04-08-dizionario-dati-as-is|Modello Dizionario Dati AS-IS (2019)]]","[[2019-02-01-sfu-gestione-consensi-v1-7|Studio Funzionale Gestione Consensi SoL V1.7 (AS-IS 2019)]]","[[alternativa-batch-03-pull|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[composizione-dinamica-form-consenso|Composizione Dinamica Form Consenso — Single Source of Truth]]","[[analysis-2026-05-14-risposte-mf-srs-v3]]"]}}
 ---
 
 
 # Analisi Gap AS-IS → TO-BE — Gestione Consensi
 
-**Scopo:** Identificare cosa cambia, cosa rimane invariato e cosa viene dismesso tra sistema AS-IS (2019) e TO-BE (SRS 2026). Input per sprint planning e gestione rischi integrazione.
+**Scopo:** Identificare cosa cambia, cosa rimane invariato e cosa viene dismesso tra sistema AS-IS (2019) e TO-BE (2026). Input per sprint planning e gestione rischi integrazione.
 
 **Fonti AS-IS:** [[wiki/sources/2019-02-01-sfu-gestione-consensi-v1-7\|Studio Funzionale Gestione Consensi SoL V1.7 (AS-IS 2019)]], [[wiki/sources/2019-03-20-acc-del-cdu-01-servizi-acquisizione\|ACC-DEL-CDU-01 Servizi Acquisizione Consensi (AS-IS)]], [[wiki/sources/2019-04-08-dizionario-dati-as-is\|Modello Dizionario Dati AS-IS (2019)]], [[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)]]
-**Fonti TO-BE:** [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]], [[wiki/sources/2023-09-01-conspref-srs-01-v03\|CONSPREF-SRS-01-V03 Requisiti Gestione Consensi]]
+**Fonti TO-BE:** pagine della wiki, [[wiki/sources/2023-09-01-conspref-srs-01-v03\|CONSPREF-SRS-01-V03 Requisiti Gestione Consensi]]
 
 > 🔴 **Perimetro progetto (call CSI 06/08/2026, [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]] — precisato 22/09/2026):** questo progetto sviluppa **un solo frontend, la Webapp Operatore**. ⚠️ L'esclusione è **solo frontend**: il backend è unico, serve anche la Webapp Cittadino esistente e resta interamente in perimetro, con vincolo di compatibilità a iso-funzionalità. Righe/CDU marcati ❌ OUT sotto restano come analisi storica del gap, ma non sono deliverable di questo progetto.
 
@@ -34,7 +34,7 @@
 | Canali acquisizione consenso     | webapp + operatore            | webapp + operatore (invariato — LIS **non** è un terzo canale, ADR-020 06/08/2026); solo webapp Operatore in scope di sviluppo (ADR-021 06/08/2026) | Nessun nuovo canale — LIS è integrazione BE esistente da migrare               |
 | Form rendering Citt vs Operatore | Non vincolato                 | Form Renderer unico SSoT (MF57R56) — in questo progetto usato **solo da Operatore** (ADR-021)                                                  | Nuovo vincolo architetturale — applicabilità pratica ridotta a Operatore        |
 | Storicizzazione consensi         | `cons_s_consenso` non usata   | Usata attivamente                                                                                                                              | Attivazione feature esistente                                                   |
-| Infrastruttura                   | Legacy                        | **IaaS Nivola** (DEV/TEST/PROD) — provisioning CSI (verbale 11/06/2026; SRS §3.5 ECaaS/Kubernetes superato)                                  | Migrazione cloud                                                                |
+| Infrastruttura                   | Legacy                        | **IaaS Nivola** (DEV/TEST/PROD) — provisioning CSI (verbale 11/06/2026; ECaaS/Kubernetes superato)                                  | Migrazione cloud                                                                |
 
 ---
 
@@ -81,12 +81,12 @@ Rispetto alle 12 entità AS-IS documentate in [[wiki/sources/2019-04-08-dizionar
 
 **Colonne nuove su tabelle AS-IS** (confermato 24/09/2026: il DB AS-IS è già migrato e le colonne mancano — vanno aggiunte con migrazione negli sviluppi TO-BE):
 
-| Tabella AS-IS | Colonna nuova | Riferimento SRS | Serve a |
-|---|---|---|---|
-| `cons_d_asr` | `tipo_ente` (NAZIONALE / REGIONALE / AZIENDALE) | §8.4.6 | CDU-12 — filtro enti per tipo consenso; CDU-14 — ✅ adottata con decisione interna di progetto (24/09/2026) per chiudere il CDU-12 |
-| `cons_d_informativa` | `online`, `annulla_consensi` | §8.3.5, §8.4.5 | CDU-12/13, BATCH-02 (SCADUTO vs ANNULLATO) — collocazione approvata da CSI con la deroga GOV-02 (20/07/2026) |
+| Tabella AS-IS | Colonna nuova | Serve a |
+|---|---|---|
+| `cons_d_asr` | `tipo_ente` (NAZIONALE / REGIONALE / AZIENDALE) | CDU-12 — filtro enti per tipo consenso; CDU-14 — ✅ adottata con decisione interna di progetto (24/09/2026) per chiudere il CDU-12 |
+| `cons_d_informativa` | `online`, `annulla_consensi` | CDU-12/13, BATCH-02 (SCADUTO vs ANNULLATO) — collocazione approvata da CSI con la deroga GOV-02 (20/07/2026) |
 
-> ⚠️ **Conflict:** l'SRS v7 §8.3.5 motiva la deroga GOV-02 dicendo che `online`/`annulla_consensi` *«rimangono»* in `cons_d_informativa` *«per retrocompatibilità con il codice AS-IS che li legge direttamente»*. Sul DB AS-IS migrato le colonne **non esistono**, e il DTO `Informativa` della [[wiki/sources/2026-09-22-ricognizione-endpoint-as-is\|ricognizione AS-IS]] non le espone. La collocazione approvata resta valida; la motivazione va corretta nell'SRS (colonne nuove, non preesistenti). ✅ **Corretto in SRS v8 (rev. 1.7, 24/09/2026)** — §8.3.5, §8.4.5, §8.4.6, §8.3.8, CDU-12.
+> ✅ **Chiarito (24/09/2026):** sul DB AS-IS migrato `online`/`annulla_consensi` **non esistono**, e il DTO `Informativa` della [[wiki/sources/2026-09-22-ricognizione-endpoint-as-is\|ricognizione AS-IS]] non le espone: sono colonne nuove, non preesistenti. La collocazione approvata con la deroga GOV-02 resta valida.
 
 ---
 

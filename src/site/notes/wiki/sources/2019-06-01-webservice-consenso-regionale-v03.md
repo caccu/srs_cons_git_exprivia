@@ -1,11 +1,11 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/sources/2019-06-01-webservice-consenso-regionale-v03/","title":"Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)","tags":["soap","wsdl","webservice","as-is","interoperabilita","batch-01","asr"],"dg-note-properties":{"title":"Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)","aliases":["Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)"],"type":"source","tags":["soap","wsdl","webservice","as-is","interoperabilita","batch-01","asr"],"created":"2026-05-05","updated":"2026-05-05","sources":[],"related":["[[Gestione Consensi - Applicativo]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]","[[2026-03-02-conspref-srs-v1-revised|CONSPREF-SRS-V1.0 revised bozza v2]]","[[2019-03-20-acc-del-cdu-01-servizi-acquisizione|ACC-DEL-CDU-01 Servizi Acquisizione Consensi (AS-IS)]]"]}}
+{"dg-publish":true,"permalink":"/wiki/sources/2019-06-01-webservice-consenso-regionale-v03/","title":"Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)","tags":["soap","wsdl","webservice","as-is","interoperabilita","batch-01","asr"],"dg-note-properties":{"title":"Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)","aliases":["Specifica WebService ConsensoRegionaleAziendale v03 (AS-IS)"],"type":"source","tags":["soap","wsdl","webservice","as-is","interoperabilita","batch-01","asr"],"created":"2026-05-05","updated":"2026-05-05","sources":[],"related":["[[Gestione Consensi - Applicativo]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]","[[2019-03-20-acc-del-cdu-01-servizi-acquisizione|ACC-DEL-CDU-01 Servizi Acquisizione Consensi (AS-IS)]]"]}}
 ---
 
 
 # Specifica WebService ConsensoRegionaleAziendale v03
 
-> 🆕 **06/11/2026:** questa pagina è stata scritta da come l'SRS cita la v03, che non abbiamo. Il documento vero ricevuto da CSI è la **v02c**: [[wiki/sources/2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c\|2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c]]. Rispetto alla v02c questa pagina ha questi errori:
+> 🆕 **06/11/2026:** questa pagina è stata ricostruita dalle citazioni della v03 nei documenti di progetto; la v03 non l'abbiamo. Il documento vero ricevuto da CSI è la **v02c**: [[wiki/sources/2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c\|2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c]]. Rispetto alla v02c questa pagina ha questi errori:
 > - **sicurezza invertita**: WS-Security X509 vale per i servizi esposti da CSI (SRV-01/02), il mutual TLS con un solo certificato per le chiamate verso le ASR (SRV-03/04);
 > - `valoreConsenso` ammette anche `NE`;
 > - tipi fonte anche `LIS` e `RIS`;
@@ -101,13 +101,13 @@
 
 ---
 
-## ⚠️ Conflitto/Ambiguità con SRS TO-BE
+## ⚠️ Conflitto/Ambiguità con il disegno TO-BE iniziale
 
-**Problema:** L'SRS (§7.1 BATCH-01) dice che il payload deve usare "l'operazione Acquisizione" e lista i campi: `codFiscale, codAsr, codConsenso, valConsenso, dataAcquisizione, codOperatore, fonte`.
+**Problema:** il disegno iniziale di BATCH-01 diceva che il payload deve usare "l'operazione Acquisizione" e lista i campi: `codFiscale, codAsr, codConsenso, valConsenso, dataAcquisizione, codOperatore, fonte`.
 
-**Analisi:** BATCH-01 è una notifica **uscente** da Regionale verso ASR → deve usare **SRV-03 NotificaAcquisizioneConsenso** (non SRV-01 AcquisizioneConsenso che è inbound). I campi dell'SRS corrispondono, ma il nome dell'operazione nell'SRS è potenzialmente fuorviante. Il team deve verificare con CSI se BATCH-01 usa SRV-03 o un'altra operazione.
+**Analisi:** BATCH-01 è una notifica **uscente** da Regionale verso ASR → deve usare **SRV-03 NotificaAcquisizioneConsenso** (non SRV-01 AcquisizioneConsenso che è inbound). I campi corrispondono, ma il nome dell'operazione era fuorviante. Il team deve verificare con CSI se BATCH-01 usa SRV-03 o un'altra operazione.
 
-> ⚠️ **Conflict:** L'SRS §7.1 nomina "operazione Acquisizione" per BATCH-01, ma la WebService spec ha SRV-03 (NotificaAcquisizioneConsenso) come servizio uscente verso ASR. Verificare il WSDL corretto con CSI prima dell'implementazione.
+> ⚠️ **Conflict:** il disegno iniziale nominava "operazione Acquisizione" per BATCH-01, ma la WebService spec ha SRV-03 (NotificaAcquisizioneConsenso) come servizio uscente verso ASR. Verificare il WSDL corretto con CSI prima dell'implementazione.
 
 ---
 

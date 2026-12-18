@@ -1,13 +1,13 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/composizione-dinamica-form-consenso/","title":"Composizione Dinamica Form Consenso — Single Source of Truth","tags":["ui","form","dinamico","cdu-02","cdu-03","cdu-04","cdu-09","cdu-10","cdu-11","ssot","form-renderer","mf57","mf26","mf30"],"dg-note-properties":{"title":"Composizione Dinamica Form Consenso — Single Source of Truth","aliases":["Composizione Dinamica Form Consenso — Single Source of Truth"],"type":"concept","tags":["ui","form","dinamico","cdu-02","cdu-03","cdu-04","cdu-09","cdu-10","cdu-11","ssot","form-renderer","mf57","mf26","mf30"],"created":"2026-05-14","updated":"2026-12-02","sources":["2026-03-02-conspref-srs-v1-revised","2026-10-22-mockup-fe-cdu","2026-11-23-risposte-csi-domande-funzionali"],"related":["[[Gestione Consensi - Applicativo]]","[[2026-10-22-mockup-fe-cdu|Mockup FE Webapp Operatore (rev. 10)]]","[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Sistemi Esterni Integrati]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/composizione-dinamica-form-consenso/","title":"Composizione Dinamica Form Consenso — Single Source of Truth","tags":["ui","form","dinamico","cdu-02","cdu-03","cdu-04","cdu-09","cdu-10","cdu-11","ssot","form-renderer","mf57","mf26","mf30"],"dg-note-properties":{"title":"Composizione Dinamica Form Consenso — Single Source of Truth","aliases":["Composizione Dinamica Form Consenso — Single Source of Truth"],"type":"concept","tags":["ui","form","dinamico","cdu-02","cdu-03","cdu-04","cdu-09","cdu-10","cdu-11","ssot","form-renderer","mf57","mf26","mf30"],"created":"2026-05-14","updated":"2026-12-02","sources":["2026-10-22-mockup-fe-cdu","2026-11-23-risposte-csi-domande-funzionali"],"related":["[[Gestione Consensi - Applicativo]]","[[2026-10-22-mockup-fe-cdu|Mockup FE Webapp Operatore (rev. 10)]]","[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Sistemi Esterni Integrati]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]]"]}}
 ---
 
 
 # Composizione Dinamica Form Consenso — Single Source of Truth
 
-**Origine del requisito (verificata nel `raw/`, 28/10/2026):** requisito funzionale **CSI**. Il documento requisiti V03 (`raw/CONSPREF-SRS-01-V03-Requisiti-Gestione-Consensi.md`, righe 81, 126-138, 253, 272-282, 340) chiede un sistema parametrizzabile con maschera composta leggendo il DB e la tabella `Cons_d_parametro` (label e tipo di campo: testo, text area, radio SI/NO, flag). Il commento CSI del 14/04/2026 (Bontempi) sull'SRS bozza v3 lo ribadisce. **CDU toccati:** 09, 10, 11 (maschera), 12 (configurazione parametri), 13 (informativa e accettazione), 06 e 08 (PDF e punto d'ingresso); Cittadino 02/03/04 fuori perimetro. Non è di CSI il solo componente *condiviso* Cittadino/Operatore. Tracker FE-08: ADR di conferma scritto il 29/10/2026 come [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]], confermato da CSI il 23/11/2026 (FE-08 chiuso).
+**Origine del requisito (verificata nel `raw/`, 28/10/2026):** requisito funzionale **CSI**. Il documento requisiti V03 (`raw/CONSPREF-SRS-01-V03-Requisiti-Gestione-Consensi.md`, righe 81, 126-138, 253, 272-282, 340) chiede un sistema parametrizzabile con maschera composta leggendo il DB e la tabella `Cons_d_parametro` (label e tipo di campo: testo, text area, radio SI/NO, flag). Il commento CSI del 14/04/2026 (Bontempi) lo ribadisce. **CDU toccati:** 09, 10, 11 (maschera), 12 (configurazione parametri), 13 (informativa e accettazione), 06 e 08 (PDF e punto d'ingresso); Cittadino 02/03/04 fuori perimetro. Non è di CSI il solo componente *condiviso* Cittadino/Operatore. Tracker FE-08: ADR di conferma scritto il 29/10/2026 come [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]], confermato da CSI il 23/11/2026 (FE-08 chiuso).
 
-**Risposta e collegamenti:** risposte MF a revisione SRS v3 — commenti MB29, MB27, MB34, MB36, MB38, MB40, MB42, MB56 (vedi [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]] tema C e tema F).
+**Risposta e collegamenti:** risposte MF ai commenti CSI — commenti MB29, MB27, MB34, MB36, MB38, MB40, MB42, MB56 (vedi [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] tema C e tema F).
 
 > 🔴 **Perimetro progetto (call CSI 06/08/2026, [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]] — precisato 22/09/2026):** questo progetto sviluppa **un solo frontend, la Webapp Operatore**. Il pattern SSoT sotto descritto nasce per un riuso Cittadino+Operatore; qui il **Form Renderer si costruisce solo per l'Operatore** (§4).
 >
@@ -21,7 +21,7 @@ Pattern architetturale per il rendering delle pagine di consenso lato **Operator
 
 **Single Source of Truth (SSoT):** la stessa logica di rendering della pagina cittadino viene riusata lato operatore. Non sono ammesse divergenze nella struttura dei campi tra interfaccia Cittadino e interfaccia Operatore per lo stesso `sotto_tipo_consenso`.
 
-**Conseguenza implementativa:** motore di rendering **"Form Renderer dinamico"**, in questo progetto usato dalla **sola** Webapp Operatore (vedi [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]). Se la Webapp Cittadino esistente riuserà lo stesso componente non è verifica/garanzia di questo progetto. Da riflettere nel SRS §3.3 Componenti software come componente identificato.
+**Conseguenza implementativa:** motore di rendering **"Form Renderer dinamico"**, in questo progetto usato dalla **sola** Webapp Operatore (vedi [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]). Se la Webapp Cittadino esistente riuserà lo stesso componente non è verifica/garanzia di questo progetto.
 
 ---
 
@@ -80,7 +80,7 @@ Layout dinamico **identico** al lato cittadino. Le sole differenze riguardano i 
 
 | Campo | Lato Cittadino | Lato Operatore |
 |---|---|---|
-| `fonte_id` | derivato da contesto webapp citt. (es. `WA_CITT`) | `WA_PASS` (etichetta SRS `PASS`, BE-01) |
+| `fonte_id` | derivato da contesto webapp citt. (es. `WA_CITT`) | `WA_PASS` (BE-01) |
 | `login_operazione` | CF cittadino autenticato | login operatore PUA |
 | `ruoloop_id` | NULL | vuoto, come nell'AS-IS (decisione 24/11/2026) |
 
@@ -91,14 +91,14 @@ I CDU operatore coinvolti:
 - **CDU-10** Modifica consenso per conto dell'assistito
 - **CDU-11** Cambio valore consenso per conto dell'assistito
 
-Ognuno deve avere paragrafo "Composizione dinamica pagina operatore" che rimanda esplicitamente alle regole §6.2 (CDU-02 cittadino) e §6.4 (CDU-04 cittadino) come unica fonte autorevole.
+Ognuno deve avere paragrafo "Composizione dinamica pagina operatore" che rimanda esplicitamente alle regole di CDU-02 e CDU-04 cittadino come unica fonte autorevole.
 
 ---
 
 ## 5. Implementazione raccomandata
 
-### 5.1 Componente architetturale SRS §3.3
-Componente **"Form Renderer dinamico"** della Webapp Operatore (SRS v10 §3.3, §6.9–6.11):
+### 5.1 Componente architetturale
+Componente **"Form Renderer dinamico"** della Webapp Operatore (CDU-09, CDU-10, CDU-11):
 - Tecnologia: componente Angular 21 della **sola Webapp Operatore** ([[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]). Nessuna libreria condivisa con una Webapp Cittadino, che è fuori perimetro.
 - Usato da CDU-09 (rilascio), CDU-10 (modifica) e CDU-11 (cambio valore).
 - Input: `cfAssistito`, `sotto_tipo_consenso_id`, `cod_asr` e `operazione` (`RILASCIO` | `MODIFICA` | `CAMBIO_VALORE`), passati alla GET di §5.3. Non c'è più un parametro `modalita` cittadino/operatore.
@@ -120,7 +120,7 @@ I contenuti del form non stanno in campi JSON di `cons_d_sotto_tipo_cons`, ma in
 
 Superate le ipotesi iniziali `domande_opzionali_json`, `flag_informativa_per_ente` e `flag_richiesto`: le domande sono parametri in `cons_r_consenso_parametro`, l'informativa per azienda deriva da `cons_r_informativa_asr` e l'obbligatorietà dei campi è decisa dalle `regole` per operazione. Sono nuove, da creare con gli script di migrazione TO-BE, `cons_r_consenso_valore`, `cons_r_consenso_parametro`, `cons_d_parametro` e la colonna `cons_d_informativa.online`. Aperti: codici di `cons_d_parametro`. ~~Formato (testo o HTML) di descrizione estesa e testo aggiuntivo~~: HTML ripulito dal FE (02/12/2026, ADR-026).
 
-> 🆕 **Proposta 29/10/2026 ([[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]], dopo la [[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI del 28/10]]):** nella call Manuela ha detto che è dinamico anche il **numero di campi**, e che cambia tra consenso aziendale e regionale. I tre campi fissi della tabella sopra non lo coprono. Proposta: `cons_d_parametro` diventa un catalogo con `tipo_campo` (`TESTO`, `TEXTAREA`, `DOMANDA`) e `cons_r_consenso_parametro` ottiene `ordine` e `obbligatorio`; la GET restituisce `campi[]` ordinati al posto di `parametri{}`. Cornice fissa (intestazione, informativa, presa visione, Salva). Documento tecnico per il team: `presentazione/Specifica-tecnica_form-dinamico_2026-10-29.docx`. Non ancora recepita in SRS né nel contratto del 01/10 sotto.
+> 🆕 **Proposta 29/10/2026 ([[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]], dopo la [[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI del 28/10]]):** nella call Manuela ha detto che è dinamico anche il **numero di campi**, e che cambia tra consenso aziendale e regionale. I tre campi fissi della tabella sopra non lo coprono. Proposta: `cons_d_parametro` diventa un catalogo con `tipo_campo` (`TESTO`, `TEXTAREA`, `DOMANDA`) e `cons_r_consenso_parametro` ottiene `ordine` e `obbligatorio`; la GET restituisce `campi[]` ordinati al posto di `parametri{}`. Cornice fissa (intestazione, informativa, presa visione, Salva). Documento tecnico per il team: `presentazione/Specifica-tecnica_form-dinamico_2026-10-29.docx`. Non ancora recepita nel contratto del 01/10 sotto.
 >
 > ✅ **Conferma CSI 23/11/2026** ([[wiki/sources/2026-11-23-risposte-csi-domande-funzionali\|risposta 2.5]]): solo campi di sola visualizzazione più la domanda SÌ/NO, nessuna risposta aggiuntiva dell'assistito; il profilo di configurazione non aggiunge campi al catalogo. I tipi radio e flag dei requisiti V03 non servono.
 
@@ -146,7 +146,7 @@ GET /consensi/{cfAssistito}/form?sotto_tipo_consenso_id=..&cod_asr=..&operazione
 
 Il backend (Spring Boot 3) espone l'endpoint, il Form Renderer Angular lo consuma alla `init` della pagina consenso. La risposta dipende dall'assistito e dall'operazione (stato e valore correnti, regole), quindi non è una configurazione statica per sotto-tipo.
 
-> 🔄 **Aggiornato 06/10/2026.** Sostituito il contratto iniziale `GET /api/v1/config/sotto-tipo-consenso/{sotto_tipo}` (solo configurazione del sotto-tipo) con quello **proposto il 01/10/2026** dai team FE e BE (`Risposta-FE_Form-Renderer-CDU-09-10-11_2026-10-01.docx`), dettagliato in `riassunto/TRASV-componenti-comuni.md` §9. Lo **stato è ancora di proposta**: non formalizzato in ADR né nella SRS. Deciso solo `PUT /consensi/{cfAssistito}/valore` di CDU-11 ([[wiki/docs/adr/ADR-023-cdu-11-contratto-rest-valori-ammessi\|ADR-023]]). Salvataggi proposti: `POST /consensi/{cfAssistito}` (CDU-09), `PUT /consensi/{cfAssistito}` (CDU-10).
+> 🔄 **Aggiornato 06/10/2026.** Sostituito il contratto iniziale `GET /api/v1/config/sotto-tipo-consenso/{sotto_tipo}` (solo configurazione del sotto-tipo) con quello **proposto il 01/10/2026** dai team FE e BE (`Risposta-FE_Form-Renderer-CDU-09-10-11_2026-10-01.docx`), dettagliato in `riassunto/TRASV-componenti-comuni.md` §9. Lo **stato è ancora di proposta**: non formalizzato in ADR. Deciso solo `PUT /consensi/{cfAssistito}/valore` di CDU-11 ([[wiki/docs/adr/ADR-023-cdu-11-contratto-rest-valori-ammessi\|ADR-023]]). Salvataggi proposti: `POST /consensi/{cfAssistito}` (CDU-09), `PUT /consensi/{cfAssistito}` (CDU-10).
 
 ---
 
@@ -166,24 +166,9 @@ Il backend (Spring Boot 3) espone l'endpoint, il Form Renderer Angular lo consum
 
 ---
 
-## 7. Gap SRS da chiudere
+## 7. Riferimenti
 
-> ⚠️ Nessuna modifica SRS in questa fase (in attesa di conferma utente). Colonna Scope aggiunta 06/08/2026 per riflettere [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]].
-
-| # | Sezione SRS | Modifica | Scope |
-|---|---|---|---|
-| G1 | §6.2 CDU-02 | Riscrittura punto "tipi visibili" come da MF26R25 (regionale=1, aziendale=N per azienda, tutti i tipi mostrati) | ❌ OUT (Cittadino) |
-| G2 | §6.3 CDU-03 | Pulsante unico Salva (MF37) — niente UI rilascio vs modifica | ❌ OUT (Cittadino) |
-| G3 | §6.4 CDU-04 | Stesse regole composizione di §6.2 — riferimento esplicito | ❌ OUT (Cittadino) |
-| G4 | §6.5 CDU-05 | Lato cittadino: inglobato in CDU-04 (fuori scope). Lato operatore: caso d'uso separato resta | ✅ IN (solo parte Operatore) |
-| G5 | §6.9, §6.10, §6.11 | Aggiungere paragrafo "Composizione dinamica pagina operatore" per ogni CDU — rimanda alle regole di composizione (non più a §6.2/§6.4 cittadino, fuori scope) | ✅ IN |
-| G6 | §3.3 Componenti software | Aggiungere "Form Renderer dinamico" come componente — in questo progetto usato dalla sola Webapp Operatore | ✅ IN |
-
----
-
-## 8. Riferimenti
-
-- Dettaglio risposte MF: [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]]
+- Dettaglio risposte MF: [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]]
 - Profili utente: [[wiki/concepts/gestione-consensi-applicativo\|Gestione Consensi - Applicativo]]
 - Stati consenso (rendering dipendente): [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]
 - AURA (popolamento dati assistito lato operatore): [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]]

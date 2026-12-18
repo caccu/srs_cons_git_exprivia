@@ -4,7 +4,7 @@
 
 # CDU-06 — Scarico / stampa dell'informativa
 
-**Perimetro:** FE ✅ solo lato Operatore · BE ✅ servizio unico per Operatore e Cittadino — Riferimenti: SRS v10 §6.6 (rev. 1.18); ADR-022 (supera di fatto ADR-019), ADR-025; riscontro CSI 25/09/2026 (DEV-06).
+**Perimetro:** FE ✅ solo lato Operatore · BE ✅ servizio unico per Operatore e Cittadino — Riferimenti: ADR-022 (supera di fatto ADR-019), ADR-025; riscontro CSI 25/09/2026 (DEV-06).
 
 ## Cosa fa
 
@@ -23,11 +23,11 @@ Permette di scaricare o stampare il **PDF dell'informativa** associata a un cons
 
 ## Scelta tecnica
 
-Il passo 4 dell'SRS (PDF generato server-side, "Attestazione di Consenso", iText 7 o PDFBox) è **superato** dalla rev. 1.18 del 22/10/2026 e resta solo come riferimento storico: l'oggetto è l'informativa.
+Il disegno iniziale (PDF generato server-side, "Attestazione di Consenso", iText 7 o PDFBox) è **superato** dal 22/10/2026: l'oggetto è l'informativa.
 
-**Decisione (ADR-022, SRS rev. 1.18):** servire il **PDF già memorizzato** dell'informativa (`cons_d_informativa.pdf_informativa`, percorso sullo storage, oppure allegato in `cons_t_allegato`), **senza generazione**. Il contratto AS-IS `Informativa` espone già `pdf_informativa`.
+**Decisione (ADR-022):** servire il **PDF già memorizzato** dell'informativa (`cons_d_informativa.pdf_informativa`, percorso sullo storage, oppure allegato in `cons_t_allegato`), **senza generazione**. Il contratto AS-IS `Informativa` espone già `pdf_informativa`.
 
-Non servono librerie di generazione PDF (SRS §6.6: «Non applicabile»).
+Non servono librerie di generazione PDF.
 
 ## Come svilupparlo
 
@@ -50,5 +50,4 @@ CDU-13 (caricamento PDF e storage); CDU-08.
 ## Punti aperti
 
 - ~~Confermare il modello dati di `pdf_informativa` (percorso o contenuto) sul DB AS-IS migrato.~~ Chiarito (dev BE, 24/11/2026): indirizzo web per le migrate, file system per le nuove. DEV-11 chiuso il 18/11; caricamento fino a 10 MB (24/11).
-- ~~Riallineare il passo 4 dell'SRS~~ **Chiuso:** SRS rev. 1.18 (22/10/2026).
 - ~~Contratto attuale usato dalla Webapp Cittadino per lo scarico~~ **Chiarito 21/10/2026:** SOAP `ConsensoBeService` via APISAN (ADR-025). ~~Resta da verificare quale operazione restituisce il PDF.~~ **Chiuso 15/12/2026 (dev BE):** come nel vecchio sistema, gli indirizzi web di PDF e testo arrivano nella consultazione delle informative e dei consensi, e la Webapp Cittadino li apre. Per le informative nuove li pubblica CSI sul sito fsepiemonte.it e li registra sul database.

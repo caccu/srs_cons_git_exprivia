@@ -4,7 +4,7 @@
 
 # CDU-17 — Snapshot consensi per allineamento endpoint (PULL)
 
-**Perimetro:** solo BE ✅ (+ visualizzazione dello stato nella webapp, CDU-14) — Riferimenti: SRS v10 §6.17, §7.3, §8.4.3; ADR-006 (accepted, confermato dal committente il 20/07/2026); ADR-027 (senza API Manager; **proposta A+D del 06/11/2026**: in V1.0 solo operatore, REST per i SIA nel codice ma non esposti, da confermare con CSI, ST-11); `CDU-17_diagramma-sequenza.md`.
+**Perimetro:** solo BE ✅ (+ visualizzazione dello stato nella webapp, CDU-14) — Riferimenti: ADR-006 (accepted, confermato dal committente il 20/07/2026); ADR-027 (senza API Manager; **proposta A+D del 06/11/2026**: in V1.0 solo operatore, REST per i SIA nel codice ma non esposti, da confermare con CSI, ST-11); `CDU-17_diagramma-sequenza.md`.
 
 > ⛔ **Fuori dal flusso di sviluppo V1.0 (risposte CSI del 27/11/2026):** CSI non chiede lo sviluppo dell'allineamento di un nuovo endpoint. Il pregresso lo migrano le ASR fuori linea, come oggi, e CSI fa un export della base dati se un'azienda non può recuperarlo. Escono lo snapshot (pulsante, CSV, stati DA_ALLINEARE, IN_CORSO e COMPLETATO, blocco delle acquisizioni) e la manutenzione dell'endpoint (BE-25 e BE-25b pending). Resta la gestione del nuovo endpoint da CDU-14. Il testo sotto resta come storia.
 
@@ -33,7 +33,7 @@ Durante l'allineamento l'acquisizione di nuovi consensi è **bloccata** per tutt
 ## Flusso scenario futuro (SIA chiamante, non esposto in V1.0)
 
 1. SIA → `PATCH /api/v1/endpoints/{endp_id}/stato-allineamento` `{stato: IN_CORSO}`.
-2. Il sistema imposta `cons_r_asr_endpoint.stato_allineamento = 'IN_CORSO'` e **blocca** CDU-03/CDU-09 (e di fatto ogni nuova acquisizione) per quel `sotto_tipo_consenso`: i consensi aziendali solo per l'azienda in allineamento, i regionali per tutti, perché finiscono anche nello snapshot dell'azienda (SRS rev. 1.28, decisione 02/11/2026; prima il codice bloccava il sotto-tipo per tutte le aziende). Il blocco è obbligatorio: la variante watermark senza blocco **non** è stata adottata.
+2. Il sistema imposta `cons_r_asr_endpoint.stato_allineamento = 'IN_CORSO'` e **blocca** CDU-03/CDU-09 (e di fatto ogni nuova acquisizione) per quel `sotto_tipo_consenso`: i consensi aziendali solo per l'azienda in allineamento, i regionali per tutti, perché finiscono anche nello snapshot dell'azienda (decisione 02/11/2026; prima il codice bloccava il sotto-tipo per tutte le aziende). Il blocco è obbligatorio: la variante watermark senza blocco **non** è stata adottata.
 3. SIA chiama in loop `GET /api/v1/consensi/snapshot?codice_ente=&codice_consenso=&cursor=&page_size=`.
 4. Il sistema restituisce una pagina di consensi **attivi** con `next_cursor`. A ogni chiamata verifica che il SIA legga solo il proprio ente.
 5. Fine del loop quando `has_more = false`.

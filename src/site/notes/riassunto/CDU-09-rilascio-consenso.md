@@ -4,7 +4,7 @@
 
 # CDU-09 — Rilascio del consenso per conto di un assistito
 
-**Perimetro:** FE ✅ · BE ✅ — Riferimenti: SRS v10 §6.9 (rinvia a §6.3 CDU-03: ALG01, ALG02, tabella campi), §5, §6.17, §7.4; ADR-008, ADR-015, ADR-021; risposta FE 01/10/2026; logica stati CSI 23/11/2026.
+**Perimetro:** FE ✅ · BE ✅ — Riferimenti: ADR-008, ADR-015, ADR-021; risposta FE 01/10/2026; logica stati CSI 23/11/2026.
 
 ## Cosa fa
 
@@ -16,7 +16,7 @@ L'operatore, allo sportello, registra un consenso **nuovo** per l'assistito: un 
 
 - Operatore autenticato, assistito selezionato (CDU-07).
 - Consenso **non** in stato ATT. Se lo è, il sistema rimanda a CDU-11.
-- ~~Endpoint dell'ente **non** in allineamento (`cons_r_asr_endpoint.stato_allineamento ≠ 'IN_CORSO'`, blocco obbligatorio CDU-17) e endpoint non `IN_MANUTENZIONE` (§7.4).~~ Nessun blocco di allineamento o manutenzione in V1.0 (risposte CSI del 27/11/2026).
+- ~~Endpoint dell'ente **non** in allineamento (`cons_r_asr_endpoint.stato_allineamento ≠ 'IN_CORSO'`, blocco obbligatorio CDU-17) e endpoint non `IN_MANUTENZIONE`.~~ Nessun blocco di allineamento o manutenzione in V1.0 (risposte CSI del 27/11/2026).
 
 ## Flusso
 
@@ -41,7 +41,7 @@ Dopo la consegna alle aziende (stato `COMPLETATO`), parte la conferma al cittadi
 | d_informativa_id | hidden | sì | informativa corrente mostrata |
 | cod_asr | hidden | per aziendale | null per regionale |
 
-Default del radio: nessuna preselezione lato operatore, l'operatore sceglie sempre SÌ o NO (decisione Exprivia dell'11/12/2026; l'SRS indicava NO).
+Default del radio: nessuna preselezione lato operatore, l'operatore sceglie sempre SÌ o NO (decisione Exprivia dell'11/12/2026; prima era previsto NO).
 
 ## Logica di backend
 
@@ -50,7 +50,7 @@ Default del radio: nessuna preselezione lato operatore, l'operatore sceglie semp
 - Per ciascuno, informativa corrente e flag `online` da `cons_d_informativa`. Informativa corrente = stessa `sotto_tipo_consenso`, `data_decorrenza <= NOW()`, `data_scadenza` nulla o futura, non cancellata, la più recente. Per gli aziendali va considerata anche `cons_r_informativa_asr`.
 - `valori_ammessi` da `cons_r_consenso_valore` + `cons_d_valore_cons`; parametri da `cons_r_consenso_parametro`.
 - ~~`regole.bloccato_allineamento = true` se l'endpoint è `IN_CORSO` (aziendale: solo l'azienda del consenso; regionale: qualunque azienda).~~ (non in V1.0, 27/11)
-- ~~`regole.bloccato_manutenzione = true` se l'azienda è in manutenzione (§7.4). Arriva con il nuovo form (`campi[]` e `regole`, BE-05).~~ (non in V1.0, 27/11)
+- ~~`regole.bloccato_manutenzione = true` se l'azienda è in manutenzione. Arriva con il nuovo form (`campi[]` e `regole`, BE-05).~~ (non in V1.0, 27/11)
 
 **ALG02 — Salvataggio** (passi 4, 5, 6 dell'algoritmo canonico, vedi TRASV §4). In un'unica transazione:
 1. validazione: campi obbligatori, valore tra quelli ammessi, informativa corrente coerente col sotto-tipo, presa visione = true, nessun record valido già ATT;

@@ -56,4 +56,4 @@ Specifica funzionale dell'applicativo AS-IS "Gestione Consensi" pubblicato come 
 
 ## Note
 
-Documento del 2019 — usato come baseline ma non come specifica TO-BE. Le evoluzioni sono tutte nel [[wiki/sources/2023-09-01-conspref-srs-01-v03\|CONSPREF-SRS-01-V03 Requisiti Gestione Consensi]] e [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]].
+Documento del 2019 — usato come baseline ma non come specifica TO-BE. Le evoluzioni sono nel [[wiki/sources/2023-09-01-conspref-srs-01-v03\|CONSPREF-SRS-01-V03 Requisiti Gestione Consensi]] e nelle pagine TO-BE della wiki.

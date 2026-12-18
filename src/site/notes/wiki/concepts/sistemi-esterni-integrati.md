@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/sistemi-esterni-integrati/","title":"Sistemi Esterni Integrati","tags":["integrazione","soap","rest","aura","sia","notificatore","gestione-deleghe","pua","configuratore","lis","mf53","mf55","mf33"],"dg-note-properties":{"title":"Sistemi Esterni Integrati","aliases":["Sistemi Esterni Integrati"],"type":"concept","tags":["integrazione","soap","rest","aura","sia","notificatore","gestione-deleghe","pua","configuratore","lis","mf53","mf55","mf33"],"created":"2026-05-05","updated":"2026-12-18","sources":["2026-03-02-conspref-srs-v1-revised","2019-06-01-webservice-consenso-regionale-v03","2026-03-02-domande-srs-csi-v02","2026-09-22-ricognizione-endpoint-as-is","2026-09-25-riscontro-csi-domande-sviluppo","2026-10-21-deployment-diagram-as-is-csi","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali","2026-11-24-revisione-be-deck-glossario"],"related":["[[Gestione Consensi - Applicativo]]","[[Architettura IaaS]]","[[CSI Piemonte]]","[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[GASP Salute]]","[[analysis-2026-05-14-risposte-mf-srs-v3]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/sistemi-esterni-integrati/","title":"Sistemi Esterni Integrati","tags":["integrazione","soap","rest","aura","sia","notificatore","gestione-deleghe","pua","configuratore","lis","mf53","mf55","mf33"],"dg-note-properties":{"title":"Sistemi Esterni Integrati","aliases":["Sistemi Esterni Integrati"],"type":"concept","tags":["integrazione","soap","rest","aura","sia","notificatore","gestione-deleghe","pua","configuratore","lis","mf53","mf55","mf33"],"created":"2026-05-05","updated":"2026-12-18","sources":["2019-06-01-webservice-consenso-regionale-v03","2026-03-02-domande-srs-csi-v02","2026-09-22-ricognizione-endpoint-as-is","2026-09-25-riscontro-csi-domande-sviluppo","2026-10-21-deployment-diagram-as-is-csi","2026-11-23-passaggi-stato-consenso-csi","2026-11-23-risposte-csi-domande-funzionali","2026-11-24-revisione-be-deck-glossario"],"related":["[[Gestione Consensi - Applicativo]]","[[Architettura IaaS]]","[[CSI Piemonte]]","[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[GASP Salute]]","[[analysis-2026-05-14-risposte-mf-srs-v3|Risposte MF ai commenti CSI]]"]}}
 ---
 
 
@@ -27,9 +27,9 @@ Sistemi esterni con cui [[wiki/concepts/gestione-consensi-applicativo\|Gestione 
 
 > Il sistema invoca **FindProfiliAnagrafici** ~~+ **getProfiloSanitario**~~ di AURA (vedi la nota del 24/11 qui sotto). Se il CF non viene trovato → messaggio fisso: **«La ricerca con il filtro fornito non ha prodotto risultati»**. **Nessuna chiamata a SistemaTS.**
 >
-> 🆕 **24/11/2026 ([[wiki/sources/2026-11-24-revisione-be-deck-glossario\|dev BE]]):** la ricerca usa solo **FindProfiliAnagrafici**, come il vecchio back office; `getProfiloSanitario` non è usato e l'«ASR di appartenenza» non viene restituita, né oggi né nel vecchio sistema. Decisione 24/11/2026: si toglie dai risultati (SRS §6.7 da allineare).
+> 🆕 **24/11/2026 ([[wiki/sources/2026-11-24-revisione-be-deck-glossario\|dev BE]]):** la ricerca usa solo **FindProfiliAnagrafici**, come il vecchio back office; `getProfiloSanitario` non è usato e l'«ASR di appartenenza» non viene restituita, né oggi né nel vecchio sistema. Decisione 24/11/2026: si toglie dai risultati.
 
-> ⚠️ **Eliminazione SistemaTS dal SRS:** decisione MF55R54 elimina **tutti i riferimenti** a SistemaTS come fallback in SRS §6.7. SistemaTS non fa parte dell'integrazione del sistema Gestione Consensi TO-BE.
+> ⚠️ **Eliminazione SistemaTS:** decisione MF55R54 elimina SistemaTS come fallback della ricerca assistito (CDU-07). SistemaTS non fa parte dell'integrazione del sistema Gestione Consensi TO-BE.
 
 Conseguenza wiki: rimosso dal corpus dei sistemi integrati. La voce SistemaTS NON deve comparire nei diagrammi di contesto, nelle mappe di integrazione né nel modello dati.
 
@@ -128,7 +128,7 @@ SIA ASR  →  PATCH /api/v1/endpoints/{endp_id}/stato-allineamento { IN_CORSO } 
 | Gestore           | [[wiki/entities/csi-piemonte\|CSI Piemonte]]                                                                                               |
 | Protocollo        | REST                                                                                                                         |
 | Canali supportati | Email, push, AppIO                                                                                                           |
-| Uso               | V1.0: notifica al cittadino dei consensi ANNULLATI (BATCH-02, SRS §7.2); nessuna chiamata separata di verifica preferenze. «Notifiche generiche» fuori V1.0, nessun caso d'uso ([[wiki/sources/2026-10-22-domande-dev-be-unp-cdu-02-08\|BE-09/BE-10, 22/10/2026]]). Conferma rilascio consenso via Notificatore di Deleghe, che è lo stesso `notify-mb` (INT-10 chiuso il 20/11/2026) |
+| Uso               | V1.0: notifica al cittadino dei consensi ANNULLATI (BATCH-02); nessuna chiamata separata di verifica preferenze. «Notifiche generiche» fuori V1.0, nessun caso d'uso ([[wiki/sources/2026-10-22-domande-dev-be-unp-cdu-02-08\|BE-09/BE-10, 22/10/2026]]). Conferma rilascio consenso via Notificatore di Deleghe, che è lo stesso `notify-mb` (INT-10 chiuso il 20/11/2026) |
 | Documentazione    | gitlab.csi.it/user-notification-platform/unpdocumentazione                                                                   |
 
 ---
@@ -149,7 +149,7 @@ SIA ASR  →  PATCH /api/v1/endpoints/{endp_id}/stato-allineamento { IN_CORSO } 
 
 > ⚠️ **Conflict (21/10/2026, precisato):** nel legacy c'è **un solo notificatore**, `notify.csi.it/notify-mb` («Notificatore Regionale», documentazione UNP), usato da `consprefnotifica` per confermare al cittadino l'invio alle aziende. Nessun client separato per un «Notificatore di Deleghe». CSI (06/08/2026) lo dà come legacy riciclato. Da chiedere: sono lo stesso servizio? ~~Unresolved — INT-10~~, [[wiki/docs/adr/ADR-012-notificatore-deleghe-post-completato\|ADR-012]]. Nel codice nuovo oggi c'è solo il client UNP di BATCH-02; l'avviso post-acquisizione non è ancora sviluppato. **22/10/2026:** il dev BE conferma che `notify-mb` (`/api/v1/topics/messages`, token in `x-authentication`) è la stessa API del client UNP di BATCH-02, quindi l'avviso si può fare riusando quel client; l'identità con il «Notificatore di Deleghe» la conferma solo CSI ([[wiki/sources/2026-10-22-domande-dev-be-unp-cdu-02-08\|fonte]]). ✅ **Risolto 20/11/2026 (INT-10):** un collega Exprivia che ha lavorato su un altro progetto CSI conferma che il Notificatore di Deleghe è `notify-mb`; l'avviso riusa il client già sviluppato.
 
-> ⚠️ **Importante:** ~~Notificatore di Deleghe ≠ Notificatore UNP.~~ UNP per la notifica ANNULLATO di BATCH-02 (unico uso V1.0); Notificatore di Deleghe per la conferma al cittadino a valle dell'acquisizione consenso. Documentare distinzione in SRS §3 e §7 (sezione notifiche). Decisione formalizzata in [[wiki/docs/adr/ADR-012-notificatore-deleghe-post-completato\|ADR-012]]. 🆕 **Superato 20/11/2026 (INT-10):** il Notificatore di Deleghe è `notify-mb`, lo stesso servizio dell'UNP. Cambia solo l'uso: notifica ANNULLATO da BATCH-02, conferma al cittadino dopo COMPLETATO da BATCH-01. La distinzione nell'SRS va tolta nell'allineamento pendente.
+> ⚠️ **Importante:** ~~Notificatore di Deleghe ≠ Notificatore UNP.~~ UNP per la notifica ANNULLATO di BATCH-02 (unico uso V1.0); Notificatore di Deleghe per la conferma al cittadino a valle dell'acquisizione consenso. Decisione formalizzata in [[wiki/docs/adr/ADR-012-notificatore-deleghe-post-completato\|ADR-012]]. 🆕 **Superato 20/11/2026 (INT-10):** il Notificatore di Deleghe è `notify-mb`, lo stesso servizio dell'UNP. Cambia solo l'uso: notifica ANNULLATO da BATCH-02, conferma al cittadino dopo COMPLETATO da BATCH-01.
 
 ---
 
@@ -215,7 +215,7 @@ Variante errore [PROPOSTA]: se il servizio non risponde, il sistema impedisce la
 |---|---|
 | Funzione | Acquisizione/sincronizzazione consenso presso il laboratorio, via integrazione backend |
 | Integrazione | **SOAP `ConsprefService`**, lo stesso servizio delle aziende (verifica su dati TEST, 21/10/2026: LIS TO3, TO5, CN1, TO4). Nessuna integrazione separata; conferma su produzione a CSI |
-| Implicazione SRS | Diagramma di contesto §1/§2: **2 canali di acquisizione** (Cittadino, Operatore); LIS compare come sistema esterno integrato, non come canale |
+| Diagramma di contesto | **2 canali di acquisizione** (Cittadino, Operatore); LIS compare come sistema esterno integrato, non come canale |
 
 Nota: l'acronimo LIS resta da chiarire formalmente con CSI, ma non è più bloccante per la progettazione (non blocca più INT-03, chiuso il 06/08/2026).
 
@@ -234,7 +234,7 @@ Nota: l'acronimo LIS resta da chiarire formalmente con CSI, ma non è più blocc
 
 Registrazione app PUA (**2 profili**: sportello e configurazione, call CSI 28/10/2026; il 06/08/2026 era "1 profilo") da richiedere a [[wiki/entities/csi-piemonte\|CSI Piemonte]] in Sprint 0 ❌.
 
-**Servizio PUA post-autenticazione (SRS v3 §2.3):** dopo il login via PUA, il backend invoca `getTokenInformation2` per leggere il profilo dell'operatore autenticato e adattare dinamicamente l'interfaccia (mostra solo sezioni/CDU abilitati per quel profilo). Un operatore può essere abilitato a entrambi i profili contemporaneamente. 🆕 20/11/2026: dipende da quali ruoli CSI associa a ciascun profilo nel Configuratore (`Ruoli_Profili`, vedi ID-02 e ST-16).
+**Servizio PUA post-autenticazione:** dopo il login via PUA, il backend invoca `getTokenInformation2` per leggere il profilo dell'operatore autenticato e adattare dinamicamente l'interfaccia (mostra solo sezioni/CDU abilitati per quel profilo). Un operatore può essere abilitato a entrambi i profili contemporaneamente. 🆕 20/11/2026: dipende da quali ruoli CSI associa a ciascun profilo nel Configuratore (`Ruoli_Profili`, vedi ID-02 e ST-16).
 
 > 🔵 **Deployment AS-IS (21/10/2026):** `consprefboweb` chiama **LCCE** `https://be-lcce-rupar.isan.csi.it/lccews/TokenInformationService`. Dal nome è il servizio che espone `getTokenInformation2`. Da confermare con CSI (INT-09). Fonte: [[wiki/sources/2026-10-21-deployment-diagram-as-is-csi\|Deployment diagram AS-IS]].
 
@@ -292,7 +292,7 @@ Attore che nel [[wiki/sources/2026-10-21-deployment-diagram-as-is-csi\|deploymen
 | PUA                      | Registrazione **2 profili** (sportello, configurazione; call CSI 28/10/2026 — il 06/08/2026 era "1 profilo") | ❌ Da richiedere                                                                                                                      |
 | LIS (e analoghi es. RIS) | Nessuna integrazione dedicata: usano `ConsprefService` | ✅ Verificato su TEST (21/10/2026); conferma produzione a CSI |
 | GASP Salute ❌ OUT        | ~~Documentazione protocollo OIDC/SAML2~~                                          | ⚪ Non più necessario — fuori scope di sviluppo (ADR-021, 06/08/2026)                                                                     |
-| SistemaTS                | —                                                                                 | ⛔ **NON integrato** (decisione MF55R54 — rimosso dal SRS)                                                                                |
+| SistemaTS                | —                                                                                 | ⛔ **NON integrato** (decisione MF55R54)                                                                                |
 
 ---
 

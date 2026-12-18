@@ -5,6 +5,8 @@
 
 # Riassunto Esecutivo — Progetto Gestione Consensi
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 **Documento di sintesi per presentazione al cliente** — preparato il 10/06/2026.
 
 > ⚠️ **Superato in parte (call CSI 06/08/2026, [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]):** il progetto sviluppa **solo la Webapp Operatore**. I riferimenti sotto a Webapp Cittadino, CDU-01b/02/03/04/06 e GASP Salute (SPID/CIE diretto) restano come registro storico della presentazione del 10/06 ma non sono più deliverable di questo progetto.

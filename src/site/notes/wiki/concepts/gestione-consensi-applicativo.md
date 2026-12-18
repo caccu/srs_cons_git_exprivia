@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/concepts/gestione-consensi-applicativo/","title":"Gestione Consensi - Applicativo","tags":["applicativo","gestione-consensi","sanita-piemonte","to-be"],"dg-note-properties":{"title":"Gestione Consensi - Applicativo","aliases":["Gestione Consensi - Applicativo"],"type":"concept","tags":["applicativo","gestione-consensi","sanita-piemonte","to-be"],"created":"2026-05-05","updated":"2026-12-15","sources":["2026-03-02-conspref-srs-v1-revised","2023-09-01-conspref-srs-01-v03","2019-02-01-sfu-gestione-consensi-v1-7","2026-09-25-riscontro-csi-domande-sviluppo","2026-11-24-revisione-be-deck-glossario","2026-12-10-risposta-csi-dev-01"],"related":["[[CSI Piemonte]]","[[exprivia|Exprivia S.p.A.]]","[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Architettura IaaS]]","[[2026-03-12-pile-tecnologiche-csi|Pile Tecnologiche CSI Piemonte]]","[[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]]"]}}
+{"dg-publish":true,"permalink":"/wiki/concepts/gestione-consensi-applicativo/","title":"Gestione Consensi - Applicativo","tags":["applicativo","gestione-consensi","sanita-piemonte","to-be"],"dg-note-properties":{"title":"Gestione Consensi - Applicativo","aliases":["Gestione Consensi - Applicativo"],"type":"concept","tags":["applicativo","gestione-consensi","sanita-piemonte","to-be"],"created":"2026-05-05","updated":"2026-12-15","sources":["2023-09-01-conspref-srs-01-v03","2019-02-01-sfu-gestione-consensi-v1-7","2026-09-25-riscontro-csi-domande-sviluppo","2026-11-24-revisione-be-deck-glossario","2026-12-10-risposta-csi-dev-01"],"related":["[[CSI Piemonte]]","[[exprivia|Exprivia S.p.A.]]","[[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]","[[Architettura IaaS]]","[[2026-03-12-pile-tecnologiche-csi|Pile Tecnologiche CSI Piemonte]]","[[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]]","[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]]"]}}
 ---
 
 
@@ -57,7 +57,7 @@ Il consenso è esprimibile attraverso **due canali** UI a livello di sistema:
 
 > Cittadino **NON è profilo applicativo del Configuratore**. Accede a webapp dedicata (SPID/CIE). Il "profilo" logico interno serve solo a distinguere se l'utente sta agendo per **sé stesso** o per un **delegante** (selezionato tramite pulsante "Deleghe").
 
-Implicazione: nelle tabelle dei profili in SRS aggiungere colonna "NOTE" che marca esplicitamente questa differenza.
+Implicazione: nelle tabelle dei profili questa differenza va indicata esplicitamente.
 
 ---
 
@@ -127,8 +127,8 @@ Variante 6.1.3 [PROPOSTA]: se il servizio Gestione Deleghe non risponde o restit
 
 - Ricerca assistito via **AURA** (solo FindProfiliAnagrafici, come il vecchio back office: decisione 24/11/2026). Se CF non trovato → messaggio "La ricerca con il filtro fornito non ha prodotto risultati". **Nessuna chiamata a SistemaTS** (MF53R52, MF55R54).
 - Gestione consensi per conto dell'assistito — CDU-09 (rilascio), CDU-10 (modifica), CDU-11 (cambio valore). Motore Form Renderer ([[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]]) — in questo progetto usato **solo dalla Webapp Operatore** (vedi [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]; il riuso con la Webapp Cittadino non è più in scope).
-- Tracciatura: `fonte_id` = `WA_PASS` (Punto Assistito; `PASS` è l'etichetta dell'SRS, BE-01 chiuso il 24/11/2026) e `login_operazione` valorizzati con i dati dell'operatore; `ruoloop_id` resta vuoto come nell'AS-IS (decisione 24/11/2026, [[wiki/sources/2026-11-24-revisione-be-deck-glossario\|revisione dev BE]]).
-- **Scarico/stampa informativa** per conto dell'assistito (CDU-06 esteso all'Operatore, mail CSI 25/09/2026): sola informativa, niente firma né valore del consenso. Servizio BE unico condiviso con la Webapp Cittadino. Collocazione nell'SRS da decidere. Vedi [[wiki/docs/adr/ADR-022-cdu-06-scarico-informativa-operatore\|ADR-022]].
+- Tracciatura: `fonte_id` = `WA_PASS` (Punto Assistito; BE-01 chiuso il 24/11/2026) e `login_operazione` valorizzati con i dati dell'operatore; `ruoloop_id` resta vuoto come nell'AS-IS (decisione 24/11/2026, [[wiki/sources/2026-11-24-revisione-be-deck-glossario\|revisione dev BE]]).
+- **Scarico/stampa informativa** per conto dell'assistito (CDU-06 esteso all'Operatore, mail CSI 25/09/2026): sola informativa, niente firma né valore del consenso. Servizio BE unico condiviso con la Webapp Cittadino. Collocazione decisa il 25/09/2026: CDU-06 a due attori, lato Operatore da CDU-08. Vedi [[wiki/docs/adr/ADR-022-cdu-06-scarico-informativa-operatore\|ADR-022]].
 - Elenco ASR: l'esclusione hard-coded dell'ASR 904 (San Luigi) presente nell'AS-IS **non va replicata**. Nella raccolta del consenso si propongono solo le aziende con almeno un endpoint attivo. In configurazione da back office (CDU-12, CDU-13) l'endpoint non è richiesto e l'elenco mostra tutte le aziende e gli enti attivi ([[wiki/sources/2026-12-10-risposta-csi-dev-01\|risposta CSI 10/12/2026]], DEV-01).
 
 ### Area Back Office ✅ IN scope
@@ -163,7 +163,7 @@ Vedi [[wiki/concepts/ciclo-vita-consenso\|Ciclo di Vita del Consenso]]. Aggiorna
 
 ## Architettura
 
-Vedi [[wiki/concepts/architettura-iaas\|Architettura IaaS]]. Componente da aggiungere in SRS §3.3: **Form Renderer dinamico** (motore di rendering form-consenso — vincolo SSoT MF57R56, nato per uso condiviso Cittadino+Operatore, in questo progetto usato **solo dalla Webapp Operatore**, vedi [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]).
+Vedi [[wiki/concepts/architettura-iaas\|Architettura IaaS]]. Componente software identificato: **Form Renderer dinamico** (motore di rendering form-consenso — vincolo SSoT MF57R56, nato per uso condiviso Cittadino+Operatore, in questo progetto usato **solo dalla Webapp Operatore**, vedi [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]).
 
 ---
 
@@ -173,8 +173,7 @@ Vedi [[wiki/concepts/architettura-iaas\|Architettura IaaS]]. Componente da aggiu
 |---|---|---|
 | AS-IS | 2019 | [[wiki/sources/2019-02-01-sfu-gestione-consensi-v1-7\|Studio Funzionale Gestione Consensi SoL V1.7 (AS-IS 2019)]] |
 | Requisiti committente | 2023 | [[wiki/sources/2023-09-01-conspref-srs-01-v03\|CONSPREF-SRS-01-V03 Requisiti Gestione Consensi]] |
-| SRS TO-BE | 2026 | [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] |
-| Revisione cliente v3 | 2026-05 | `raw/CONSPREF-SRS-V1.0-revised_bozza_v3_CSI_lavorazione.pdf` — 69 commenti, ~30 risposte MF. Sintesi: [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]] |
+| Commenti cliente | 2026-05 | 69 commenti CSI, ~30 risposte MF. Sintesi: [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] |
 
 ---
 

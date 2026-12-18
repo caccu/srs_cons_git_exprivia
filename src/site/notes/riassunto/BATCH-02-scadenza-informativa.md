@@ -4,7 +4,7 @@
 
 # BATCH-02 — Scadenza / annullamento informativa
 
-**Perimetro:** BE ✅ — Riferimenti: SRS v10 §7.2, §6.13 ALG02, §8.4.2, §8.4.8; ADR-015, ADR-016 (superato da ADR-028), ADR-028; logica stati CSI 23/11/2026 (wiki `sources/2026-11-23-passaggi-stato-consenso-csi`); SC67 non si pone più (flag tolto).
+**Perimetro:** BE ✅ — Riferimenti: ADR-015, ADR-016 (superato da ADR-028), ADR-028; logica stati CSI 23/11/2026 (wiki `sources/2026-11-23-passaggi-stato-consenso-csi`); SC67 non si pone più (flag tolto).
 
 ## Cosa fa
 
@@ -49,7 +49,7 @@ Lo scenario SC67 (flag diverso tra informativa scaduta e nuova) non si pone più
 - `stato_elaborazione` (DA_ELABORARE → IN_ELABORAZIONE → ELABORATA) evita di rielaborare dopo un riavvio. A fine informativa: `ELABORATA`.
 - Due nodi (21/10/2026): il job gira su entrambi. La presa in carico (`DA_ELABORARE` → `IN_ELABORAZIONE`) avviene con `SELECT … FOR UPDATE SKIP LOCKED` in una transazione breve, così l'altro nodo non vede l'informativa. A ogni lotto si aggiorna `data_modifica` dell'informativa (colonna esistente), che fa da battito. Un'informativa `IN_ELABORAZIONE` con `data_modifica` ferma da più di 120 minuti viene ripresa da un nodo qualsiasi; i consensi già chiusi non vengono riselezionati, quindi niente duplicati. Le notifiche al cittadino sono prese una alla volta con lo stesso meccanismo. I due batch sono spenti per default: negli ambienti di deploy si accendono con la loro variabile d'ambiente (dev BE, 24/11/2026).
 - Errori non fatali in `cons_t_batch_errori`, senza bloccare l'intera elaborazione.
-- ~~Notifiche sospese per le ASR in manutenzione (§7.4).~~ Manutenzione fuori V1.0 dal 27/11.
+- ~~Notifiche sospese per le ASR in manutenzione.~~ Manutenzione fuori V1.0 dal 27/11.
 
 ## Come svilupparlo
 

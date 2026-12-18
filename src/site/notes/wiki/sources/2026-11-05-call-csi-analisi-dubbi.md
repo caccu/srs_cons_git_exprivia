@@ -20,7 +20,7 @@ La trascrizione contiene errori di riconoscimento:
 - [[wiki/entities/csi-piemonte\|CSI]]: Tommaso Ruggiero, Gaia Bourlot, Sabina Caroni.
 - Fornitore ([[wiki/entities/exprivia\|Exprivia]] e team di sviluppo): Marco Forneris, Donato Palmieri, Henri Molla, Roberto Bruno, Marie Christine Giuliano.
 
-> ⚠️ **Indicazioni emerse a voce, non decisioni scritte.** La macchina a stati TO-BE è da definire nell'incontro tecnico, dopo lo swagger del back office. Wiki e SRS si allineano solo sui punti confermati.
+> ⚠️ **Indicazioni emerse a voce, non decisioni scritte.** La macchina a stati TO-BE è da definire nell'incontro tecnico, dopo lo swagger del back office. La wiki si allinea solo sui punti confermati.
 
 **In una riga.** CSI vuole una sola logica per cittadino e operatore. Prima chiede lo swagger REST del back office e una mini interfaccia: da lì stima quanto costa adattare il canale del cittadino e si definisce la macchina a stati TO-BE.
 

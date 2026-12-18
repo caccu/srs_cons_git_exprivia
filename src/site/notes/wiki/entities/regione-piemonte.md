@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/entities/regione-piemonte/","title":"Regione Piemonte","tags":["organizzazione","committente","sanita-piemonte","pubblica-amministrazione","regione"],"dg-note-properties":{"title":"Regione Piemonte","aliases":["Regione Piemonte"],"type":"entity","tags":["organizzazione","committente","sanita-piemonte","pubblica-amministrazione","regione"],"created":"2026-05-05","updated":"2026-05-14","sources":["2026-03-02-conspref-srs-v1-revised","2023-09-01-conspref-srs-01-v03"],"related":["[[CSI Piemonte]]","[[Gestione Consensi - Applicativo]]","[[GASP Salute]]"]}}
+{"dg-publish":true,"permalink":"/wiki/entities/regione-piemonte/","title":"Regione Piemonte","tags":["organizzazione","committente","sanita-piemonte","pubblica-amministrazione","regione"],"dg-note-properties":{"title":"Regione Piemonte","aliases":["Regione Piemonte"],"type":"entity","tags":["organizzazione","committente","sanita-piemonte","pubblica-amministrazione","regione"],"created":"2026-05-05","updated":"2026-05-14","sources":["2023-09-01-conspref-srs-01-v03"],"related":["[[CSI Piemonte]]","[[Gestione Consensi - Applicativo]]","[[GASP Salute]]"]}}
 ---
 
 
@@ -16,7 +16,7 @@ Ente committente finale del progetto [[wiki/concepts/gestione-consensi-applicati
 - Gli utenti "Operatori Sanitari/Amministrativi" appartengono alle ASR della Regione Piemonte
 - I destinatari del servizio sono i **cittadini piemontesi**
 
-La Regione non compare come attore tecnico diretto nell'SRS — il referente operativo è sempre [[wiki/entities/csi-piemonte\|CSI Piemonte]].
+La Regione non è un attore tecnico diretto del progetto — il referente operativo è sempre [[wiki/entities/csi-piemonte\|CSI Piemonte]].
 
 ---
 

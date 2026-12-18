@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/sources/2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c/","title":"Specifica servizi Acquisizione-Revoca e Notifica Consenso v02c (CPROL)","tags":["soap","webservice","as-is","cprol","consprefservice","srv-03","srv-04","sicurezza","asr"],"dg-note-properties":{"title":"Specifica servizi Acquisizione-Revoca e Notifica Consenso v02c (CPROL)","aliases":["Specifica WebService ConsensoRegionaleAziendale v02c","Documento CPROL"],"type":"source","tags":["soap","webservice","as-is","cprol","consprefservice","srv-03","srv-04","sicurezza","asr"],"created":"2026-11-06","updated":"2026-12-02","sources":[],"related":["[[2019-06-01-webservice-consenso-regionale-v03|Specifica WebService v03 (pagina da citazioni SRS)]]","[[2026-11-05-call-csi-analisi-dubbi|Call CSI 05/11/2026]]","[[sistemi-esterni-integrati|Sistemi Esterni Integrati]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]","[[batch-processes|Processi Batch]]"]}}
+{"dg-publish":true,"permalink":"/wiki/sources/2019-05-01-specifica-ws-consenso-regionale-aziendale-v02c/","title":"Specifica servizi Acquisizione-Revoca e Notifica Consenso v02c (CPROL)","tags":["soap","webservice","as-is","cprol","consprefservice","srv-03","srv-04","sicurezza","asr"],"dg-note-properties":{"title":"Specifica servizi Acquisizione-Revoca e Notifica Consenso v02c (CPROL)","aliases":["Specifica WebService ConsensoRegionaleAziendale v02c","Documento CPROL"],"type":"source","tags":["soap","webservice","as-is","cprol","consprefservice","srv-03","srv-04","sicurezza","asr"],"created":"2026-11-06","updated":"2026-12-02","sources":[],"related":["[[2019-06-01-webservice-consenso-regionale-v03|Specifica WebService v03 (pagina ricostruita, documento non ricevuto)]]","[[2026-11-05-call-csi-analisi-dubbi|Call CSI 05/11/2026]]","[[sistemi-esterni-integrati|Sistemi Esterni Integrati]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]","[[batch-processes|Processi Batch]]"]}}
 ---
 
 
@@ -8,7 +8,7 @@
 **File:** `raw/Specifica-WebService_ConsensoRegionaleAziendale_v02.md` + `.pdf` (diagrammi di sequenza a pag. 43-45)
 **Autore:** CSI Piemonte · **Data:** maggio 2019 · **Uso:** esterno
 **Ricevuto:** 05/11/2026, è il «documento CPROL» promesso da CSI nella [[wiki/sources/2026-11-05-call-csi-analisi-dubbi\|call del 05/11]] (ST-07).
-**Versione:** v02c. L'SRS cita la v03 (giugno 2019), che non abbiamo: vedi [[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|2019-06-01-webservice-consenso-regionale-v03]].
+**Versione:** v02c. La v03 (giugno 2019), citata nei documenti di progetto, non l'abbiamo: vedi [[wiki/sources/2019-06-01-webservice-consenso-regionale-v03\|2019-06-01-webservice-consenso-regionale-v03]].
 
 ## Di cosa parla
 

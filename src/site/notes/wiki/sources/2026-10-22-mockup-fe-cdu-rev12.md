@@ -7,7 +7,7 @@
 
 **Fonte:** `raw/Consensi-mockup-cdu_v2.pdf`, «Proposte di schermate — Gestione consensi», revisione 12 del 22/10/2026, prodotto dallo sviluppatore FE dopo la [[wiki/sources/2026-10-22-mockup-fe-cdu-rev11\|verifica della rev. 11]]. 32 pagine con la stessa struttura della rev. 11: indice, 30 schermate (CDU-06, 08-14), pagina finale «Note funzionali e punti da confermare». CDU-14 riferita all'OpenAPI 0.2-DRAFT.
 
-**Verifica:** Exprivia, 23/10/2026, contro la rev. 11 e l'SRS `revised_v10` rev. 1.19. Sei rifiniture su sette chiuse; N-01 parziale; una nuova incongruenza a pag. 31.
+**Verifica:** Exprivia, 23/10/2026, contro la rev. 11. Sei rifiniture su sette chiuse; N-01 parziale; una nuova incongruenza a pag. 31.
 
 ## Esito sulle rifiniture della rev. 11
 
@@ -29,14 +29,14 @@
 
 ## Azioni fuori dal mockup
 
-Invariate rispetto alla [[wiki/sources/2026-10-22-mockup-fe-cdu-rev11\|rev. 11]]: **A-01** (API di aggiornamento ente, BE) e **A-02** (`notificaEmail` in SRS §6.14 e nel modello dati) restano aperte. *Aggiornamento 29/10/2026:* A-02 recepito in SRS rev. 1.26 (campo `notifica_email` nella maschera Endpoint e in `cons_t_endpoint`); A-01: i campi modificabili dell'ente (descrizione, data fine validità, eliminazione endpoint) sono nel requisito CSI V03 e recepiti in SRS rev. 1.27 (variante «Modifica ente»); codice ente in sola lettura, quindi N-08 si risolve rendendo il campo non modificabile. Resta al team BE la definizione dell'API. *Controllo 29/10/2026 (pag. 24 e 31):* «Nuovo ente» e «Modifica ente» hanno solo codice, descrizione e tipo ente, quindi coincidono con la maschera Ente dell'SRS e non hanno «Enti associati» né «Data inizio» del V03. **N-09:** a pag. 31 il «Tipo ente» è modificabile, mentre il V03 e l'SRS rev. 1.27 lo vogliono in sola lettura (deciso il 29/10/2026: sola lettura, il FE rende il campo non modificabile); la data fine validità non compare nella schermata (resta la disattivazione, pag. 29-30). La pag. 25 e la pag. 31 lo dichiarano («l'API per Modifica ente è da integrare»). A-03 è chiuso con l'SRS rev. 1.19.
+Invariate rispetto alla [[wiki/sources/2026-10-22-mockup-fe-cdu-rev11\|rev. 11]]: **A-01** (API di aggiornamento ente, BE) e **A-02** (`notificaEmail` nella maschera e nel modello dati) restano aperte. *Aggiornamento 29/10/2026:* A-02 deciso (campo `notifica_email` nella maschera Endpoint e in `cons_t_endpoint`); A-01: i campi modificabili dell'ente (descrizione, data fine validità, eliminazione endpoint) sono nel requisito CSI V03 (variante «Modifica ente»); codice ente in sola lettura, quindi N-08 si risolve rendendo il campo non modificabile. Resta al team BE la definizione dell'API. *Controllo 29/10/2026 (pag. 24 e 31):* «Nuovo ente» e «Modifica ente» hanno solo codice, descrizione e tipo ente, quindi coincidono con la maschera Ente e non hanno «Enti associati» né «Data inizio» del V03. **N-09:** a pag. 31 il «Tipo ente» è modificabile, mentre il V03 lo vuole in sola lettura (deciso il 29/10/2026: sola lettura, il FE rende il campo non modificabile); la data fine validità non compare nella schermata (resta la disattivazione, pag. 29-30). La pag. 25 e la pag. 31 lo dichiarano («l'API per Modifica ente è da integrare»). A-03 è chiuso (22/10/2026).
 
 **Aperti con CSI:** DEV-01 (regola provvisoria «azienda visibile con almeno un endpoint attivo») e DEV-12 (disattivazione consentita anche durante allineamento o manutenzione), indicati come da confermare anche nella pagina finale del mockup ([[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
 
 ## Aggiornamento 02/11/2026
 
 Dal riscontro del dev BE, da correggere nel FE (Boris):
-- **Blocco durante l'allineamento:** il mockup blocca l'intera azienda; vale SRS rev. 1.28 §6.17: consensi aziendali bloccati solo per l'azienda in allineamento, regionali per tutti. L'intera azienda si blocca solo con la manutenzione (§7.4).
+- **Blocco durante l'allineamento:** il mockup blocca l'intera azienda; vale la regola di CDU-17: consensi aziendali bloccati solo per l'azienda in allineamento, regionali per tutti. L'intera azienda si blocca solo con la manutenzione (§7.4).
 - **Stato di manutenzione:** il FE lo legge da `aziendaInManutenzione` e `statoEndpoint` (GET di enti ed endpoint e lista consensi da `informativa/find`), non da `in_manutenzione` e `stato_endpoint`; nel form da `regole.bloccato_manutenzione` (con BE-05).
 - **Percorsi:** informative su `/api/v1/backoffice/informative`, tipi consenso su `/api/v1/backoffice/tipi-consenso`.
 - **Sessione scaduta:** gestione centralizzata di 401 e 403, ritorno al PUA. Collegato: [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|analysis-2026-05-14-punti-aperti-csi]].

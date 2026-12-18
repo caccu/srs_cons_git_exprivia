@@ -109,7 +109,7 @@ La frase sulle aziende federate va letta insieme a DEV-03: le ASR già integrate
 - **lato Cittadino:** frontend fuori perimetro, ma il servizio backend di scarico va garantito ([[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]] §Precisazione 22/09/2026);
 - un **servizio backend unico** serve entrambi i consumatori. Il contratto AS-IS `Informativa` espone già il campo `pdf_informativa` ([[wiki/sources/2026-09-22-ricognizione-endpoint-as-is\|ricognizione]]): lo scarico può poggiare sul PDF già memorizzato, senza generazione.
 
-CSI non si è espresso su dove collocare la funzione nell'SRS (proposta Exprivia: tra le funzioni Operatore, CDU-09/10).
+CSI non si è espresso su dove collocare la funzione (proposta Exprivia: tra le funzioni Operatore, CDU-09/10).
 
 ---
 

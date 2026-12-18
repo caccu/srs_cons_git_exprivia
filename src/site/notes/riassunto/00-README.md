@@ -4,9 +4,9 @@
 
 # Riassunto tecnico-funzionale dei CDU — Gestione Consensi (CONSPREF)
 
-Aggiornato al 01/12/2026. Fonte principale: `CONSPREF-SRS-V1.0-revised_v10.md` (rev. 1.29), integrata con ADR-001÷028 (ADR-026 form dinamico, accepted il 23/11; ADR-027 architettura senza API Manager; ADR-028 macchina a stati CSI V01), risposte CSI del 23/11 e del 27/11 e risposte al dev BE del 30/11/2026, documentazione del Configuratore SOLCONFIG (18/11/2026), risposte al dev BE del 22/10/2026 (BE-09÷BE-20), verifica del mockup FE rev. 12, riscontro CSI del 25/09/2026, ricognizione endpoint AS-IS del 22/09/2026 e risposta al team FE sul Form Renderer del 01/10/2026.
+Aggiornato al 01/12/2026. Fonte: la wiki, cioè ADR-001÷028 (ADR-026 form dinamico, accepted il 23/11; ADR-027 architettura senza API Manager; ADR-028 macchina a stati CSI V01), risposte CSI del 23/11 e del 27/11 e risposte al dev BE del 30/11/2026, documentazione del Configuratore SOLCONFIG (18/11/2026), risposte al dev BE del 22/10/2026 (BE-09÷BE-20), verifica del mockup FE rev. 12, riscontro CSI del 25/09/2026, ricognizione endpoint AS-IS del 22/09/2026 e risposta al team FE sul Form Renderer del 01/10/2026.
 
-Lo scopo di questa cartella è pratico: leggendo un file si deve capire **cosa fa il caso d'uso** e **come va sviluppato**. Per il dettaglio normativo resta valido l'SRS: qui ogni file rimanda ai paragrafi di riferimento.
+Lo scopo di questa cartella è pratico: leggendo un file si deve capire **cosa fa il caso d'uso** e **come va sviluppato**. Per il dettaglio ogni file rimanda ad ADR, riscontri CSI e risposte ai dev; l'SRS sarà rigenerato da zero dopo il consolidamento della wiki (18/12/2026).
 
 ---
 
@@ -44,7 +44,7 @@ Il progetto è un **rifacimento**: stesso dominio, nuovo stack (Angular 21 + Spr
 | CDU-17 | Snapshot PULL per allineamento | ⛔ fuori V1.0 (27/11) | ⛔ fuori V1.0: allineamento fuori linea a cura delle ASR | [CDU-17](CDU-17-snapshot-pull.md) |
 | BATCH-01 | Notifica consensi alle aziende | — | ✅ | [BATCH-01](BATCH-01-notifica-consensi.md) |
 | BATCH-02 | Scadenza/annullamento informativa | — | ✅ | [BATCH-02](BATCH-02-scadenza-informativa.md) |
-| §7.4 | Manutenzione endpoint ASR (start/stop) | ⛔ fuori V1.0 (27/11) | ⛔ fuori V1.0, con CDU-17 (BE-25 pending) | [Manutenzione](MANUTENZIONE-endpoint-asr.md) |
+| Manutenzione | Manutenzione endpoint ASR (start/stop) | ⛔ fuori V1.0 (27/11) | ⛔ fuori V1.0, con CDU-17 (BE-25 pending) | [Manutenzione](MANUTENZIONE-endpoint-asr.md) |
 | BATCH-03 | Allineamento push | **rimosso**, sostituito da CDU-17 | — | — |
 
 **Lista FE Operatore da stimare:** 01a, 06, 07, 08, 09, 10, 11, 12, 13, 14 (CDU-05 lato operatore è la stessa maschera di CDU-11).
@@ -88,5 +88,5 @@ L'ordine segue le dipendenze reali tra i pezzi.
 | Valore effettivo di `fonte_id` per il Punto Assistito (`PASS` etichetta logica, es. `WA_PASS` nel DB AS-IS). Nel contratto SOAP (documento CPROL v02c): tipo fonte `PASS`, codice fonte `WA_PASS` | CDU-09/10/11 | ✅ Chiuso 24/11/2026: `WA_PASS`, già usato (BE-01) |
 | INT-10: Notificatore di Deleghe = `notify-mb` | avviso al cittadino dopo `COMPLETATO` (BATCH-01) | ✅ Chiuso 20/11/2026: sì, stesso servizio (collega Exprivia) |
 | Regole residue del Form Renderer: ~~domande multiple~~ (una sola domanda per sotto-tipo, FE-08, 23/11/2026), ~~default del radio~~ (nessuna preselezione, 11/12/2026), ~~HTML nei parametri~~ (HTML ripulito dal FE, 02/12/2026). Chiuse: `online = NO` lato operatore (BE-18); una azienda per operazione (FE-03, deciso 02/12/2026 senza verifica AS-IS) | CDU-09/10/11 | ✅ Chiuso 11/12/2026 (decisioni Exprivia) |
-| Stato `IN_MANUTENZIONE` e modello dati start/stop | Manutenzione endpoint | Chiuso (02/11/2026, SRS rev. 1.29): colonna `cons_t_endpoint.stato_endpoint` (`ATTIVO`, `IN_MANUTENZIONE`), separata da `stato_allineamento`; ripresa con `stato = ATTIVO`. In V1.0 la manutenzione la imposta e la toglie l'operatore da CDU-14, su richiesta dell'azienda (proposta A+D, BE-25 e BE-25b). ⏸ 27/11/2026: manutenzione fuori dal flusso di sviluppo V1.0, BE-25 e BE-25b pending. |
+| Stato `IN_MANUTENZIONE` e modello dati start/stop | Manutenzione endpoint | Chiuso (02/11/2026): colonna `cons_t_endpoint.stato_endpoint` (`ATTIVO`, `IN_MANUTENZIONE`), separata da `stato_allineamento`; ripresa con `stato = ATTIVO`. In V1.0 la manutenzione la imposta e la toglie l'operatore da CDU-14, su richiesta dell'azienda (proposta A+D, BE-25 e BE-25b). ⏸ 27/11/2026: manutenzione fuori dal flusso di sviluppo V1.0, BE-25 e BE-25b pending. |
 | Infrastruttura IaaS: ingress/TLS, segreti, scaling | Deploy | Aperto con CSI |

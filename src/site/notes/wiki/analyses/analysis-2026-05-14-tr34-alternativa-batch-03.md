@@ -5,6 +5,8 @@
 
 # TR34 — Alternativa BATCH-03 (centro stella PULL)
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 > **Mapping ID commento:** TR34 (CONSPREF-SRS-V1.0-revised_bozza_v3_CSI.pdf) = **TR68** (CONSPREF-SRS-V1.0-revised_bozza_v3_CSI_lavorazione.pdf, MF69R68). Stesso contenuto, numerazione cambiata. Riferimento unificato: [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|analysis-2026-05-14-risposte-mf-srs-v3]].
 
 **Quesito originale (CSI/Regione, commento TR34 / TR68 su CONSPREF-SRS-V1.0-revised_bozza_v3_CSI.pdf, righe 4951–4956, sez. §7.3):**

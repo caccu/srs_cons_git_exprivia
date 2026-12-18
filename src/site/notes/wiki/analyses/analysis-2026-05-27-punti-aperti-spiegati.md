@@ -7,7 +7,7 @@
 
 > ⚠️ **Non aggiornato dopo il 20/07/2026.** Questa versione semplice segue l'agenda CSI del 18/06/2026 e non recepisce le call del 06/08 e del 28/10/2026 né le domande successive. Lo stato aggiornato dei punti aperti è nel [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker unificato]].
 >
-> 🆕 **Superati dal 05-06/11/2026** ([[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]], proposta A+D, ST-11): la sezione «Sicurezza delle API» (niente API Manager né OAuth2, chiave condivisa tra BFF e backend) e il §3 CDU-17. In V1.0 l'operatore di configurazione scarica lo snapshot da CDU-14 (l'endpoint passa a COMPLETATO senza conferma, non c'è il passo 5). PULL-02 è solo email. I servizi REST per le aziende non sono esposti. La manutenzione riprende con `ATTIVO`, non `COMPLETATO` (SRS rev. 1.29). Riferimento: [[CDU-17_diagramma-sequenza\|diagramma CDU-17]].
+> 🆕 **Superati dal 05-06/11/2026** ([[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]], proposta A+D, ST-11): la sezione «Sicurezza delle API» (niente API Manager né OAuth2, chiave condivisa tra BFF e backend) e il §3 CDU-17. In V1.0 l'operatore di configurazione scarica lo snapshot da CDU-14 (l'endpoint passa a COMPLETATO senza conferma, non c'è il passo 5). PULL-02 è solo email. I servizi REST per le aziende non sono esposti. La manutenzione riprende con `ATTIVO`, non `COMPLETATO`. Riferimento: [[CDU-17_diagramma-sequenza\|diagramma CDU-17]].
 
 Versione "in parole povere" del [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker tecnico]], **allineata all'agenda della riunione CSI** (`Agenda-riunione-CSI-CONSPREF_2026-06-18`). Per ogni punto ancora aperto spiega: **cosa significa**, **perché serve**, **come si chiude**. È raggruppata come l'agenda.
 
@@ -37,8 +37,8 @@ Versione "in parole povere" del [[wiki/analyses/analysis-2026-05-14-punti-aperti
 ### 🔴 Sì al CDU-17 al posto di BATCH-03
 **Cosa significa:** abbiamo proposto di sostituire il vecchio invio massivo (BATCH-03) con un servizio che i sistemi esterni vengono a interrogare loro ("centro stella"). **Come si chiude:** CSI dà l'ok formale (sign-off) alla proposta.
 
-### 🟠 Approvazione del documento SRS (GOV-01)
-**Cosa significa:** dopo aver recepito le risposte, l'SRS va approvato ufficialmente. **Come si chiude:** CSI approva la versione allineata del 18/06/2026.
+### ~~Approvazione del documento SRS (GOV-01)~~ superato
+**Stato (18/12/2026):** l'SRS sarà rigenerato da zero dopo il consolidamento della wiki; non c'è più un'approvazione da chiedere.
 
 ### ✅ Ok alla scelta su online / annulla_consensi (GOV-02) — APPROVATO
 **Cosa significa:** nella V1.0 teniamo questi due parametri sull'informativa; il requisito originale (V03) diceva di legarli al consenso. È una deroga consapevole. **Stato (call 20/07/2026):** CSI **approva** la scelta V1.0 e conferma il funzionamento — `cons_d_informativa` resta la sorgente autoritativa unica.
@@ -128,7 +128,7 @@ Va prodotto lo **swagger (OpenAPI)** del servizio (parametri, risposta, errori),
 ### 🟠 Da quale informativa si legge "annulla_consensi"? (SC67) — DOMANDA DA RIFORMULARE
 **Cosa significa:** quando un'informativa scade, il flag che decide se i consensi diventano "annullati" o solo "scaduti" va letto dall'informativa **scaduta** o dalla **nuova**? **Stato (call 20/07/2026):** **CSI non ha capito la domanda** così com'era posta. La riformuliamo con un esempio concreto:
 > *L'informativa A (annulla_consensi = NO) scade e viene sostituita dalla B (annulla_consensi = SI). Un consenso ATTIVO legato ad A deve diventare **SCADUTO** (leggiamo il flag di A) o **ANNULLATO** (leggiamo il flag di B)? E qual è la tabella/campo da cui leggere il flag al momento della storicizzazione?*
-> Nel documento §6.13 (scaduta) e §7.2 SQL (nuova) non concordano: la risposta CSI scioglie il nodo e uniforma il testo.
+> Nel documento la regola di CDU-13 (scaduta) e l'SQL di BATCH-02 (nuova) non concordano: la risposta CSI scioglie il nodo e uniforma il testo.
 
 ### 🟠 Le ASR sanno che "SCADUTO" cambia significato? (BAT-03) — CALL DEDICATA
 **Cosa significa:** nel nuovo sistema lo stato SCADUTO scatta in un momento diverso (asincrono). Le ASR che leggono questi dati devono adeguarsi. **Stato (call 20/07/2026):** CSI lo considera "componente da gestire" → è prevista una **call dedicata** per definirne la gestione e la comunicazione alle ASR.
@@ -144,4 +144,4 @@ Quasi tutti i punti si chiudono in **tre modi**:
 
 1. **CSI ci dà un accesso o una risorsa** (database, repository, credenziali) → richiesta formale.
 2. **CSI ci dà documentazione tecnica** (metadata GASP, WSDL AURA/Deleghe, URL e firma token) → consegna documenti.
-3. **CSI/Regione prende una decisione** (variante snapshot, scope, deroghe sul SRS) → si decide in riunione e si verbalizza.
+3. **CSI/Regione prende una decisione** (variante snapshot, scope, deroghe) → si decide in riunione e si verbalizza.

@@ -5,6 +5,8 @@
 
 # OpenAPI CDU-15/16 — Descrizione e Stato Consolidamento
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: i riferimenti all'SRS in questa pagina (capitoli, paragrafi, revisioni) sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 **File spec:** `wiki/analyses/openapi-cdu-15-16-v0.1.yaml`
 **Versione corrente:** `0.1-DRAFT`
 **Stato:** Bozza interna — **non esposta in V1.0** ([[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]])

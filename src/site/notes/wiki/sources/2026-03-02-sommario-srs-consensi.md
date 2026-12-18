@@ -5,6 +5,8 @@
 
 # Sommario SRS Gestione Consensi — Indice Strutturale
 
+> 🗄️ **Storico (18/12/2026).** L'SRS sarà rigenerato da zero dopo il consolidamento della wiki: questa pagina e i suoi capitoli e paragrafi sono storici e non vanno usati. Lo stato attuale è nelle pagine della wiki ([[wiki/overview\|overview]], [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+
 **Documento:** Sommario-SRS-concensi.md  
 **Natura:** TOC/outline strutturale dell'SRS — nessun contenuto testuale, solo intestazioni  
 **Utilità:** Mappa di navigazione completa, conferma conteggio esatto sezioni e tabelle

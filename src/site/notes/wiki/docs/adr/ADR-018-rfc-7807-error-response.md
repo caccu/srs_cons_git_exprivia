@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-018-rfc-7807-error-response/","title":"RFC 7807 (application/problem+json) come standard error response","tags":["rfc-7807","error-handling","rest","api","standard"],"dg-note-properties":{"adr":18,"title":"RFC 7807 (application/problem+json) come standard error response","status":"accepted","date":"2026-03-02","deciders":["CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["rfc-7807","error-handling","rest","api","standard"],"related_wiki":["[[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|OpenAPI CDU-15/16]]"],"sources":["[[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] §4.x"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-018-rfc-7807-error-response/","title":"RFC 7807 (application/problem+json) come standard error response","tags":["rfc-7807","error-handling","rest","api","standard"],"dg-note-properties":{"adr":18,"title":"RFC 7807 (application/problem+json) come standard error response","status":"accepted","date":"2026-03-02","deciders":["CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["rfc-7807","error-handling","rest","api","standard"],"related_wiki":["[[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|OpenAPI CDU-15/16]]"],"sources":[]}}
 ---
 
 
@@ -7,7 +7,7 @@
 
 ## Status
 
-`accepted` — adottato in SRS §4.x per tutti gli endpoint REST.
+`accepted` — adottato per tutti gli endpoint REST.
 
 ## Context
 
@@ -62,11 +62,10 @@ Estensioni ammesse: campi custom (es. `params_hash`, `trace_id`) per supporto de
 |---|---|
 | Shape custom `{ error: ..., message: ... }` | Niente standard; SIA devono parsing custom |
 | JSON:API errors | Più orientato a CRUD risorse; sovradimensionato per il caso d'uso |
-| Niente formato standardizzato | Inaccettabile: SRS richiede consistenza |
+| Niente formato standardizzato | Inaccettabile: serve un formato coerente |
 
 ## References
 
-- [[wiki/sources/2026-03-02-conspref-srs-v1-revised\|CONSPREF-SRS-V1.0 revised bozza v2]] §4.x
 - [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]] §HTTP status codes
 - [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|OpenAPI CDU-15/16]] §Gestione errori
 - RFC 7807 — https://datatracker.ietf.org/doc/html/rfc7807

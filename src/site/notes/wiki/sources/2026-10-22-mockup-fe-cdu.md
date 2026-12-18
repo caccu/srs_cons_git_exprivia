@@ -9,7 +9,7 @@
 
 **Fonte:** `raw/Consensi-mockup-cdu.pdf` (copia identica in `wiki/raw/`), «Proposte di schermate — Gestione consensi», revisione 10 del 22/10/2026, prodotto dallo sviluppatore FE. 24 pagine: indice + 23 schermate con dati dimostrativi su CDU-06, 08-14 della sola Webapp Operatore ([[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]). CDU-14 riferito all'OpenAPI 0.2-DRAFT.
 
-**Riscontro:** verifica Exprivia del 22/10/2026 contro SRS `revised_v10` (§6.6, §6.8-6.14, §7.4, §8.4.5), ADR e wiki. Grafica e navigazione coerenti con il design system; lo scostamento principale è il form di rilascio/modifica, statico anziché dinamico.
+**Riscontro:** verifica Exprivia del 22/10/2026 contro ADR e wiki. Grafica e navigazione coerenti con il design system; lo scostamento principale è il form di rilascio/modifica, statico anziché dinamico.
 
 | Pagine | CDU | Schermate |
 |---|---|---|
@@ -22,7 +22,7 @@
 
 ---
 
-## Da correggere (difformità SRS)
+## Da correggere (difformità)
 
 | # | Punto | Riferimento | Indicazione |
 |---|---|---|---|
@@ -44,7 +44,7 @@
 | R-01 | CDU-13 pag. 16: «Associa azienda» su informativa in vigore la rende specifica dopo la pubblicazione | Contraddice la regola di pag. 13 (solo scadenza, altrimenti nuova versione). Togliere o limitare a prima della decorrenza |
 | R-02 | CDU-13: testo del flag online cita «farmacia convenzionata» | Usare «punto di servizio assistito» (§8.4.5) |
 | R-03 | CDU-06: PDF informativa facoltativo (pag. 15, colonna PDF «—») | Definire comportamento delle icone senza PDF (nascoste o stampa HTML) |
-| R-04 | CDU-14: campo «E-mail di notifica» sull'endpoint | Non nella maschera §6.14; serve al canale email PULL-02. Verificare nell'OpenAPI 0.2-DRAFT, altrimenti aggiungerlo lì e nell'SRS |
+| R-04 | CDU-14: campo «E-mail di notifica» sull'endpoint | Non nella maschera endpoint; serve al canale email PULL-02. Verificare nell'OpenAPI 0.2-DRAFT, altrimenti aggiungerlo lì |
 | R-05 | CDU-14: manca la modifica dell'ente | §6.14 passo 3 |
 | R-06 | CDU-14: disattivazione abilitata su endpoint «In corso» | Accettabile fino alla risposta CSI su DEV-12 ([[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]) |
 | R-07 | Dati demo | FSE (consenso nazionale via INI) mostrato come aziendale: usare ROL/Dossier. ASL Città di Torino = 001 nelle liste, 010 in CDU-14. «attivo»/«ATTIVO», «SALVA»/«Salva» |

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/analyses/conspref-dmp-tracker/","title":"CONSPREF-DMP — Tracker Piano Migrazione Dati","tags":["tracker","dmp","migrazione","rischio-critico","governance","sprint-0"],"dg-note-properties":{"title":"CONSPREF-DMP — Tracker Piano Migrazione Dati","aliases":["CONSPREF-DMP — Tracker Piano Migrazione Dati","CONSPREF-DMP Tracker","CONSPREF-DMP"],"type":"analysis","tags":["tracker","dmp","migrazione","rischio-critico","governance","sprint-0"],"created":"2026-05-15","updated":"2026-07-16","sources":["2026-03-02-conspref-srs-v1-revised","2026-03-02-appunti-e-pianificazione","2026-03-02-domande-srs-csi-v02"],"related":["[[migrazione-postgres-9-17|Migrazione PostgreSQL 9 → 17]]","[[valutazione-qualita-srs-consensi|Valutazione Qualità SRS — Gestione Consensi]]","[[exprivia|Exprivia S.p.A.]]","[[CSI Piemonte]]","[[analysis-2026-05-06-checklist-avvio-progetto|Checklist Avvio Progetto]]","[[analysis-2026-05-14-punti-aperti-csi|Punti Aperti CSI — Tracker Unificato]]"]}}
+{"dg-publish":true,"permalink":"/wiki/analyses/conspref-dmp-tracker/","title":"CONSPREF-DMP — Tracker Piano Migrazione Dati","tags":["tracker","dmp","migrazione","rischio-critico","governance","sprint-0"],"dg-note-properties":{"title":"CONSPREF-DMP — Tracker Piano Migrazione Dati","aliases":["CONSPREF-DMP — Tracker Piano Migrazione Dati","CONSPREF-DMP Tracker","CONSPREF-DMP"],"type":"analysis","tags":["tracker","dmp","migrazione","rischio-critico","governance","sprint-0"],"created":"2026-05-15","updated":"2026-07-16","sources":["2026-03-02-conspref-srs-v1-revised","2026-03-02-appunti-e-pianificazione","2026-03-02-domande-srs-csi-v02"],"related":["[[migrazione-postgres-9-17|Migrazione PostgreSQL 9 → 17]]","[[exprivia|Exprivia S.p.A.]]","[[CSI Piemonte]]","[[analysis-2026-05-06-checklist-avvio-progetto|Checklist Avvio Progetto]]","[[analysis-2026-05-14-punti-aperti-csi|Punti Aperti CSI — Tracker Unificato]]"]}}
 ---
 
 
@@ -32,7 +32,7 @@
 | #   | Sezione               | Stato                                                                                     | Owner                          | Sprint target |
 | --- | --------------------- | ----------------------------------------------------------------------------------------- | ------------------------------ | ------------- |
 | 1   | Inventario sorgente   | ❌ Bloccato — manca accesso DB PG9                                                         | [[wiki/entities/csi-piemonte\|csi-piemonte]]               | Sprint 0      |
-| 2   | Mapping AS-IS → TO-BE | 🟡 Parziale — §8 SRS copre TO-BE, AS-IS scarno (vedi [[wiki/sources/2019-04-08-dizionario-dati-as-is\|2019-04-08-dizionario-dati-as-is]] | [[wiki/entities/csi-piemonte\|CSI Piemonte]] | Sprint 0      |
+| 2   | Mapping AS-IS → TO-BE | 🟡 Parziale — TO-BE definito nella wiki, AS-IS scarno (vedi [[wiki/sources/2019-04-08-dizionario-dati-as-is\|2019-04-08-dizionario-dati-as-is]] | [[wiki/entities/csi-piemonte\|CSI Piemonte]] | Sprint 0      |
 | 3   | Trasformazioni        | ❌ Da produrre                                                                             | [[wiki/entities/csi-piemonte\|CSI Piemonte]] | Sprint 1      |
 | 4   | Strategia cutover     | 🟡 Bozza nei [[wiki/sources/2026-03-02-appunti-e-pianificazione\|2026-03-02-appunti-e-pianificazione]]                                      | [[wiki/entities/csi-piemonte\|csi-piemonte]]               | Sprint 0      |
 | 5   | Test plan             | ❌ Da produrre                                                                             | [[wiki/entities/exprivia\|Exprivia S.p.A.]]  | Sprint 8      |
@@ -45,7 +45,7 @@
 
 ### ~~D1 — Responsabile formale lato CSI~~ ✅ CHIUSO 16/07/2026
 Redazione CONSPREF-DMP **in carico a [[wiki/entities/csi-piemonte\|CSI Piemonte]]**.
-- **Domanda 11** in [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Domande SRS Consensi — Revisione CSI V02]]: risposta storica = "Non ancora formalizzato"
+- **Domanda 11** in [[wiki/sources/2026-03-02-domande-srs-csi-v02\|Q&A CSI V02]]: risposta storica = "Non ancora formalizzato"
 - Tracciato come **GOV-03** (chiuso) in [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Punti Aperti CSI — Tracker Unificato]]
 
 ### D2 — Strategia logical replication vs dump/restore puro
@@ -66,7 +66,7 @@ Redazione CONSPREF-DMP **in carico a [[wiki/entities/csi-piemonte\|CSI Piemonte]
 
 | Codice | Rischio | Riferimento |
 |---|---|---|
-| RISCH-01 | DMP non formalizzato → slittamento Fase 6 | [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]] §RC1 |
+| RISCH-01 | DMP non formalizzato → slittamento Fase 6 | — |
 | GOV-03 | ~~Responsabile CSI mancante~~ ✅ chiuso 16/07/2026 (CSI Piemonte) | [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Punti Aperti CSI — Tracker Unificato]] |
 | TECH-01 | Audit DDL PG9 bloccato da accessi | Checklist §A6 |
 | TECH-02 | Volumi reali ignoti → finestra cutover stimabile | Da audit |
@@ -88,7 +88,6 @@ Vedi [[wiki/analyses/analysis-2026-05-06-checklist-avvio-progetto\|Checklist Avv
 ## Riferimenti tra wiki
 
 - [[wiki/concepts/migrazione-postgres-9-17\|Migrazione PostgreSQL 9 → 17]] — concept tecnico migrazione
-- [[wiki/analyses/valutazione-qualita-srs-consensi\|Valutazione Qualità SRS — Gestione Consensi]] — RC1 sul DMP mancante
 - [[wiki/entities/exprivia\|Exprivia S.p.A.]] — fornitore, input tecnici al DMP (redazione in carico a [[wiki/entities/csi-piemonte\|CSI Piemonte]])
 
 ---
