@@ -1,9 +1,11 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/entities/notificatore-unp/","title":"Notificatore UNP","tags":["sistema-esterno","notifica","csi-piemonte","rest","unp"],"dg-note-properties":{"title":"Notificatore UNP","aliases":["Notificatore UNP","UNP","User Notification Platform"],"type":"entity","tags":["sistema-esterno","notifica","csi-piemonte","rest","unp"],"created":"2026-05-15","updated":"2026-12-15","sources":["2026-03-02-conspref-srs-v1-revised","2026-03-02-domande-srs-csi-v02","2026-03-02-appunti-e-pianificazione","2026-10-22-domande-dev-be-unp-cdu-02-08","2026-11-24-revisione-be-deck-glossario"],"related":["[[CSI Piemonte]]","[[Sistemi Esterni Integrati]]","[[Gestione Consensi - Applicativo]]","[[batch-processes|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]"]}}
+{"dg-publish":true,"permalink":"/wiki/entities/notificatore-unp/","title":"Notificatore UNP","tags":["sistema-esterno","notifica","csi-piemonte","rest","unp"],"dg-note-properties":{"title":"Notificatore UNP","aliases":["Notificatore UNP","UNP","User Notification Platform"],"type":"entity","tags":["sistema-esterno","notifica","csi-piemonte","rest","unp"],"created":"2026-05-15","updated":"2026-12-18","sources":["2026-03-02-conspref-srs-v1-revised","2026-03-02-domande-srs-csi-v02","2026-03-02-appunti-e-pianificazione","2026-10-22-domande-dev-be-unp-cdu-02-08","2026-11-24-revisione-be-deck-glossario"],"related":["[[CSI Piemonte]]","[[Sistemi Esterni Integrati]]","[[Gestione Consensi - Applicativo]]","[[batch-processes|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]"]}}
 ---
 
 
 # Notificatore UNP
+
+> 🆕 **18/12/2026 (CSI, [[wiki/sources/2026-12-18-commenti-csi-deck-v3\|2026-12-18-commenti-csi-deck-v3]]):** il «Notificatore di Deleghe» non esiste: il servizio è il **Notificatore cittadini** (`notify-mb`), che invia notifiche a tutti i servizi online (SoL). Nelle pagine resta il nome storico.
 
 **Nome esteso:** User Notification Platform
 **Owner:** [[wiki/entities/csi-piemonte\|CSI Piemonte]]

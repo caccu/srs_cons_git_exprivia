@@ -73,7 +73,7 @@ Il contratto `Informativa` AS-IS (`id_informativa, desc_informativa, html_inform
 - `GET /api/v1/backoffice/informative?sotto_tipo_consenso=...` (storico delle versioni), `GET /api/v1/backoffice/informative/{id}`, `POST /api/v1/backoffice/informative` (multipart per il PDF), `PATCH /api/v1/backoffice/informative/{id}` per impostare la scadenza. Modifica di una versione già in uso: vedi DEV-09 (deciso 02/12/2026: prima della decorrenza tutto modificabile, dopo solo `data_scadenza`).
 - Servizio di storage del PDF su file system (DEV-11). Lo stesso file è servito da CDU-06.
 - Validazione: date coerenti, nessuna sovrapposizione anomala tra versioni dello stesso sotto-tipo (regola da fissare).
-- Migrazione: aggiungere `online` e `stato_elaborazione`. Per le informative esistenti (CPROL, TELEMED) `online = true`, il default della maschera (BE-08). `annulla_consensi` non serve più (logica CSI).
+- Migrazione: aggiungere `online` e `stato_elaborazione`. Per le informative esistenti (CPROL) `online = true`, il default della maschera (BE-08). `annulla_consensi` non serve più (logica CSI).
 
 **Frontend**
 - Selezione del sotto-tipo → elenco versioni (corrente, future, scadute).

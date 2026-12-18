@@ -93,7 +93,7 @@ Operatore di configurazione autenticato (webapp, sessione PUA; tra BFF e backend
 - Parametro di configurazione del backend per il canale di notifica (EMAIL | WEBHOOK | ENTRAMBI), unico per tutti e non scelto dall'operatore: nel codice il predefinito era `ENTRAMBI`, in V1.0 passa a `EMAIL` (confermato al dev BE il 12/11/2026). Anche il mittente dell'e-mail sta in configurazione.
 - Migrazione: colonne `tipo_ente`, `stato_allineamento` (solo se resta nel codice, vedi sotto), `cons_t_endpoint.destinazione_id`; tabella `cons_d_asr_destinazione` con seed (`NOTIFICA_CONSENSO`, `WEBHOOK_ALLINEAMENTO`); endpoint AS-IS valorizzati a `NOTIFICA_CONSENSO`. Le associazioni degli endpoint del vecchio sistema (`cons_r_asr_endpoint` e `cons_r_sotto_tipo_cons_asr_endpoint`) le crea lo script di migrazione:
   - ~~`stato_allineamento = COMPLETATO`, perché ricevevano già tutti i consensi e senza COMPLETATO BATCH-01 non li notificherebbe;~~ stato di allineamento fuori V1.0 (27/11): BATCH-01 notifica tutti gli endpoint attivi (risposta CSI 2.3). Se la colonna resta nel codice, endpoint migrati e nuovi la hanno a `COMPLETATO`, così il filtro non esclude nessuno (verifica per il dev BE: un endpoint creato in V1.0 non deve restare `DA_ALLINEARE`). Verificato dal dev BE il 03/12/2026: né la preparazione né l'invio delle notifiche guardano lo stato di allineamento;
-  - solo CPROL; per TELEMED vale la configurazione di produzione e i collegamenti mancanti li aggiunge CSI da CDU-12 (DEV-08, 02/12/2026);
+  - solo CPROL; TELEMED non esiste in produzione e non si migra (DEV-08, 18/12/2026);
   - utente di creazione `MIGRAZIONE_ENDP_LEGACY`;
   - corrispondenza endpoint → azienda presa dal DB di ogni ambiente;
   - gli endpoint cancellati si saltano.

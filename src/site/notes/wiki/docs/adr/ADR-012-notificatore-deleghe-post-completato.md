@@ -5,6 +5,8 @@
 
 # ADR-012: Notifica cittadino via Notificatore di Deleghe post-COMPLETATO
 
+> 🆕 **18/12/2026 (CSI, [[wiki/sources/2026-12-18-commenti-csi-deck-v3\|2026-12-18-commenti-csi-deck-v3]]):** il «Notificatore di Deleghe» non esiste: il servizio è il **Notificatore cittadini** (`notify-mb`), che invia notifiche a tutti i servizi online (SoL). Nelle pagine resta il nome storico.
+
 ## Status
 
 `accepted` — decisione MF33R31 sulla revisione SRS v3.
