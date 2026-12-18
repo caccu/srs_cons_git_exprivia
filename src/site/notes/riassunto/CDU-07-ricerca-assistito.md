@@ -28,7 +28,7 @@ Operatore autenticato via PUA (CDU-01a).
 
 | Campo | Obbligatorio | Formato | Errore |
 |---|---|---|---|
-| codice_fiscale | condizionato | 16 caratteri alfanumerici, validazione formale CF | "Codice Fiscale non valido" |
+| codice_fiscale | condizionato | 16 caratteri alfanumerici; ~~validazione formale CF~~ nessun controllo formale, per accettare anche i codici STP (stranieri temporaneamente presenti) ed ENI (europei non iscritti), come il vecchio sistema (18/12/2026) | "Codice Fiscale non valido" |
 | cognome, nome | condizionato | testo | — |
 | data_nascita | condizionato | GG/MM/AAAA | — |
 | Cerca | — | CF **oppure** nome+cognome+data | "Inserire almeno un criterio di ricerca" |
@@ -45,11 +45,11 @@ Operatore autenticato via PUA (CDU-01a).
 - Endpoint REST, ad esempio `GET /assistiti?cf=...` oppure `GET /assistiti?cognome=&nome=&dataNascita=`, che restituisce la lista normalizzata (stessi campi del `Cittadino` AS-IS).
 - Ogni chiamata AURA va tracciata in **`cons_t_traccia_serv_est`** (servizio, operazione, CF assistito, request/response, esito, errore, `audit_id`). È obbligatorio.
 - Errori: AURA irraggiungibile → 502 (DEV-04, 03/12/2026); nessun risultato → lista vuota oppure 404, da concordare con il FE.
-- Validazione formale del CF anche lato BE.
+- ~~Validazione formale del CF anche lato BE.~~ Anche lato BE solo il controllo dei 16 caratteri alfanumerici; se il codice non esiste lo dice AURA, con il messaggio di nessun risultato (18/12/2026).
 - Conservare in sessione/contesto l'`id_aura` e i dati anagrafici: servono poi per scrivere `cons_t_consenso` (`id_aura`, `nome`, `cognome`).
 
 **Frontend**
-- Form con due modalità mutuamente esclusive e validazione CF.
+- Form con due modalità mutuamente esclusive e controllo dei 16 caratteri alfanumerici (STP ed ENI ammessi).
 - Tabella risultati con le 6 colonne; selezione riga → navigazione al cruscotto `assistito/{cf}/consensi`.
 - Messaggi di "nessun risultato" e di errore servizio.
 

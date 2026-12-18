@@ -57,7 +57,7 @@ Due comportamenti AS-IS da **non** replicare così come sono:
   - il record corrente in `cons_t_consenso` (`data_fine IS NULL`) oppure "non espresso" (nessun record oppure stato ANN);
   - `tipo_stato`, `valore_consenso`, `data_acquisizione`, `d_informativa_id` + descrizione;
   - lo stato dell'endpoint dell'azienda (`stato_allineamento`, manutenzione). Per la manutenzione il BE usa `aziendaInManutenzione` e `statoEndpoint`, aggiunti anche al servizio legacy `informativa/find` da cui il FE costruisce la lista (righe da concordare tra BE e FE, 02/11/2026). ⛔ Allineamento e manutenzione fuori V1.0 dal 27/11.
-- Le **azioni** le ricava il FE da stato del consenso, flag `online` e stato dell'endpoint: un calcolo lato BE non è requisito di SRS né wiki (BE-20, 22/10/2026). Non va confuso con `valori_ammessi`, che è requisito (ADR-023).
+- Le **azioni** le ricava il FE solo dallo stato del consenso (~~flag `online` e stato dell'endpoint~~: il flag non blocca l'operatore dal 22/10 né il cittadino dal 15/12, la manutenzione è fuori V1.0; dev BE, 18/12/2026): un calcolo lato BE non è requisito di SRS né wiki (BE-20, 22/10/2026). Non va confuso con `valori_ammessi`, che è requisito (ADR-023).
 - Elenco ASR: da `cons_d_asr` e `cons_r_sotto_tipo_cons_asr_endpoint` / `cons_r_asr_endpoint`, escludendo le aziende senza endpoint validi: azienda mostrata solo se ha almeno un endpoint attivo (BE-16, confermata da CSI il 10/12/2026, DEV-01).
 - Audit della consultazione in `csi_log_audit` (operazione su dati sanitari dell'assistito).
 
