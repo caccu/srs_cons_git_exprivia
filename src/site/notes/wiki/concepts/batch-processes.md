@@ -232,7 +232,7 @@ Note tecniche (SRS §BATCH-02):
 >
 > 🟠 **Stato (call CSI 20/07/2026 — BAT-03):** CSI considera lo Stato SCADUTO un **componente da gestire** e ha rinviato a una **call dedicata** per definirne la gestione asincrona e la comunicazione alle ASR. Punto **ancora aperto**.
 >
-> 🆕 **23/11/2026:** risposta scritta CSI su BAT-03: invio alle ASR in perimetro. Nella [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|logica CSI V01]] SCA torna a essere solo il record superato, come nell'AS-IS, e lo SCADUTO di BATCH-02 sparisce. Da decidere in ST-18.
+> 🆕 **23/11/2026:** risposta scritta CSI su BAT-03: invio alle ASR in perimetro. Nella [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|logica CSI V01]] SCA torna a essere solo il record superato, come nell'AS-IS, e lo SCADUTO di BATCH-02 sparisce. ~~Da decidere in ST-18.~~ ✅ ST-18 chiuso il 27/11/2026: BATCH-02 porta i consensi ATT in ANN/NE sullo stesso record ([[wiki/docs/adr/ADR-028-macchina-stati-csi\|ADR-028]]).
 
 ---
 
