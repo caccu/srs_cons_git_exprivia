@@ -7,7 +7,7 @@
 
 ## Status
 
-`accepted`: decisione Exprivia del 21/10/2026, su evidenze del team di sviluppo BE. Discende dal vincolo di compatibilità di [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]. Corregge l'indicazione del 22/09/2026 di esporre i servizi cittadino in REST. Recepito in SRS `revised_v10` rev. 1.14 (§4.2: riga nel riepilogo integrazioni e «Nota contratto Web App Cittadino»).
+`accepted`: decisione Exprivia del 21/10/2026, su evidenze del team di sviluppo BE. Discende dal vincolo di compatibilità di [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]. Corregge l'indicazione del 22/09/2026 di esporre i servizi cittadino in REST.
 
 > ⚠️ **In revisione (call CSI 05/11/2026):** CSI apre a rivedere `ConsensoBeService` per avere una sola logica tra cittadino e operatore. Le opzioni sono tre:
 > - mandarlo in pensione, con il cittadino sugli stessi REST con JWT del back office;

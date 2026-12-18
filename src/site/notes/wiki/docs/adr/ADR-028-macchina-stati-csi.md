@@ -56,7 +56,6 @@ Adottiamo la macchina a stati della logica CSI V01. Stato e valore sono separati
 
 ### Negative
 - Eccezione ad ADR-015 per l'annullamento: il valore precedente resta solo nella copia in `cons_s_consenso`.
-- L'SRS, fermo alla rev. 1.29, va adeguato: §5.2, CDU-09/10/13, BATCH-02 (ALG02), §7.1.
 - Dipendenze da CSI per la migrazione dei dati e per l'accettazione di NE da parte delle aziende.
 
 ### Neutral
@@ -68,7 +67,7 @@ Adottiamo la macchina a stati della logica CSI V01. Stato e valore sono separati
 | Alternativa | Motivo scarto |
 |---|---|
 | Proposta Exprivia del 23/11: chiudere il record ATT come SCA con il suo valore e creare un nuovo record ANN/NE (rispetta ADR-015) | Respinta da CSI il 27/11: vale lo schema V01 |
-| Regola «ANNULLATO notificato alle aziende come NO» (SRS rev. 1.28, già in DEV) | Respinta da CSI il 23/11 (risposta 2.1): stato e valore sono distinti |
+| Regola «ANNULLATO notificato alle aziende come NO» (già in DEV) | Respinta da CSI il 23/11 (risposta 2.1): stato e valore sono distinti |
 | Mantenere ADR-016 (SCADUTO o ANNULLATO secondo `annulla_consensi`) | Superata dalla logica V01 |
 | Consenso annullato ed espresso di nuovo: chiudere il record come SCA | SCA/NE non esiste nello schema V01 (30/11) |
 | Da sì a no inviato come acquisizione SRV-03 con valore NO (comportamento del codice al 30/11) | Le aziende dovrebbero adeguarsi; scelto SRV-04 come nel vecchio sistema |
@@ -77,7 +76,6 @@ Adottiamo la macchina a stati della logica CSI V01. Stato e valore sono separati
 
 - ~~Avviso UNP al cittadino sull'annullamento: aperto (ST-18).~~ Chiuso il 02/12/2026: si fa, requisito CSI V03.
 - Accettazione di NE da parte delle aziende e stati su `ConsensoBeService`: a carico di CSI.
-- Allineamento dell'SRS: da decidere.
 
 ## References
 

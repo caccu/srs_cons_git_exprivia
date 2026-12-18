@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-017-lis-terzo-canale/","title":"LIS come terzo canale di acquisizione consenso","tags":["lis","canali-acquisizione","mf3","mf4","integrazione","diagramma-contesto"],"dg-note-properties":{"adr":17,"title":"LIS come terzo canale di acquisizione consenso","status":"superseded","date":"2026-05-14","updated":"2026-08-06","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[20],"tags":["lis","canali-acquisizione","mf3","mf4","integrazione","diagramma-contesto"],"related_wiki":["[[Gestione Consensi - Applicativo]]","[[Sistemi Esterni Integrati]]","[[composizione-dinamica-form-consenso|Composizione Dinamica Form Consenso]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF3R1, MF4R1"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-017-lis-terzo-canale/","title":"LIS come terzo canale di acquisizione consenso","tags":["lis","canali-acquisizione","mf3","mf4","integrazione","diagramma-contesto"],"dg-note-properties":{"adr":17,"title":"LIS come terzo canale di acquisizione consenso","status":"superseded","date":"2026-05-14","updated":"2026-08-06","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[20],"tags":["lis","canali-acquisizione","mf3","mf4","integrazione","diagramma-contesto"],"related_wiki":["[[Gestione Consensi - Applicativo]]","[[Sistemi Esterni Integrati]]","[[composizione-dinamica-form-consenso|Composizione Dinamica Form Consenso]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF3R1, MF4R1"]}}
 ---
 
 
@@ -7,13 +7,13 @@
 
 ## Status
 
-`superseded by [[wiki/docs/adr/ADR-020-lis-integrazione-be-esistente\|ADR-020]]` — decisione originaria MF3R1 + MF4R1 sulla revisione SRS v3.
+`superseded by [[wiki/docs/adr/ADR-020-lis-integrazione-be-esistente\|ADR-020]]` — decisione originaria MF3R1 + MF4R1 (risposta ai commenti CSI).
 
 > ⚠️ **Superata (call CSI 06/08/2026, INT-03 chiuso):** CSI ha chiarito che **non esiste un terzo canale di acquisizione consensi**. Per i nuovi sviluppi (funzionali e non funzionali), l'acquisizione presso LIS/RIS **avviene tramite un'integrazione BE già presente nel codice sorgente AS-IS** — non un nuovo canale UI da costruire. Attività residua: verificare l'integrazione esistente e migrarla al nuovo stack. Vedi [[wiki/docs/adr/ADR-020-lis-integrazione-be-esistente\|ADR-020]] per la decisione aggiornata. Questa pagina resta come registro storico della decisione originaria (poi rivelatasi basata su un'interpretazione errata di "canale").
 
 ## Context
 
-Bozza SRS v3 documentava due canali di acquisizione consensi:
+Il disegno iniziale documentava due canali di acquisizione consensi:
 1. **Webapp Cittadino** (SPID/CIE)
 2. **Webapp Operatore** (PUA — operatore opera per conto dell'assistito)
 
@@ -33,7 +33,7 @@ Aggiungere **LIS** come terzo canale di acquisizione consensi:
 | **LIS**          | Acquisizione presso il Laboratorio (front-office) | Operatore LIS dedicato      |
 
 Implicazioni documentali:
-- SRS §1/§2 diagramma di contesto: 3 canali, non 2
+- Diagramma di contesto: 3 canali, non 2
 - Didascalia diagramma: "Consensi esprimibili anche presso LIS oltre webapp cittadino e Operatore" (MF4R1)
 - Tracciatura: `fonte_id` con valore distintivo per LIS (es. `LIS`)
 
@@ -42,7 +42,7 @@ Composizione dinamica del form ([[wiki/docs/adr/ADR-008-ssot-form-renderer\|ADR-
 ## Consequences
 
 ### Positive
-- Documentazione SRS allineata alla realtà operativa
+- Documentazione allineata alla realtà operativa
 - Tracciatura `fonte_id` distingue acquisizioni LIS da webapp citt e operatore PUA
 - Architettura SSoT Form Renderer ([[wiki/docs/adr/ADR-008-ssot-form-renderer\|ADR-008-ssot-form-renderer]]) gestisce il canale senza divergenze
 
@@ -69,5 +69,5 @@ Composizione dinamica del form ([[wiki/docs/adr/ADR-008-ssot-form-renderer\|ADR-
 
 - [[wiki/concepts/gestione-consensi-applicativo\|Gestione Consensi - Applicativo]] §Canali di acquisizione
 - [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] §LIS
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] tema A (MF3R1, MF4R1)
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] tema A (MF3R1, MF4R1)
 - Correlato: [[wiki/docs/adr/ADR-008-ssot-form-renderer\|ADR-008-ssot-form-renderer]] SSoT Form Renderer (riuso per LIS), [[wiki/docs/adr/ADR-011-merge-cdu-04-05-cittadino\|ADR-011-merge-cdu-04-05-cittadino]] merge CDU-04/05 (UX cittadino, non LIS)

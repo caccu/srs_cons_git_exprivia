@@ -26,7 +26,7 @@
 
 ## Context
 
-Finora la wiki e l'SRS in lavorazione hanno modellato il sistema TO-BE come **due webapp** equivalenti in scope di sviluppo:
+Finora la wiki ha modellato il sistema TO-BE come **due webapp** equivalenti in scope di sviluppo:
 - **Webapp Cittadino** (SPID/CIE via [[wiki/concepts/gasp-salute\|GASP Salute]]) — CDU-01b, CDU-02, CDU-03, CDU-04, CDU-06
 - **Webapp Operatore** (PUA/RUPAR/IRIDE) — CDU-01a, CDU-05, CDU-07÷CDU-14
 
@@ -54,7 +54,7 @@ In call CSI del 06/08/2026, il cliente ha chiarito che **i progetti in gestione 
 - CDU-15÷17 (API SIA) e area Operatore/Back Office restano interamente validi e prioritari
 
 ### Negative
-- Documentazione SRS §1/§2 (diagramma di contesto), §3 (profili; 28/10/2026: due profili di Back Office, vedi [[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI 28/10/2026]]), catalogo CDU **da correggere** per riflettere il perimetro ridotto — **allineamento SRS rimandato**, da eseguire solo dopo conferma esplicita dell'utente
+- Diagramma di contesto, profili (28/10/2026: due profili di Back Office, vedi [[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI 28/10/2026]]) e catalogo CDU riflettono il perimetro ridotto
 - Decisioni pregresse (ADR-010, ADR-008) restano tecnicamente valide ma la loro applicabilità pratica in questo progetto si riduce (solo metà del loro contesto originario è ancora costruito da noi)
 - ~~Rischio di confusione se la Webapp Cittadino esistente diverge nel tempo dal modello dati/API che il backend Operatore/SIA implementa — non è nostro compito verificarlo, ma va tenuto presente~~
   **Riformulato 22/09/2026:** non è un rischio di divergenza futura ma un **vincolo di progetto**. Il backend nuovo deve esporre alla Webapp Cittadino lo stesso contratto di oggi; la verifica è nostra. Mitigazione: estrarre dall'AS-IS l'elenco degli endpoint invocati dalla Webapp Cittadino (path, metodo, formato richiesta/risposta) e usarlo come riferimento di non-regressione in design e collaudo
@@ -89,7 +89,7 @@ Ricognizione del team di sviluppo Exprivia sul sorgente AS-IS consegnato (`consp
 
 ## Open issues
 
-- Correggere SRS §1/§2/§3 e catalogo CDU per riflettere il perimetro (solo dopo conferma utente). **Da recepire anche la precisazione FE/BE del 22/09/2026**: le note di scope inserite nell'SRS il 06/08/2026 dicono "fuori dal perimetro di sviluppo" senza distinguere frontend da backend, ed è esattamente l'ambiguità che ha generato la domanda dello sviluppatore
+- **Precisazione FE/BE del 22/09/2026:** «fuori dal perimetro di sviluppo» riguarda il frontend della Webapp Cittadino; il backend resta compatibile con essa. Era l'ambiguità che aveva generato la domanda dello sviluppatore
 - ~~Verificare se il modello dati/API esposto dal backend Operatore/SIA deve restare compatibile con la Webapp Cittadino esistente (proprietà/contratto non chiarito in questa call)~~
   ✅ **Chiuso 22/09/2026:** **sì, deve restare compatibile.** La Webapp Cittadino continua a girare sul backend nuovo senza modifiche funzionali. Il contratto che consuma oggi va preservato.
 - ✅ **Evaso in gran parte (21/10/2026):** la Webapp Cittadino (SANSOL) chiama `consprefbe` tramite APISAN sul SOAP `ConsensoBeService` (WSDL su TEST, 10 operazioni; ~41.000 chiamate in audit). Contratto di non-regressione fissato in [[wiki/docs/adr/ADR-025-contratto-cittadino-soap-consensobeservice\|ADR-025]]. Resta la conferma CSI (unico consumatore, WSDL TEST = PROD). Storico sotto.

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-005-sicurezza-cdu-15-16/","title":"Sicurezza CDU-15/16 — OAuth2 Client Credentials + JWT + autorizzazione per ente a 3 livelli","tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30","tr58"],"dg-note-properties":{"adr":5,"title":"Sicurezza CDU-15/16 — OAuth2 Client Credentials + JWT + autorizzazione per ente a 3 livelli","status":"superseded","date":"2026-05-14","deciders":["Marco Forneris","CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":["ADR-027"],"tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30","tr58"],"related_wiki":["[[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16 — Modello Autorizzazione per Ente]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|OpenAPI CDU-15/16]]","[[Sistemi Esterni Integrati]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF — Revisione SRS v3 lavorazione]] MF59-62R58 (ex TR30/TR58)","[[2026-03-02-conspref-srs-v1-revised|CONSPREF-SRS-V1.0 revised bozza v2]] §6.15–§6.16"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-005-sicurezza-cdu-15-16/","title":"Sicurezza CDU-15/16 — OAuth2 Client Credentials + JWT + autorizzazione per ente a 3 livelli","tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30","tr58"],"dg-note-properties":{"adr":5,"title":"Sicurezza CDU-15/16 — OAuth2 Client Credentials + JWT + autorizzazione per ente a 3 livelli","status":"superseded","date":"2026-05-14","deciders":["Marco Forneris","CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":["ADR-027"],"tags":["sicurezza","cdu-15","cdu-16","oauth2","jwt","multi-tenancy","spring-security","tr30","tr58"],"related_wiki":["[[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16 — Modello Autorizzazione per Ente]]","[[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|OpenAPI CDU-15/16]]","[[Sistemi Esterni Integrati]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF59-62R58 (ex TR30/TR58)"]}}
 ---
 
 
@@ -9,7 +9,7 @@
 
 > ⛔ **Superseded (05/11/2026) da [[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]]:** architettura TO-BE senza API Manager né OAuth2, approvata da CSI nella call del 05/11/2026. Il testo sotto resta come storia.
 
-`accepted` — risposta tecnica autoritativa MF59-62R58 (ex commento TR30/TR58) sulla revisione SRS bozza v3.
+`accepted` — risposta tecnica autoritativa MF59-62R58 (ex commento CSI TR30/TR58).
 
 > ✅ **Aggiornamento 07/2026 (APIMBBONE):** con l'API Manager CSI confermato, il **Livello A** (emissione/validazione token, JWKS, Authorization Server) e il **rate limit `bucket4j`** sono **assorbiti dall'APIM** (Key Manager + Gateway + Traffic Manager). Prerequisito nuovo: **swagger (OpenAPI)** per la sottoscrizione.
 >
@@ -38,7 +38,7 @@ Modello di sicurezza a **3 livelli di difesa**:
 - Claim `client_id`, `iss`, `aud`, `exp` validati su ogni richiesta
 
 **Livello B — Mapping `client_id` → `codice_ente` autorizzato**
-- Tabella applicativa `cons_t_client_ente` (nuova in SRS §8) lega ogni `client_id` a **uno e un solo** `codice_ente`
+- Tabella applicativa `cons_t_client_ente` (nuova) lega ogni `client_id` a **uno e un solo** `codice_ente`
 - Filter Spring Security custom `EnteAuthorizationFilter` confronta `codice_ente` request vs autorizzato → 403 in caso di mismatch
 - Mapping in tabella (non claim JWT) per consentire revoca senza riemissione token e supporto futuro a ruoli speciali
 
@@ -66,7 +66,7 @@ Componenti aggiuntivi:
 - Cross-tenant E2E test obbligatorio (client A → ente B → atteso 403)
 
 ### Neutral
-- Aggiunge componente `EnteAuthorizationFilter` a SRS §3.3
+- Aggiunge il componente `EnteAuthorizationFilter` al backend
 
 ## Alternatives considered
 
@@ -92,5 +92,5 @@ Componenti aggiuntivi:
 
 - [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16 — Modello Autorizzazione per Ente]] (concept completo con pseudocodice filter e matrice attacchi)
 - [[wiki/analyses/analysis-2026-05-06-openapi-cdu-15-16\|OpenAPI CDU-15/16]]
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF — Revisione SRS v3 lavorazione]] MF59-62R58
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF59-62R58
 - Correlato: [[wiki/docs/adr/ADR-004-no-api-gateway\|ADR-004-no-api-gateway]] no API Gateway, [[wiki/docs/adr/ADR-006-batch-03-pull-cdu-17\|ADR-006-batch-03-pull-cdu-17]] CDU-17 PULL riusa stesso pattern, [[wiki/docs/adr/ADR-018-rfc-7807-error-response\|ADR-018-rfc-7807-error-response]] RFC 7807

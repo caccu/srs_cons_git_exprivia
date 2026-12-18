@@ -37,10 +37,10 @@ Questo ribalta l'assunzione architetturale di ADR-017: LIS non è un nuovo punto
 ### Negative
 - Richiede **individuare nel codice sorgente AS-IS** il punto di integrazione LIS (attività di reverse engineering, non prevista come tale finché non si accede al repo/DB AS-IS — dipende dall'accesso al repo/DB AS-IS e dall'audit DDL Sprint 0)
 - Finché l'integrazione non è individuata, restano ignoti: protocollo (SOAP/REST/altro), formato payload, eventuali vincoli di sicurezza specifici da migrare
-- Documentazione SRS §1/§2 (diagramma di contesto) da **correggere**: torna a 2 canali di acquisizione, non 3 — passo indietro rispetto a quanto già eventualmente recepito in SRS v6
+- Diagramma di contesto: 2 canali di acquisizione, non 3
 
 ### Neutral
-- Il diagramma di contesto SRS mostrerà comunque LIS come sistema esterno integrato (analogamente a SIA ASR), ma **non** come canale di acquisizione UI
+- Il diagramma di contesto mostra comunque LIS come sistema esterno integrato (analogamente a SIA ASR), ma **non** come canale di acquisizione UI
 
 ## Riscontro AS-IS (22/09/2026) — integrazione non rilevata
 
@@ -94,7 +94,6 @@ Nella mail del 24/09/2026 il team di sviluppo ha segnalato che il nuovo backend 
 - ✅ **Fatto 21/10/2026 su TEST** (LIS → `ConsprefService`); resta la conferma CSI su produzione. ~~**[Exprivia/DB] Verifica che discrimina l'ipotesi:**~~ estrarre da `consprefdb` i valori distinti di `fonte_id` sui consensi storici. Identifica i fruitori reali del canale di acquisizione senza dipendere dal ritrovamento di codice dedicato
 - 🆕 **[CSI] Se L1 e L2 tornano entrambe negative:** riaprire il punto con CSI: l'integrazione dichiarata il 06/08/2026 non è nel materiale consegnato. In quel caso decadrebbe il presupposto di questo ADR e l'acquisizione LIS tornerebbe **sviluppo nuovo**, con impatto su stime e perimetro
 - Verificare se sistemi analoghi (es. RIS) usano lo stesso meccanismo di integrazione o uno distinto
-- Correggere SRS §1/§2 diagramma di contesto: 2 canali di acquisizione UI, non 3 — **allineamento SRS da fare solo dopo conferma esplicita utente** (vedi log)
 
 ## References
 

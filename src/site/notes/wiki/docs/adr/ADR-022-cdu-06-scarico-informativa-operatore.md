@@ -36,7 +36,7 @@ Risposta CSI del 25/09/2026:
 
 ### Negative
 - **Nuovo lavoro di frontend** nella Webapp Operatore, non previsto dopo ADR-021: va aggiunto al backlog FE e stimato.
-- **SRS da riallineare.** Il CDU-06 oggi è catalogato nell'Area Cittadino, marcato ❌ OUT. Proposta Exprivia (mail 24/09): collocare la funzione tra quelle Operatore (CDU-09/10). CSI non si è espresso sulla collocazione.
+- **Collocazione.** Il CDU-06 era catalogato nell'Area Cittadino, marcato ❌ OUT. Proposta Exprivia (mail 24/09): collocare la funzione tra quelle Operatore (CDU-09/10).
 
 ### Neutral
 - ADR-019 resta superseded come decisione di perimetro. Il suo contenuto funzionale (sola informativa, niente firma) torna però di riferimento tramite questo ADR.
@@ -46,11 +46,11 @@ Risposta CSI del 25/09/2026:
 | Alternativa | Motivo scarto |
 |---|---|
 | Nessuno scarico lato Operatore | Escluso da CSI il 25/09/2026 |
-| PDF di attestazione del consenso (struttura ricca, bozza SRS v3) | Già scartato da ADR-019; la risposta CSI parla di informativa |
+| PDF di attestazione del consenso (struttura ricca, disegno iniziale) | Già scartato da ADR-019; la risposta CSI parla di informativa |
 
 ## Open issues
 
-- ~~Collocazione nell'SRS: CDU-06 esteso a due attori oppure funzione dentro CDU-09/10.~~ ✅ **Recepito in SRS v9 (rev. 1.8, 25/09/2026):** CDU-06 resta un unico caso d'uso con due attori; lato Operatore vi si accede dalla consultazione dei consensi dell'assistito (CDU-08). La struttura del passo 4 (attestazione) è marcata [PROPOSTA] da riallineare.
+- ~~Collocazione: CDU-06 esteso a due attori oppure funzione dentro CDU-09/10.~~ ✅ **Deciso (25/09/2026):** CDU-06 resta un unico caso d'uso con due attori; lato Operatore vi si accede dalla consultazione dei consensi dell'assistito (CDU-08).
 - Verificare che `pdf_informativa` sia valorizzato per tutte le informative attive; in caso contrario serve una regola di fallback.
 - Scarico dell'informativa in vigore o anche di versioni storiche/scadute? Da chiarire se l'operatore consulta consensi espressi su informative non più attive.
 - Voce di backlog FE Operatore da creare in `Backlog-Funzionalita-FE-BE_CONSPREF`.

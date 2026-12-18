@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-010-cdu-01-split/","title":"Split CDU-01 in CDU-01a Operatore e CDU-01b Cittadino","tags":["cdu-01","autenticazione","profili","mf16","mf18","gasp-salute","pua"],"dg-note-properties":{"adr":10,"title":"Split CDU-01 in CDU-01a Operatore e CDU-01b Cittadino","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["cdu-01","autenticazione","profili","mf16","mf18","gasp-salute","pua"],"related_wiki":["[[Gestione Consensi - Applicativo]]","[[GASP Salute]]","[[Sistemi Esterni Integrati]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF16R15, MF18R17"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-010-cdu-01-split/","title":"Split CDU-01 in CDU-01a Operatore e CDU-01b Cittadino","tags":["cdu-01","autenticazione","profili","mf16","mf18","gasp-salute","pua"],"dg-note-properties":{"adr":10,"title":"Split CDU-01 in CDU-01a Operatore e CDU-01b Cittadino","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["cdu-01","autenticazione","profili","mf16","mf18","gasp-salute","pua"],"related_wiki":["[[Gestione Consensi - Applicativo]]","[[GASP Salute]]","[[Sistemi Esterni Integrati]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF16R15, MF18R17"]}}
 ---
 
 
@@ -7,13 +7,13 @@
 
 ## Status
 
-`accepted` — decisione MF16R15 + MF18R17 sulla revisione SRS v3.
+`accepted` — decisione MF16R15 + MF18R17 (risposta ai commenti CSI).
 
 > 🔄 **Nota di scope (call CSI 06/08/2026, [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]):** la distinzione tecnica CDU-01a/01b resta corretta, ma **solo CDU-01a (Operatore) è in scope di sviluppo** di questo progetto. CDU-01b (Cittadino) descrive un accesso che esiste ma non è un deliverable di questo progetto.
 >
 > 🔄 **Correzione profilo (call CSI 06/08/2026):** un solo profilo Operatore, non selezione multipla. Nessun nuovo profilo da creare in PUA/Configuratore.
 >
-> 🔄 **Correzione della correzione ([[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI 28/10/2026]]):** i profili di Back Office sono di nuovo **due** — operatore di sportello (già censito sul Configuratore) e profilo di configurazione (nuovo; nome definito da CSI). Il profilo arriva all'applicazione come oggi; l'utente **non seleziona** il profilo (il punto "selezione multipla" resta escluso), l'interfaccia mostra le sezioni in base a quanto abilitato sul Configuratore. SRS rev. 1.24.
+> 🔄 **Correzione della correzione ([[wiki/sources/2026-10-28-call-csi-analisi-dubbi\|call CSI 28/10/2026]]):** i profili di Back Office sono di nuovo **due** — operatore di sportello (già censito sul Configuratore) e profilo di configurazione (nuovo; nome definito da CSI). Il profilo arriva all'applicazione come oggi; l'utente **non seleziona** il profilo (il punto "selezione multipla" resta escluso), l'interfaccia mostra le sezioni in base a quanto abilitato sul Configuratore.
 
 ## Context
 
@@ -21,7 +21,7 @@ CDU-01 originale (bozza v2) era un caso d'uso unico "Autenticazione" con scenari
 
 - IdP, profilo applicativo, precondizioni e flow sono diversi fra cittadino (SPID/CIE via [[wiki/concepts/gasp-salute\|GASP Salute]]) e operatore (PUA via RUPAR/IRIDE)
 - La selezione del profilo applicativo Configuratore esiste **solo lato operatore** — cittadino NON è profilo Configuratore (MF7R5)
-- Webapp distinte richiedono CDU distinti per leggibilità del SRS e dei test
+- Webapp distinte richiedono CDU distinti per leggibilità della specifica e dei test
 - Precondizioni miscelate in un solo CDU rendono ambigue le validazioni
 
 ## Decision
@@ -46,7 +46,7 @@ Precondizioni separate per scenario.
 ## Consequences
 
 ### Positive
-- Specifica SRS leggibile: una sezione per scenario, niente miscelazione
+- Specifica leggibile: una sezione per scenario, niente miscelazione
 - Test plan separato e tracciabile: scenari operatore e cittadino indipendenti
 - Componenti di autenticazione configurati distintamente (Spring Security: 2 SecurityFilterChain)
 - Webapp dedicata cittadino con flow SPID/CIE pulito
@@ -62,7 +62,7 @@ Precondizioni separate per scenario.
 
 | Alternativa | Motivo scarto |
 |---|---|
-| CDU-01 unico con varianti | SRS confuso; precondizioni non separabili; ambiguità su profilazione |
+| CDU-01 unico con varianti | Specifica confusa; precondizioni non separabili; ambiguità su profilazione |
 | CDU-01a/b/c per delegato | Deleghe è scenario interno a CDU-01b, non CDU autonomo (MF22R21) |
 
 ## Open issues
@@ -74,5 +74,5 @@ Dipende da [[wiki/concepts/gasp-salute\|GASP Salute]] (rischio critico aperto):
 
 - [[wiki/concepts/gestione-consensi-applicativo\|Gestione Consensi - Applicativo]] §CDU-01 split
 - [[wiki/concepts/gasp-salute\|GASP Salute]]
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF16R15, MF18R17, MF7R5
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF16R15, MF18R17, MF7R5
 - Correlato: [[wiki/docs/adr/ADR-009-eliminazione-sistemats\|ADR-009-eliminazione-sistemats]] no SistemaTS (CDU-07 a valle CDU-01a), [[wiki/docs/adr/ADR-011-merge-cdu-04-05-cittadino\|ADR-011-merge-cdu-04-05-cittadino]] merge CDU-04/05 (coerenza UX cittadino)

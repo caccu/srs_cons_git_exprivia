@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-008-ssot-form-renderer/","title":"Single Source of Truth — Form Renderer dinamico unico per Cittadino e Operatore","tags":["ui","form-renderer","ssot","cdu-02","cdu-09","mf57","vincolo-architetturale","angular"],"dg-note-properties":{"adr":8,"title":"Single Source of Truth — Form Renderer dinamico unico per Cittadino e Operatore","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["ui","form-renderer","ssot","cdu-02","cdu-09","mf57","vincolo-architetturale","angular"],"related_wiki":["[[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]]","[[Gestione Consensi - Applicativo]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF57R56"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-008-ssot-form-renderer/","title":"Single Source of Truth — Form Renderer dinamico unico per Cittadino e Operatore","tags":["ui","form-renderer","ssot","cdu-02","cdu-09","mf57","vincolo-architetturale","angular"],"dg-note-properties":{"adr":8,"title":"Single Source of Truth — Form Renderer dinamico unico per Cittadino e Operatore","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["ui","form-renderer","ssot","cdu-02","cdu-09","mf57","vincolo-architetturale","angular"],"related_wiki":["[[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]]","[[Gestione Consensi - Applicativo]]","[[ciclo-vita-consenso|Ciclo di Vita del Consenso]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF57R56"]}}
 ---
 
 
@@ -7,15 +7,15 @@
 
 ## Status
 
-`accepted` — vincolo architetturale dichiarato in MF57R56 sulla revisione SRS v3.
+`accepted` — vincolo architetturale dichiarato in MF57R56 (risposta ai commenti CSI).
 
 > 🔄 **Nota di scope (call CSI 06/08/2026, [[wiki/docs/adr/ADR-021-perimetro-solo-operatore\|ADR-021]]):** il pattern Form Renderer resta valido, ma in questo progetto si applica **solo alla Webapp Operatore** — la Webapp Cittadino non è un deliverable di questo progetto. La motivazione originaria "riuso Citt+Op" non è più applicabile in pratica: non è compito di questo progetto verificare o garantire che la Webapp Cittadino esistente usi lo stesso renderer.
 
-> 🔎 **Origine del requisito (verificata nel `raw/`, 28/10/2026).** La *composizione dinamica* della maschera di consenso è un **requisito funzionale CSI**: documento requisiti V03 (`CONSPREF-SRS-01-V03-Requisiti-Gestione-Consensi`, righe 81, 126-138, 253, 272-282, 340) e commento CSI del 14/04/2026 sull'SRS bozza v3 («L'interfaccia si deve comporre dinamicamente in base ai parametri che ha il consenso»). La risposta di Marco Forneris del 12/05/2026 (MF57R56) l'ha resa requisito esplicito dell'SRS. **Non** è un requisito CSI il *componente unico condiviso* fra le due webapp: è la scelta architetturale di questo ADR. Tracker: FE-08 (ADR di conferma scritto il 29/10/2026: [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]], in proposta; definisce come i campi del form sono dinamici).
+> 🔎 **Origine del requisito (verificata nel `raw/`, 28/10/2026).** La *composizione dinamica* della maschera di consenso è un **requisito funzionale CSI**: documento requisiti V03 (`CONSPREF-SRS-01-V03-Requisiti-Gestione-Consensi`, righe 81, 126-138, 253, 272-282, 340) e commento CSI del 14/04/2026 («L'interfaccia si deve comporre dinamicamente in base ai parametri che ha il consenso»). La risposta di Marco Forneris del 12/05/2026 (MF57R56) l'ha resa requisito esplicito. **Non** è un requisito CSI il *componente unico condiviso* fra le due webapp: è la scelta architetturale di questo ADR. Tracker: FE-08 (ADR di conferma scritto il 29/10/2026: [[wiki/docs/adr/ADR-026-form-dinamico-catalogo-campi\|ADR-026]], in proposta; definisce come i campi del form sono dinamici).
 
 ## Context
 
-Il SRS prevede due webapp:
+Il TO-BE prevede due webapp:
 - **app-cittadino** (CDU-02, CDU-03, CDU-04 lato cittadino)
 - **app-operatore** (CDU-09, CDU-10, CDU-11 lato operatore PUA)
 
@@ -34,13 +34,13 @@ Implementazione:
 - Un singolo componente **Form Renderer dinamico** Angular, condiviso fra le 2 webapp
 - Input: `tipo_consenso`, `sotto_tipo_consenso`, `codice_ente` (per aziendali), `modalita` (`citt` | `operatore`)
 - Output: form renderizzato + binding bidirezionale con backend
-- Componente da aggiungere a SRS §3.3 Componenti software
+- Componente da documentare tra i componenti software del frontend
 
 Differenze ammesse fra Cittadino e Operatore — **solo metadati di tracciatura sorgente** (non struttura form):
 
 | Campo | Cittadino | Operatore |
 |---|---|---|
-| `fonte_id` | da contesto webapp (es. `WA_CITT`) | `WA_PASS` (etichetta SRS `PASS`, BE-01) |
+| `fonte_id` | da contesto webapp (es. `WA_CITT`) | `WA_PASS` (BE-01) |
 | `login_operazione` | CF cittadino autenticato | login operatore PUA |
 | `ruoloop_id` | NULL | vuoto, come nell'AS-IS (decisione 24/11/2026) |
 
@@ -73,5 +73,5 @@ Configurazione completamente DB-driven (`cons_d_sotto_tipo_cons` + tabelle corre
 ## References
 
 - [[wiki/concepts/composizione-dinamica-form-consenso\|Composizione Dinamica Form Consenso — Single Source of Truth]] (concept completo con regole §2-§5)
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF57R56 (+ MF26R25, MF28R27, MF30R29, MF37R36)
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF57R56 (+ MF26R25, MF28R27, MF30R29, MF37R36)
 - Correlato: [[wiki/docs/adr/ADR-011-merge-cdu-04-05-cittadino\|ADR-011-merge-cdu-04-05-cittadino]] merge CDU-04/CDU-05 lato cittadino (uso pulsante unico abilitato dal renderer dinamico)

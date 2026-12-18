@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-006-batch-03-pull-cdu-17/","title":"Sostituzione BATCH-03 push con CDU-17 PULL (centro stella)","tags":["batch-03","cdu-17","pull","centro-stella","allineamento","tr34","tr68","proposta"],"dg-note-properties":{"adr":6,"title":"Sostituzione BATCH-03 push con CDU-17 PULL (centro stella)","status":"accepted","date":"2026-07-20","deciders":["Marco Forneris","CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["batch-03","cdu-17","pull","centro-stella","allineamento","tr34","tr68","proposta"],"related_wiki":["[[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[wiki/analyses/analysis-2026-05-14-tr34-alternativa-batch-03\|TR34 — Alternativa BATCH-03]]","[[sicurezza-cdu-15-16|Sicurezza CDU-15/16]]"],"sources":["[[analysis-2026-05-14-risposte-mf-srs-v3|Risposte MF — Revisione SRS v3 lavorazione]] MF69R68 (ex TR34/TR68)"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-006-batch-03-pull-cdu-17/","title":"Sostituzione BATCH-03 push con CDU-17 PULL (centro stella)","tags":["batch-03","cdu-17","pull","centro-stella","allineamento","tr34","tr68","proposta"],"dg-note-properties":{"adr":6,"title":"Sostituzione BATCH-03 push con CDU-17 PULL (centro stella)","status":"accepted","date":"2026-07-20","deciders":["Marco Forneris","CSI Piemonte","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["batch-03","cdu-17","pull","centro-stella","allineamento","tr34","tr68","proposta"],"related_wiki":["[[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]]","[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[wiki/analyses/analysis-2026-05-14-tr34-alternativa-batch-03\|TR34 — Alternativa BATCH-03]]","[[sicurezza-cdu-15-16|Sicurezza CDU-15/16]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF69R68 (ex TR34/TR68)"]}}
 ---
 
 
@@ -17,7 +17,7 @@
 
 ## Context
 
-Il design originale SRS bozza v3 §7.3 prevedeva **BATCH-03 push**: al provisioning di un nuovo endpoint SIA, il sistema regionale leggeva tutti i consensi attivi del sotto-tipo, popolava in massa `cons_t_notifica`, e BATCH-01 inviava SOAP outbound al SIA.
+Il disegno originale prevedeva **BATCH-03 push**: al provisioning di un nuovo endpoint SIA, il sistema regionale leggeva tutti i consensi attivi del sotto-tipo, popolava in massa `cons_t_notifica`, e BATCH-01 inviava SOAP outbound al SIA.
 
 Il cliente ha rigettato l'approccio con commento TR34/TR68:
 > "No, allineamento massivo deve avvenire con un passaggio di dati all'interno dell'azienda, altrimenti ci carichiamo di un onere che non ci è dovuto. Vogliamo spingere verso un centro stella!!!!! Or export dei dati ma con interruzione del servizio online fino al caricamento."
@@ -60,7 +60,7 @@ Rimuovere BATCH-03 push. Introdurre **CDU-17 — Snapshot consensi per allineame
 - Variante A introduce indisponibilità CDU-03/CDU-09 durante `IN_CORSO`
 
 ### Neutral
-- Nuovo CDU §6.17 nel SRS, rimozione §7.3
+- Nuovo CDU-17, BATCH-03 rimosso
 - Nuovo scope OAuth `consensi:snapshot`
 
 ## Alternatives considered
@@ -77,16 +77,16 @@ Rimuovere BATCH-03 push. Introdurre **CDU-17 — Snapshot consensi per allineame
 - ~~PULL-01: blocco vs watermark~~ → **blocco obbligatorio** (Variante A); B eliminata
 - ~~PULL-02: canale notifica~~ → **email e/o webhook** configurabile; webhook → SIA espone REST (contratto fornito da CSI). 🆕 06/11/2026: in V1.0 solo email (il webhook richiederebbe sviluppo da parte delle ASR).
 - ~~PULL-05: export-with-downtime~~ → **non perseguita**
-- ~~PULL-06: BATCH-03 rimozione~~ → **rimosso** dal SRS (§6.17 CDU-17)
+- ~~PULL-06: BATCH-03 rimozione~~ → **rimosso** (sostituito da CDU-17)
 - ~~PULL-08: SIA può chiamare REST~~ → **sì**
 - PULL-03/PULL-04/PULL-07: scope lifecycle delegato ad APIMBBONE; `page_size` max e conferma idempotente da rifinire (non bloccanti)
 
-**Residuo attivo:** ~~produrre lo swagger (OpenAPI) di CDU-17 per la sottoscrizione sull'APIM~~ → swagger dei servizi della webapp (scaricamento dello snapshot in CSV, manutenzione) senza sottoscrizione APIM (ADR-027, PULL-09); proposta A+D da confermare con CSI (ST-11). Stato di manutenzione `IN_MANUTENZIONE`: modello dati/servizi start-stop da dettagliare (SRS §7.4). ⛔ 27/11/2026: residuo non più attivo, snapshot e manutenzione fuori dal flusso di sviluppo V1.0.
+**Residuo attivo:** ~~produrre lo swagger (OpenAPI) di CDU-17 per la sottoscrizione sull'APIM~~ → swagger dei servizi della webapp (scaricamento dello snapshot in CSV, manutenzione) senza sottoscrizione APIM (ADR-027, PULL-09); proposta A+D da confermare con CSI (ST-11). Stato di manutenzione `IN_MANUTENZIONE`: modello dati/servizi start-stop da dettagliare. ⛔ 27/11/2026: residuo non più attivo, snapshot e manutenzione fuori dal flusso di sviluppo V1.0.
 
 ## References
 
-- [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]] (concept completo con scenario, sicurezza, gap SRS)
+- [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17 (centro stella)]] (concept completo con scenario e sicurezza)
 - [[wiki/analyses/analysis-2026-05-14-tr34-alternativa-batch-03\|TR34 — Alternativa BATCH-03]]
 - [[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]] §BATCH-03 RIMOSSO
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF69R68
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF69R68
 - Correlato: [[wiki/docs/adr/ADR-005-sicurezza-cdu-15-16\|ADR-005-sicurezza-cdu-15-16]] sicurezza CDU-15/16 (pattern riusato), [[wiki/docs/adr/ADR-007-batch-01-5min-skip-locked\|ADR-007-batch-01-5min-skip-locked]] BATCH-01 5min

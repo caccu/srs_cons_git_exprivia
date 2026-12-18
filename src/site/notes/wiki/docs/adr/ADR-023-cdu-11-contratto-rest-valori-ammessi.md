@@ -14,7 +14,7 @@
 Il team FE, avviando CDU-11 (Modifica del valore di un consenso per conto di un assistito), ha chiesto:
 
 1. se usare l'endpoint AS-IS `PUT /informativa/update/{cfAssistito}/{cfOperatore}` e con quale payload per modificare una singola azienda;
-2. da quale API leggere i valori ammessi di `valore_consenso`, che l'SRS vuole letti dalla configurazione.
+2. da quale API leggere i valori ammessi di `valore_consenso`, che vanno letti dalla configurazione.
 
 L'endpoint AS-IS riceve l'intero oggetto `Informativa` con la lista `consenso_list` e aggiorna in blocco più aziende ([[wiki/sources/2026-09-22-ricognizione-endpoint-as-is\|ricognizione 22/09/2026]]). CDU-11 modifica invece un consenso per volta, una sola azienda per operazione (tracker FE-03). Il `cfOperatore` nel path è inoltre un dato fornito dal client. Nessuna API AS-IS espone i valori ammessi per sotto-tipo.
 
@@ -70,4 +70,3 @@ L'endpoint AS-IS riceve l'intero oggetto `Informativa` con la lista `consenso_li
 - [[wiki/sources/2026-09-22-ricognizione-endpoint-as-is\|2026-09-22-ricognizione-endpoint-as-is]]: contratto REST AS-IS
 - [[wiki/sources/2026-09-25-riscontro-csi-domande-sviluppo\|Riscontro CSI 25/09/2026]] §DEV-01
 - [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Punti Aperti CSI]] §10 BE-02, BE-03
-- SRS v10 (rev. 1.9) §6.9, §6.10, §6.11, §8.3.24

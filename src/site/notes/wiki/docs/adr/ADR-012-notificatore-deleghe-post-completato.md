@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-012-notificatore-deleghe-post-completato/","title":"Notifica cittadino post-acquisizione via Notificatore di Deleghe (NON UNP), dopo COMPLETATO","tags":["notifica","notificatore-deleghe","unp","mf33","batch-01","timing"],"dg-note-properties":{"adr":12,"title":"Notifica cittadino post-acquisizione via Notificatore di Deleghe (NON UNP), dopo COMPLETATO","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["notifica","notificatore-deleghe","unp","mf33","batch-01","timing"],"related_wiki":["[[Sistemi Esterni Integrati]]","[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[Gestione Consensi - Applicativo]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF33R31"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-012-notificatore-deleghe-post-completato/","title":"Notifica cittadino post-acquisizione via Notificatore di Deleghe (NON UNP), dopo COMPLETATO","tags":["notifica","notificatore-deleghe","unp","mf33","batch-01","timing"],"dg-note-properties":{"adr":12,"title":"Notifica cittadino post-acquisizione via Notificatore di Deleghe (NON UNP), dopo COMPLETATO","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["notifica","notificatore-deleghe","unp","mf33","batch-01","timing"],"related_wiki":["[[Sistemi Esterni Integrati]]","[[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]]","[[Gestione Consensi - Applicativo]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF33R31"]}}
 ---
 
 
@@ -9,7 +9,7 @@
 
 ## Status
 
-`accepted` — decisione MF33R31 sulla revisione SRS v3.
+`accepted` — decisione MF33R31 (risposta ai commenti CSI).
 
 > ⚠️ **Conflict (21/10/2026):** [[wiki/sources/2026-10-21-riscontro-dev-deployment-to-be\|riscontro del team di sviluppo]]: nel legacy esiste **un solo notificatore**, `notify.csi.it/notify-mb` («Notificatore Regionale», documentazione UNP). Lo usa `consprefnotifica` per confermare al cittadino l'invio alle aziende, cioè proprio la notifica post-COMPLETATO di questo ADR. Non c'è un client separato per un «Notificatore di Deleghe». [[wiki/entities/csi-piemonte\|CSI Piemonte]] (06/08/2026) lo dà come legacy riciclato. Se `notify-mb` è il Notificatore di Deleghe, la distinzione UNP/Deleghe di questo ADR va rivista; altrimenti il client va scritto da zero. Nel codice nuovo l'avviso non è ancora sviluppato. ~~Unresolved — tracker INT-10.~~ ✅ **Risolto 20/11/2026 (INT-10):** un collega Exprivia che ha lavorato su un altro progetto CSI conferma che il Notificatore di Deleghe è `notify-mb`. Non sono due servizi diversi: l'avviso dopo COMPLETATO riusa il client già sviluppato.
 >
@@ -28,7 +28,7 @@ CSI Piemonte dispone di due servizi di notifica distinti:
 
 Confondere i due porta a:
 - Onboarding del servizio sbagliato (credenziali, spec, ticket di accesso)
-- Documentazione SRS ambigua sul canale (sezioni §3 e §7 ne risentono)
+- Documentazione ambigua sul canale
 - Implementazione client REST verso endpoint non corretti
 
 Inoltre, il **timing** della notifica al cittadino è critico: non deve partire prima che le notifiche alle ASR (BATCH-01) siano confermate `COMPLETATO`, altrimenti il cittadino potrebbe ricevere conferma di un atto che il SIA della propria ASR non ha ancora ricevuto.
@@ -40,7 +40,7 @@ Notifica cittadino post-acquisizione:
 - **Timing: parte SOLO dopo conferma notifica alle aziende** — quando tutti i record `cons_t_notifica` ~~per la variazione~~ di un record di consenso raggiungono `INVIATO`/`COMPLETATO` lato BATCH-01. 🆕 15/12/2026: un avviso per ogni record, come il codice di oggi; i record dello stesso cittadino pronti nello stesso giro del batch danno un solo avviso, quindi più avvisi arrivano solo se le aziende ricevono in giri diversi (nessuno sviluppo nuovo, [[wiki/sources/2026-12-15-risposte-domande-chiusura-henri\|2026-12-15-risposte-domande-chiusura-henri]]).
 
 Documentazione obbligatoria:
-- ~~Distinguere chiaramente Notificatore di Deleghe vs UNP in SRS §3 e §7 (sezione notifiche)~~ superato: sono lo stesso servizio (INT-10, 20/11/2026); l'SRS va corretto nell'allineamento pendente.
+- ~~Distinguere chiaramente Notificatore di Deleghe vs UNP~~ superato: sono lo stesso servizio (INT-10, 20/11/2026).
 - Wiki [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] entries separate per i due servizi
 
 ## Consequences
@@ -68,12 +68,12 @@ Documentazione obbligatoria:
 
 ## Open issues
 
-- ~~INT-05: distinzione formalizzata in SRS — Notificatore di Deleghe ≠ Notificatore UNP~~ ✅ recepito. 🔄 27/10/2026: recepito in SRS ma **non chiuso**, da rivedere dopo INT-10: nel codice l'avviso al cittadino usa già `notify-mb`, lo stesso servizio di UNP ([[wiki/sources/2026-10-27-revisione-be-slide-domande\|2026-10-27-revisione-be-slide-domande]]). ✅ 20/11/2026: INT-10 chiuso, Notificatore di Deleghe = `notify-mb`. La distinzione recepita nell'SRS va tolta nell'allineamento SRS pendente.
+- ~~INT-05: distinzione Notificatore di Deleghe ≠ Notificatore UNP~~ 🔄 27/10/2026: da rivedere dopo INT-10: nel codice l'avviso al cittadino usa già `notify-mb`, lo stesso servizio di UNP ([[wiki/sources/2026-10-27-revisione-be-slide-domande\|2026-10-27-revisione-be-slide-domande]]). ✅ 20/11/2026: INT-10 chiuso, Notificatore di Deleghe = `notify-mb`: nessuna distinzione.
 - ~~Approvvigionamento spec/API Notificatore di Deleghe da CSI~~ ✅ **chiuso (call CSI 06/08/2026):** componente AS-IS legacy, riciclato — nessun nuovo sviluppo richiesto
 
 ## References
 
 - [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] §Notificatore di Deleghe + §Notificatore UNP
 - [[wiki/concepts/batch-processes\|Processi Batch — BATCH-01, BATCH-02, BATCH-03]] §Notifica al cittadino post-COMPLETATO
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF33R31
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF33R31
 - Correlato: [[wiki/docs/adr/ADR-007-batch-01-5min-skip-locked\|ADR-007-batch-01-5min-skip-locked]] BATCH-01 5min (precondizione `COMPLETATO`)

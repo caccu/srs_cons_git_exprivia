@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-009-eliminazione-sistemats/","title":"Eliminazione SistemaTS dall'integrazione (no fallback ricerca assistito)","tags":["aura","sistemats","integrazione","cdu-07","mf53","mf55"],"dg-note-properties":{"adr":9,"title":"Eliminazione SistemaTS dall'integrazione (no fallback ricerca assistito)","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["aura","sistemats","integrazione","cdu-07","mf53","mf55"],"related_wiki":["[[Sistemi Esterni Integrati]]","[[Gestione Consensi - Applicativo]]","[[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] MF53R52, MF55R54"]}}
+{"dg-publish":true,"permalink":"/wiki/docs/adr/adr-009-eliminazione-sistemats/","title":"Eliminazione SistemaTS dall'integrazione (no fallback ricerca assistito)","tags":["aura","sistemats","integrazione","cdu-07","mf53","mf55"],"dg-note-properties":{"adr":9,"title":"Eliminazione SistemaTS dall'integrazione (no fallback ricerca assistito)","status":"accepted","date":"2026-05-14","deciders":["Marco Forneris","Exprivia"],"supersedes":[],"superseded-by":[],"tags":["aura","sistemats","integrazione","cdu-07","mf53","mf55"],"related_wiki":["[[Sistemi Esterni Integrati]]","[[Gestione Consensi - Applicativo]]","[[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE]]"],"sources":["[[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] MF53R52, MF55R54"]}}
 ---
 
 
@@ -7,11 +7,11 @@
 
 ## Status
 
-`accepted` — decisione MF53R52 + MF55R54 sulla revisione SRS v3.
+`accepted` — decisione MF53R52 + MF55R54 (risposta ai commenti CSI).
 
 ## Context
 
-La bozza SRS v3 prevedeva, per CDU-07 (ricerca assistito da Operatore), una catena:
+Il disegno iniziale prevedeva, per CDU-07 (ricerca assistito da Operatore), una catena:
 1. **AURA** invocato per primo (FindProfiliAnagrafici; `getProfiloSanitario` non usato, 24/11/2026)
 2. **SistemaTS** come fallback se AURA non trova il CF
 
@@ -30,7 +30,7 @@ CDU-07 comportamento aggiornato:
 - Nessun fallback, nessuna chiamata a SistemaTS
 
 Conseguenza documentale (MF55R54):
-- **Eliminare tutti i riferimenti a SistemaTS** in SRS §6.7
+- **Nessun riferimento a SistemaTS** in CDU-07
 - Aggiornare diagrammi di contesto, mappe di integrazione, modello dati
 - Wiki: SistemaTS rimosso dal corpus dei sistemi integrati
 
@@ -59,6 +59,6 @@ Conseguenza documentale (MF55R54):
 ## References
 
 - [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] §AURA
-- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF SRS v3]] tema E (MF53R52, MF55R54)
+- [[wiki/analyses/analysis-2026-05-14-risposte-mf-srs-v3\|Risposte MF ai commenti CSI]] tema E (MF53R52, MF55R54)
 - [[wiki/analyses/analysis-gap-as-is-to-be\|Analisi Gap AS-IS → TO-BE]] (stack integrazione semplificato)
 - Correlato: [[wiki/docs/adr/ADR-010-cdu-01-split\|ADR-010-cdu-01-split]] split CDU-01 (operatore lato CDU-07/08 coinvolge AURA)
