@@ -39,7 +39,7 @@
 - `codiceTipoConsenso`: `A` aziendale, `R` regionale. Con `R` il codice ASR **non** va valorizzato (ERR_0026).
 - `codiceSottotipoConsenso`: per ora solo `CPROL`, con descrizione «Consenso Permanente ROL».
 - `valoreConsenso`: `SI`, `NO`, `NE` (non espresso). Nelle notifiche SRV-03 solo `SI` e `NO`.
-  - ⚠️ **Conflict (23/11/2026):** la [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|logica CSI V01]] notifica alle aziende i consensi annullati con valore NE. Da chiarire se le ASR accettano NE in SRV-03 o se il contratto cambia (ST-18).
+  - ⚠️ **Conflict (23/11/2026):** la [[wiki/sources/2026-11-23-passaggi-stato-consenso-csi\|logica CSI V01]] notifica alle aziende i consensi annullati con valore NE. ✅ Risolto 27/11/2026 (ST-18): l'annullamento va alle aziende con SRV-04 (decisione Exprivia); l'accettazione di NE da parte delle aziende è a carico di CSI.
 
 ## Esiti
 
