@@ -25,8 +25,7 @@
 - **ASR:** Azienda Sanitaria Regionale.
 - **SIA:** Sistema Informativo Aziendale, il sistema informatico dell'ASR che riceve i consensi.
 - **RIS, LIS:** esempi di sistemi aziendali collegati come endpoint (radiologia, laboratorio).
-- **CDU:** caso d'uso dell'SRS. CDU-03: rilascio del consenso da parte del cittadino; CDU-09: rilascio del consenso da parte dell'operatore; CDU-14: gestione enti ed endpoint; CDU-17: allineamento dei consensi su un nuovo endpoint.
-- **SRS:** documento dei requisiti dell'applicativo.
+- **CDU:** caso d'uso. CDU-03: rilascio del consenso da parte del cittadino; CDU-09: rilascio del consenso da parte dell'operatore; CDU-14: gestione enti ed endpoint; CDU-17: allineamento dei consensi su un nuovo endpoint.
 - **CSI:** CSI Piemonte.
 - **PUA:** portale da cui gli operatori accedono alla web app.
 - **IRIDE:** autenticazione CSI che identifica l'operatore (codice fiscale dall'header Shibboleth).
@@ -39,7 +38,7 @@
 - **REST:** servizi web via HTTP (`GET`, `PATCH`) previsti per il SIA nello scenario futuro.
 - **A+D:** proposta Exprivia del 06/11/2026: in V1.0 fa tutto l'operatore dalla web app; i servizi REST per le aziende restano nel codice ma non sono esposti.
 - **ADR:** Architecture Decision Record, decisione architetturale registrata (es. ADR-006, ADR-027).
-- **TR34/TR68:** numero della proposta di revisione dell'SRS che sostituisce BATCH-03 (TR68 è il nuovo numero di TR34).
+- **TR34/TR68:** numero della proposta di revisione dei requisiti che sostituisce BATCH-03 (TR68 è il nuovo numero di TR34).
 - **PULL-01…08, ST-11, ST-14:** punti aperti del [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker CSI]]. PULL-02: canale di notifica all'azienda (email e/o webhook). ST-11: proposta A+D. ST-14: rischio dei servizi che oggi si fidano dell'header dell'API Manager per il codice ente.
 
 ---
@@ -178,4 +177,4 @@ sequenceDiagram
 
 ---
 
-*Riferimenti wiki: [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17]] · [[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]] · [[Manutenzione-endpoint_diagramma-sequenza\|Manutenzione endpoint]] · [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]] · SRS §6.17. Dettaglio punti aperti: [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Tracker punti aperti CSI]] §3.*
+*Riferimenti wiki: [[wiki/concepts/alternativa-batch-03-pull\|Alternativa BATCH-03 — PULL CDU-17]] · [[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]] · [[Manutenzione-endpoint_diagramma-sequenza\|Manutenzione endpoint]] · [[wiki/concepts/sicurezza-cdu-15-16\|Sicurezza CDU-15/16]]. Dettaglio punti aperti: [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Tracker punti aperti CSI]] §3.*

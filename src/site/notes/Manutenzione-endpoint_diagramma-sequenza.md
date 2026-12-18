@@ -8,22 +8,21 @@
 
 > ⛔ **Fuori dal flusso di sviluppo V1.0 ([[wiki/sources/2026-11-27-risposte-csi-riscontro-stati-cdu17\|risposte CSI del 27/11/2026]]):** con l'allineamento di un nuovo endpoint ([[CDU-17_diagramma-sequenza\|CDU-17]]) esce dalla V1.0 anche la manutenzione dell'endpoint: lo stato `IN_MANUTENZIONE`, il blocco delle acquisizioni e il messaggio di indisponibilità nella webapp. BE-25 e BE-25b restano pending. Il pregresso di un nuovo endpoint lo migrano le ASR fuori linea, e CSI fa un export della base dati se serve. Resta la gestione dell'endpoint da back office (CDU-14). I diagrammi e il testo sotto restano come storia.
 
-> **Origine:** call CSI 20/07/2026 (rifacimento CDU-17) — "MANCA SCENARIO DI MANUTENZIONE END-POINT". Si lega alla decisione dell'11/06/2026 recepita in **SRS §7.4 (Gestione manutenzione ASR — start/stop servizi)**.
+> **Origine:** call CSI 20/07/2026 (rifacimento CDU-17) — "MANCA SCENARIO DI MANUTENZIONE END-POINT". Si lega alla decisione dell'11/06/2026 sulla **gestione manutenzione ASR (start/stop servizi)**.
 
 > 🆕 **Proposta A+D (06/11/2026, da confermare con CSI, ST-11; [[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]], BE-25):**
 > - in V1.0 inizio e fine manutenzione li imposta **solo l'operatore di configurazione** da **CDU-14** (BFF, chiave condivisa), su richiesta dell'azienda. Serve anche a togliere una manutenzione dimenticata (BE-25b);
 > - il servizio REST per il SIA resta nel codice ma **non è esposto** in V1.0;
 > - ~~il SIA dichiara inizio e fine manutenzione in mutual TLS, sullo stesso canale di CDU-17 (decisione dedotta).~~ Superato: `ConsprefService` usa la firma WS-Security, non il mutual TLS.
 >
-> Stato di ripresa `ATTIVO` (SRS rev. 1.29). La versione precedente, con autenticazione tramite API Manager, è in `backup/`.
+> Stato di ripresa `ATTIVO` (02/11/2026). La versione precedente, con autenticazione tramite API Manager, è in `backup/`.
 
 ## Sigle
 
 - **AZ, OP, GC, WEB, SIA:** nomi brevi dei partecipanti nei diagrammi: Azienda, operatore di configurazione, Gestione Consensi, Webapp Consensi, SIA.
 - **ASR:** Azienda Sanitaria Regionale.
 - **SIA:** Sistema Informativo Aziendale, il sistema informatico dell'ASR.
-- **CDU-14:** caso d'uso dell'SRS per la gestione di enti ed endpoint; da qui l'operatore imposta e toglie la manutenzione.
-- **SRS:** documento dei requisiti dell'applicativo.
+- **CDU-14:** caso d'uso per la gestione di enti ed endpoint; da qui l'operatore imposta e toglie la manutenzione.
 - **CSI:** CSI Piemonte.
 - **BFF:** Backend For Frontend, il backend della web app; chiama il sistema regionale con una chiave condivisa.
 - **BATCH-01:** processo che ogni 5 minuti invia le notifiche dei consensi agli endpoint delle aziende; durante la manutenzione le tiene in coda.
@@ -124,11 +123,11 @@ sequenceDiagram
 
 ## Note e punti da confermare
 
-- **Stato IN_MANUTENZIONE:** colonna `stato_endpoint` su `cons_t_endpoint`, con valori `ATTIVO` e `IN_MANUTENZIONE` (SRS rev. 1.29, sviluppato su DEV il 02/11/2026).
+- **Stato IN_MANUTENZIONE:** colonna `stato_endpoint` su `cons_t_endpoint`, con valori `ATTIVO` e `IN_MANUTENZIONE` (sviluppato su DEV il 02/11/2026).
 - **Notifiche verso il SIA:** 🆕 in V1.0 nessuna, perché è l'azienda a chiedere la manutenzione all'operatore. Nello scenario futuro seguono la canalità **PULL-02 (deciso 20/07/2026)**, cioè email e/o webhook configurabili. Le notifiche di **blocco/ripresa verso la webapp** Consensi sono interne all'applicativo.
 - **Servizi start/stop:** in V1.0 solo dall'operatore (CDU-14). Il servizio REST per le aziende resta nel codice, non esposto (proposta A+D, ST-11). Oggi si fida dell'header dell'API Manager: prima di esporlo servono autenticazione e legame tra credenziale e azienda (rischio ST-14). ~~Esposti alle aziende in mutual TLS insieme a CDU-17 (decisione dedotta).~~
 - **Operatore:** le operazioni dalla **web app** (CDU-14) passano dal BFF con la chiave condivisa; il BFF passa solo il CF dell'operatore **dopo il login** (al login passa anche token e `ipBrowser` per LCCE, INT-09).
 
 ---
 
-*Riferimenti wiki: [[CDU-17_diagramma-sequenza\|CDU-17 — Allineamento PULL]] · [[wiki/concepts/batch-processes\|Processi Batch]] · [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] · [[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]] · SRS §7.4. Punto aperto correlato: [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Tracker punti aperti CSI]] (BE-25, BE-25b).*
+*Riferimenti wiki: [[CDU-17_diagramma-sequenza\|CDU-17 — Allineamento PULL]] · [[wiki/concepts/batch-processes\|Processi Batch]] · [[wiki/concepts/sistemi-esterni-integrati\|Sistemi Esterni Integrati]] · [[wiki/docs/adr/ADR-027-architettura-senza-api-manager\|ADR-027]]. Punto aperto correlato: [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|Tracker punti aperti CSI]] (BE-25, BE-25b).*
