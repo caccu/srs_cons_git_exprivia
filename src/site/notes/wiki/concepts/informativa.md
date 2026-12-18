@@ -45,7 +45,7 @@ Regole fissate in risposta al team BE ([[wiki/analyses/analysis-2026-05-14-punti
 ### Allegati e flag in migrazione
 
 - PDF e HTML vanno entrambi in `cons_t_allegato`; l'HTML resta anche in `html_informativa` (SRS §6.13 passo 5, BE-07).
-- I file PDF delle informative stanno su **file system** (DEV-11 chiuso il 18/11/2026, [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]).
+- I file PDF delle informative stanno su **file system** (DEV-11 chiuso il 18/11/2026, [[wiki/analyses/analysis-2026-05-14-punti-aperti-csi\|tracker]]). Per il cittadino CSI pubblica il PDF su fsepiemonte.it e registra l'indirizzo nello stesso campo `pdf_informativa`, al posto del percorso: finché non lo sostituisce, al cittadino arriva il percorso sul server, che dal portale non si apre; CSI lo registra prima della data di decorrenza. Con più server la cartella dei PDF è condivisa tra tutti (dev, 18/12/2026; [[wiki/sources/2026-12-18-commenti-csi-deck-v3\|2026-12-18-commenti-csi-deck-v3]]).
 - Per le informative AS-IS (CPROL; TELEMED non è in produzione, 18/12) le colonne nuove `online` e `annulla_consensi` prendono i default della maschera CDU-13: `true` e `false` (BE-08).
 
 ---
